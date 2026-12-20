@@ -161,11 +161,14 @@ h2{font-size:28px;margin-bottom:12px}
 </style>
   <div class="who" id="who"></div>
   <form id="pform" hidden><input id="pnm" maxlength="20" placeholder="Naam" aria-label="Naam"><button id="psave" type="submit">Opslaan</button><button id="pdel" type="button">Verwijder</button><button id="pcancel" type="button">Annuleer</button></form>
+  <div class="miss" id="miss" hidden></div>
   <section class="card" style="margin-top:0">
     <h2>Jouw training</h2>
+    <div id="goalbox"></div>
     <div id="planbox"></div>
     <div class="levels" id="levels"></div>
     <button type="button" class="linkb" id="freetog" hidden></button>
+    <button type="button" class="welp" id="welptog" aria-pressed="false"></button>
     <div class="restrow"><span>Rust tussendoor</span><div id="rests"></div></div>
     <button class="go" id="start">Start training</button>
     <p class="meta" id="dur"></p>
@@ -180,6 +183,7 @@ h2{font-size:28px;margin-bottom:12px}
     <div style="flex:1"><h3 style="font-size:22px">Deze week</h3><span id="wk" style="color:var(--soft)"></span><div class="wstreak" id="wstreak"></div></div>
     <div class="dots" id="dots" aria-hidden="true"></div>
   </section>
+  <section class="card" id="wkx"></section>
 
 
 <style>
@@ -273,6 +277,12 @@ tr.me td{background:light-dark(#fff2e8,#2a2f45)}
     <h2>Jouw vos</h2>
     <div class="vg"><svg class="vos big" viewBox="0 0 40 40" aria-hidden="true"></svg><div><p id="vosnext"></p><div class="bar"><i id="vosbar"></i></div><p class="meta" style="text-align:left;margin-top:10px">Elke training levert iets op. Tik op een verdiend item om het aan of uit te doen.</p></div></div>
     <div class="kast" id="items"></div>
+  </section>
+  <section class="card" id="verz">
+    <h2>Verrassingen en badges</h2>
+    <div id="vbox" hidden></div>
+    <div class="verzg" id="verzg"></div>
+    <div id="verzj"></div>
   </section>
 <style>
 #mapsec svg{width:100%;display:block;border-radius:16px;margin-top:4px}
@@ -426,11 +436,11 @@ header.compact{padding:14px 0 64px}header.compact h1{font-size:32px}header.compa
 <div class="confetti" id="pconf" style="position:fixed;z-index:30"></div>
 <style>
 @media (orientation:landscape) and (max-height:540px){
-#play{grid-template-rows:auto minmax(0,1fr) 0 auto}
+#play{grid-template-rows:auto minmax(0,1fr) auto auto!important}
 #play .coach{display:none}
-.pmid{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"pic phase ring" "pic name ring" "pic chips ring" "pic how ring" "pic next ring";align-content:center;align-items:center;column-gap:20px;row-gap:4px;text-align:left;padding:0 24px}
+.pmid{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"pic phase ring" "pic name ring" "pic chips ring" "pic how ring";align-content:center;align-items:center;column-gap:20px;row-gap:4px;text-align:left;padding:0 24px}
 .pmid .phase{grid-area:phase;justify-self:start}.bigpic{grid-area:pic;width:min(34vw,58vh)!important}
-#pname{grid-area:name;font-size:clamp(24px,5vh,34px)!important;margin:0}#pchips{grid-area:chips;justify-content:flex-start}#phow{grid-area:how;font-size:15px!important;margin:0}#ptip{display:none}#pnext{grid-area:next;margin:0}
+#pname{grid-area:name;font-size:clamp(24px,5vh,34px)!important;margin:0}#pchips{grid-area:chips;justify-content:flex-start}#phow{grid-area:how;font-size:15px!important;margin:0}#ptip{display:none}#pnext{padding-top:2px}
 .ring{grid-area:ring;width:min(36vh,140px)!important;height:min(36vh,140px)!important;margin:0}
 .pbot{padding-top:6px!important}.pbot button{min-height:46px}
 #chal[hidden]{display:none!important}#chal:not([hidden]){display:grid!important;}#chal{grid-template-columns:auto auto;grid-template-areas:"t t" "p n" "p s";justify-content:center;align-content:start;column-gap:28px;padding:16px 24px 90px}#chal h2{grid-area:t;margin:0 0 8px}#chal .cpic{grid-area:p;width:min(42vh,170px);margin:0}#chal #cnum{grid-area:n;align-self:end;margin:0}#chal #csub{grid-area:s;align-self:start;max-width:22em}#chal #ctip,#chal .coach{display:none}#chal.withpic #cnum{font-size:min(22vh,90px)}#chal .row button{min-height:56px}
@@ -457,9 +467,10 @@ header.compact{padding:14px 0 64px}header.compact h1{font-size:32px}header.compa
     <div class="flakes" id="iflakes" aria-hidden="true"></div>
     <svg class="ifox vos" viewBox="0 0 40 40" aria-hidden="true"><use href="#fox"/></svg>
     <h2>Op de latten</h2>
-    <p style="margin:0">Oefeningen voor op de piste, van blauw tot zwart. Kies per dag één of twee oefeningen en vink af wat gelukt is.</p>
+    <p style="margin:0">Oefeningen voor op de piste, van blauw tot zwart. Tik op een piste-kleur voor de oefeningen. Alles gelukt? Dan verdien je de badge.</p>
   </section>
-  <section class="card"><h2>Jouw badges</h2><div class="badges" id="badges"></div></section>
+  <section class="card" id="today"></section>
+  <section id="piste"></section>
   <details class="card tips fold">
     <summary><h2>Tips voor op de piste</h2></summary>
     <h2 style="font-size:22px">Voor de eerste afdaling</h2>
@@ -467,11 +478,10 @@ header.compact{padding:14px 0 64px}header.compact h1{font-size:32px}header.compa
     <h2 style="margin-top:18px;font-size:22px">Na de lunch en de laatste afdaling</h2>
     <ul><li>Na de lunch eerst een rustige afdaling, je spieren moeten weer opwarmen.</li><li>De meeste ongelukken gebeuren laat op de middag, als je moe bent. Twijfel je of je nog een rondje kan? Dan is het tijd voor de après-ski.</li><li>Drink genoeg water, ook als het koud is.</li></ul>
   </details>
-  <section id="piste"></section>
 </main>
 
 <style>
-#play{position:fixed;inset:0;z-index:9;background:var(--fox);color:#fff;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) 64px auto;transition:background .4s;overflow:hidden}
+#play{position:fixed;inset:0;z-index:9;background:var(--fox);color:#fff;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 60px minmax(0,1fr) auto auto;transition:background .4s;overflow:hidden}
 #play[hidden]{display:none}
 #play.rest{background:var(--night)}
 #play.rek{background:#2f7d6b}
@@ -491,9 +501,9 @@ header.compact{padding:14px 0 64px}header.compact h1{font-size:32px}header.compa
 .ring{position:relative;width:min(120px,15vh);height:min(120px,15vh);margin-top:6px}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:Fredoka,sans-serif;font-size:clamp(32px,5.5vh,48px)}
-#pnext{opacity:.85;font-size:15px;margin:4px 0 0}
+#pnext{position:relative;z-index:3;text-align:center;font-weight:800;opacity:.92;font-size:15px;margin:0;padding:6px 16px 0;min-height:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .coach{position:relative;z-index:3;display:flex;align-items:flex-end;gap:6px;padding:0 16px;height:64px}
-#play .bub{position:absolute;left:78px;right:16px;bottom:24px;margin:0;max-width:none;width:max-content;max-width:calc(100% - 94px)}
+#play .coach{height:60px;align-items:center;padding:0 16px}#play .cfox{width:46px}#play .bub{position:relative;margin:0!important;width:max-content;max-width:calc(100% - 54px);font-size:15px;padding:8px 12px}#play .bub::before{bottom:auto;top:calc(50% - 7px)}
 .cfox{width:62px;flex:none}
 .bub{position:relative;margin:0 0 30px;background:#fff;color:#1b2a4a;font-weight:800;font-size:16px;line-height:1.3;border-radius:18px 18px 18px 4px;padding:9px 14px;box-shadow:0 4px 0 #0002;max-width:calc(100% - 70px)}
 .bub::before{content:"";position:absolute;left:-7px;bottom:6px;border:7px solid transparent;border-right-color:#fff;border-left:0}
@@ -508,15 +518,15 @@ header.compact{padding:14px 0 64px}header.compact h1{font-size:32px}header.compa
 <div id="play" hidden role="dialog" aria-label="Training">
   <div class="flakes" id="pflakes" aria-hidden="true"></div><svg class="prange" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120V60 L50 26 L100 56 L160 14 L220 52 L280 22 L340 58 L400 30 V120Z" fill="#ffffff26"/><path d="M0 120V84 L60 52 L120 82 L190 44 L250 86 L320 50 L400 80 V120Z" fill="#ffffff40"/></svg>
   <div class="ptop"><span id="pcount"></span><span style="display:flex;gap:8px"><button class="sndb" style="position:static" aria-pressed="true">Geluid aan</button><button id="stop">Stoppen</button></span></div>
+  <div class="coach"><svg class="vos cfox" viewBox="0 0 40 40" aria-hidden="true"><use href="#fox"/></svg><p class="bub" id="bub" hidden aria-live="polite"></p></div>
   <div class="pmid">
     <span class="phase" id="phase"></span>
     <div class="bigpic" id="ppic"></div>
     <h2 id="pname"></h2>
     <div class="chips" id="pchips"><span class="pside" id="pside" hidden></span></div><p id="phow"></p><p id="ptip"></p>
     <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" stroke="#ffffff33" stroke-width="10" fill="none"/><circle id="arc" cx="60" cy="60" r="52" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg><b id="psec"></b></div>
-    <p id="pnext"></p>
   </div>
-  <div class="coach"><svg class="vos cfox" viewBox="0 0 40 40" aria-hidden="true"><use href="#fox"/></svg><p class="bub" id="bub" hidden aria-live="polite"></p></div>
+  <p id="pnext"></p>
   <div class="pbot"><button class="ghost" id="prev">Terug</button><button id="pause">Pauze</button><button class="ghost" id="skip">Volgende</button></div>
 </div>
 
@@ -526,12 +536,61 @@ header.compact{padding:14px 0 64px}header.compact h1{font-size:32px}header.compa
 #done h2{font-size:clamp(40px,11vw,60px)}
 #done button{background:#fff;color:var(--berry);font-family:Fredoka,sans-serif;font-size:20px;font-weight:600;padding:0 28px;margin-top:18px}
 </style>
+<style>
+.goalrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-4px 0 12px;font-size:15px}
+.goalrow .linkb{margin:0;padding:0 4px}
+.goalpick{background:var(--bg);border-radius:16px;padding:12px;margin:-4px 0 14px}
+.goalpick>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.goalpick button{min-height:52px;border-radius:14px;background:var(--card);color:var(--ink);border:2px solid var(--line);font-weight:800;font-size:14px;line-height:1.2;padding:6px 8px}
+.goalpick button[aria-pressed=true]{border-color:var(--fox);background:light-dark(#fff2e8,#3a2a22)}
+.welp{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--bg);color:var(--ink);border-radius:16px;padding:10px 12px;margin:10px 0 4px;min-height:56px}
+.welp b{display:block;font-family:Fredoka,sans-serif;font-size:17px;font-weight:600}.welp small{color:var(--soft);font-weight:700;font-size:13px}
+.welp .sw{flex:none;width:46px;height:28px;border-radius:99px;background:var(--line);position:relative;transition:background .2s}
+.welp .sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:left .2s}
+.welp[aria-pressed=true] .sw{background:var(--fox)}.welp[aria-pressed=true] .sw::after{left:21px}
+#wkx .wkn{font-family:Fredoka,sans-serif;font-size:20px;font-weight:600;margin:0;color:var(--fox2)}
+#today .go2{min-height:48px;padding:0 18px}
+.miss{display:flex;align-items:center;gap:8px;margin:0 0 12px;position:relative}
+.miss[hidden]{display:none}
+.miss .big2{width:56px;height:56px}
+.miss .bub{margin:0;max-width:none;flex:1;padding-right:34px}
+.miss .bub small{display:block;color:#5d6379;font-weight:700;font-size:13px;margin-top:2px}
+.miss button{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;background:transparent;color:#5d6379;font-size:22px;border-radius:50%}
+.verzg{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px;margin-top:6px}
+.vz{display:grid;justify-items:center;text-align:center;gap:2px;padding:8px 4px;border-radius:14px;background:var(--bg);font-size:12px;line-height:1.2}
+.vz svg{width:46px;height:46px}.vz b{font-size:12.5px}.vz small{color:var(--soft);font-weight:700;font-size:11px}
+.vz.off svg{opacity:.55}
+#verzj details{margin-top:12px}#verzj summary{font-weight:800;cursor:pointer;min-height:40px;display:flex;align-items:center}#verzj li{margin:6px 0}
+#vbox,#dbox{margin:4px 0 12px}#vbox[hidden],#dbox[hidden]{display:none}
+.boxbtn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:linear-gradient(#fff2e8,#ffe2cc);color:#1b2a4a;border-radius:18px;padding:10px 14px;border:2px dashed #ee6a1f;min-height:72px}
+.boxbtn b{display:block;font-family:Fredoka,sans-serif;font-size:19px;font-weight:600}.boxbtn small{font-weight:700;color:#5d6379}
+.gift{width:52px;height:52px;flex:none}
+.shake .gift{animation:shake .8s ease-in-out}
+@keyframes shake{0%,100%{transform:none}20%{transform:rotate(-12deg) scale(1.05)}40%{transform:rotate(12deg) scale(1.1)}60%{transform:rotate(-8deg) scale(1.15)}80%{transform:rotate(6deg) scale(1.2)}}
+.boxres{display:grid;justify-items:center;text-align:center;gap:4px;background:#fff;color:#1b2a4a;border-radius:18px;padding:12px;animation:pop .4s ease-out}
+.boxres svg{width:64px;height:64px}.boxres b{font-family:Fredoka,sans-serif;font-size:19px;font-weight:600}
+.boxres[hidden]{display:none}#done #dbox{max-width:340px;margin:14px auto 0}#done #dbox .boxbtn{margin:0;background:linear-gradient(#fff2e8,#ffe2cc);color:#1b2a4a;font-family:Nunito,sans-serif;padding:10px 14px}#done #dbox .linkb{background:none;color:#fff;font-family:Nunito,sans-serif;font-size:16px;margin-top:8px;padding:0}#done #dbox .boxres{margin-top:0}
+.dance{animation:vdance .65s ease-in-out 4;transform-origin:50% 90%}
+@keyframes vdance{0%,100%{transform:none}25%{transform:translateY(-10%) rotate(-10deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-10%) rotate(10deg)}}
+.lvc{background:var(--card);border-radius:22px;margin:12px 0;box-shadow:0 2px 0 #0000000d;overflow:hidden}
+.lvc summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 16px;cursor:pointer;min-height:72px}
+.lvc summary::-webkit-details-marker{display:none}
+.lvc .lvb svg{width:48px;height:48px;display:block}
+.lvt{flex:1}.lvt b{display:block;font-family:Fredoka,sans-serif;font-size:21px;font-weight:600}.lvt small{color:var(--soft);font-weight:700;font-size:14px}
+.chev{width:14px;height:14px;border-right:3px solid var(--soft);border-bottom:3px solid var(--soft);transform:rotate(45deg);margin:-6px 6px 0 0;transition:transform .2s;flex:none}
+details[open]>summary .chev{transform:rotate(-135deg);margin-top:6px}
+.lvin{padding:0 8px 4px}.lvin .ski{background:var(--bg)}
+.tday{display:flex;align-items:center;gap:12px;margin:4px 0 12px}.tday .lvb svg{width:48px;height:48px;display:block}.tday b{font-family:Fredoka,sans-serif;font-size:20px;font-weight:600}
+.mist{font-weight:800;margin:4px 0 2px}
+.mper{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px;font-size:14px}.mper span{display:flex;align-items:center;gap:4px}
+@media (prefers-reduced-motion:reduce){.dance,.shake .gift{animation:none}}
+</style>
 <div id="done" hidden role="dialog" aria-label="Training klaar">
   <div class="flakes" id="dflakes" aria-hidden="true"></div><div class="confetti" id="dconf"></div><svg class="prange" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120V60 L50 26 L100 56 L160 14 L220 52 L280 22 L340 58 L400 30 V120Z" fill="#ffffff26"/><path d="M0 120V84 L60 52 L120 82 L190 44 L250 86 L320 50 L400 80 V120Z" fill="#ffffff40"/></svg>
   <div style="position:relative;z-index:3">
     <div style="display:flex;align-items:flex-end;justify-content:center;gap:4px"><svg class="vos" viewBox="0 0 40 40" width="140" aria-hidden="true"><use href="#fox"/></svg><svg viewBox="0 0 100 100" width="62" aria-hidden="true"><path d="M30 20h40l-6 44a14 14 0 0 1-28 0z" fill="#ffd27a" stroke="#fff" stroke-width="4"/><path d="M33 20h34l-1 10H34z" fill="#fff"/><path d="M50 78v12M38 90h24" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg></div>
     <h2>Proost!</h2>
-    <p id="donetxt" style="font-size:18px;margin:8px 0 0"></p>
+    <p id="donetxt" style="font-size:18px;margin:8px 0 0"></p><p id="donefox" style="font-weight:800;margin:8px 0 0"></p><div id="dbox" hidden></div>
     <button id="back">Terug naar de hut</button>
   </div>
 </div>
@@ -715,10 +774,10 @@ const pidOf=x=>x.p||'p1',mineOf=id=>log.filter(x=>pidOf(x)===id),mine=()=>mineOf
 function syncProfiles(){let ch=false;log.forEach(x=>{const id=pidOf(x);if(!PR.find(p=>p.id===id)){PR.push({id,n:x.pn||'Vos'});ch=true}});if(ch)saveProf()}
 
 
-function plan(){const L=cfg(),s=[{p:'prep',d:PREP,e:WU[0]}];
-WU.forEach((e,i)=>s.push({p:'warm',d:WUS,e,i}));
-for(let r=1;r<=L.r;r++)STR.forEach((e,i)=>{s.push({p:'werk',d:L.w,e,r,i});const last=r===L.r&&i===STR.length-1;if(!last)s.push({p:'rust',d:REST,e:STR[(i+1)%STR.length],r})});
-REK.forEach((e,i)=>s.push({p:'rek',d:REKS,e,i}));return s}
+function plan(){const L=cfg(),wp=isWelp(),wu=wp?WU.filter((_,i)=>i!==2&&i!==4):WU,st=wp?STR.filter(e=>WELP.has(e.n)):STR,rk=wp?REK.slice(0,3):REK,W=wp?Math.min(L.w,30):L.w,RR=wp?Math.min(L.r,2):L.r,s=[{p:'prep',d:PREP,e:wu[0]}];
+wu.forEach((e,i)=>s.push({p:'warm',d:WUS,e,i}));
+for(let r=1;r<=RR;r++)st.forEach((e,i)=>{s.push({p:'werk',d:W,e,r,R:RR,i});const last=r===RR&&i===st.length-1;if(!last)s.push({p:'rust',d:REST,e:st[(i+1)%st.length],r,R:RR})});
+rk.forEach((e,i)=>s.push({p:'rek',d:REKS,e,i}));return s}
 const mins=()=>Math.round(plan().reduce((a,b)=>a+b.d,0)/60);
 
 function renderRests(){$('rests').innerHTML=[10,15,20,30].map(r=>`<button aria-pressed="${r===REST}" data-r="${r}">${r}s</button>`).join('')}
@@ -735,13 +794,16 @@ else box.innerHTML='';
 $('levels').hidden=pu;$('freetog').hidden=!p;$('freetog').textContent=pu?'Liever zelf een tempo kiezen':'Terug naar mijn 8-wekenplan';renderLevels()}
 $('planbox').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='intgo'){chalOpen('in1');return}const sh=+b.dataset.sh;if(!sh)return;const p=planOf(act);p.o+=sh;saveCh();renderPlan()});
 $('freetog').addEventListener('click',()=>{const c=chOf(act);c.free=!c.free;saveCh();renderPlan()});
+$('goalbox').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;if(b.dataset.g==='~'){goalEdit=true;renderGoal();return}const c=chOf(act);c.goal=b.dataset.g;goalEdit=false;saveCh();renderGoal();renderToday()});
+$('welptog').addEventListener('click',()=>{const c=chOf(act);c.welp=!c.welp;saveCh();renderWelp();renderStrip();renderLevels()});
+$('wkx').addEventListener('click',e=>{if(!e.target.closest('#wkxok'))return;const c=chOf(act);c.wkx=wkDone()?0:weekStart();saveCh();renderWkx();renderToday()});
 function renderLevels(){$('levels').innerHTML=LV.map((l,i)=>`<button aria-pressed="${i===lvl}" data-l="${i}"><b>${l.n}</b><small>${l.w} sec · ${l.r} rondes</small></button>`).join('');
-$('dur').textContent=`Ongeveer ${mins()} minuten · warming-up, ${STR.length} oefeningen en rekken`}
+$('dur').textContent=isWelp()?`Vossenwelp: ongeveer ${mins()} minuten · warming-up, ${WELP.size} oefeningen en rekken`:`Ongeveer ${mins()} minuten · warming-up, ${STR.length} oefeningen en rekken`}
 $('levels').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lvl=+b.dataset.l;try{localStorage.setItem('skiklaar-lvl',lvl)}catch(x){}renderLevels()});
 
-function renderList(){$('strip').innerHTML=EX.map((e,i)=>`<button type="button" data-x="${i}" aria-pressed="false"><div class="pic">${fig(e)}</div>${e.n}</button>`).join('');
-let lv=-1,ph='';SKI.forEach((d,i)=>{if(d.lv!==lv){lv=d.lv;const L=LVS[lv];ph+=`<div class="group"><h3><span class="lvl" style="background:${L[2]}"></span>${L[0]} <small>${L[1]}</small></h3></div>`}
-ph+=`<div class="ski"><svg viewBox="0 0 140 100" aria-hidden="true" data-s="${i}">${scene(d,800)}</svg><div><b>${d.n}</b><p class="how">${d.h2}</p><p>${d.t}</p>${d.safe?`<p class="safe">${d.safe}</p>`:''}<button type="button" class="okb" data-ok="${i}" aria-pressed="false">Gelukt!</button></div></div>`});$('piste').innerHTML=ph;renderBadges()}
+function renderStrip(){const wp=isWelp();$('strip').innerHTML=EX.filter(e=>!wp||e.wu||e.r||WELP.has(e.n)).map(e=>`<button type="button" data-x="${EX.indexOf(e)}" aria-pressed="false"><div class="pic">${fig(e)}</div>${e.n}</button>`).join('')}
+function renderList(){renderStrip();let ph='';LVS.forEach((L,lv)=>{ph+=`<details class="lvc" data-lv="${lv}"><summary><span class="lvb" data-lvb="${lv}"></span><span class="lvt"><b>${L[1]}</b><small>${L[0]} · <span data-lvk="${lv}"></span></small></span><span class="chev" aria-hidden="true"></span></summary><div class="lvin">`;
+SKI.forEach((d,i)=>{if(d.lv!==lv)return;ph+=`<div class="ski" id="ski${i}"><svg viewBox="0 0 140 100" aria-hidden="true" data-s="${i}">${scene(d,800)}</svg><div><b>${d.n}</b><p class="how">${d.h2}</p><p>${d.t}</p>${d.safe?`<p class="safe">${d.safe}</p>`:''}<button type="button" class="okb" data-ok="${i}" aria-pressed="false">Gelukt!</button></div></div>`});ph+='</div></details>'});$('piste').innerHTML=ph;renderBadges()}
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 function weekStart(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime()}
@@ -751,7 +813,7 @@ const sk=streakOf(act),yd=M.some(x=>{const d=new Date(x.t),y=new Date();y.setDat
 $('wk').textContent=(n===0?'Nog geen training. Doel: 3 per week.':n>=3?`${n} trainingen. Doel gehaald!`:`${n} van de 3 trainingen.`)+(td?' Vandaag al getraind, morgen rust!':yd?' Gisteren getraind? Vandaag is een prima rustdag.':'');
 $('wstreak').innerHTML=sk?`<svg class="flame" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 C24 12 32 15 31 25 C30 33 25 37 20 37 C14 37 9 33 9 26 C9 20 13 17 14 11 C17 15 17 18 19 20 C20 14 18 9 20 4Z" fill="#ee6a1f"/><path d="M20 20 C23 24 26 27 25 31 C24 35 22 36 20 36 C17 36 15 34 15 31 C15 28 18 26 18 23 C19 25 20 26 20 27 Z" fill="#ffd34d"/></svg><b>${sk} ${sk===1?'week':'weken'} op rij</b>`:'';renderPlan();
 $('dots').innerHTML=[0,1,2].map(i=>`<i class="${i<n?'on':''}"></i>`).join('');
-renderWho();renderFox();renderMap();renderChal();renderBadges();renderFam();$('logmore').hidden=M.length<=5;$('logmore').textContent=logAll?'Toon minder':`Toon alles (${Math.min(M.length,50)})`;$('log').innerHTML=M.length?M.slice(0,logAll?50:5).map(x=>{const d=new Date(x.t);return `<li><span><b>${esc(d.toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'}))}</b><br><small>${esc(x.lvl)} · ${esc(x.min)} min</small></span><button aria-label="Verwijderen" data-id="${esc(x.id)}">×</button></li>`}).join(''):'<li><small>Hier verschijnen je trainingen.</small></li>'}
+renderWho();renderGoal();renderWelp();renderStrip();renderWkx();renderMiss();renderFox();renderVerz();renderMap();renderChal();renderBadges();renderFam();$('logmore').hidden=M.length<=5;$('logmore').textContent=logAll?'Toon minder':`Toon alles (${Math.min(M.length,50)})`;$('log').innerHTML=M.length?M.slice(0,logAll?50:5).map(x=>{const d=new Date(x.t);return `<li><span><b>${esc(d.toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'}))}</b><br><small>${esc(x.lvl)} · ${esc(x.min)} min</small></span><button aria-label="Verwijderen" data-id="${esc(x.id)}">×</button></li>`}).join(''):'<li><small>Hier verschijnen je trainingen.</small></li>'}
 $('logmore').addEventListener('click',()=>{logAll=!logAll;renderLog()});
 $('log').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;const id=b.dataset.id;log=log.filter(x=>x.id!==id);saveLocal();renderLog();if(db&&uid)db.doc(`data/users/${uid}/${id}`).delete().catch(()=>{})});
 
@@ -779,6 +841,131 @@ const VB={bril:'11 5 18 10',sjaal:'12 19 17 12',muts:'10 -1.5 20 13',ski:'27 5 1
 $('items').innerHTML=ITEMS.map(i=>{const g=got(i),ic=`<svg viewBox="${VB[i.id]}" aria-hidden="true"><use href="#v-${i.id}" width="40" height="40"/></svg>`;return g?`<button class="got" data-it="${i.id}" aria-pressed="${!hide.has(i.id)}">${ic}${i.n}<small>verdiend</small></button>`:`<button class="lock" disabled>${ic}${i.n}<small>na ${i.at} trainingen</small></button>`}).join('')}
 $('items').addEventListener('click',e=>{const b=e.target.closest('button[data-it]');if(!b)return;const id=b.dataset.it;hide.has(id)?hide.delete(id):hide.add(id);try{localStorage.setItem(hkey(),JSON.stringify([...hide]))}catch(x){}renderFox()});
 
+// ===== humor per vossoort =====
+const LN={
+gen:{work:['Kom op, lekker bezig!','Netjes gaat voor snel!','Denk aan die eerste afdaling!','Je benen worden sterker!','Rustig tempo, mooi zo!','Elke herhaling is een bocht extra op de piste!','Jij gaat straks als een speer!'],
+hold:['Vasthouden! Jij kan dit.','Blijf staan als een rots!','Rustig ademen en volhouden.','Sterk zo, niet loslaten!','Stil als een sneeuwpop!'],
+cheer:['Nog tien seconden. Je doet het super!','Nog tien seconden. Denk aan de piste!','Nog tien seconden. Volhouden!','Nog tien seconden. Bijna bij de après-ski!'],
+rest:['Even uitblazen.','Schud je benen even los.','Slokje water? Goed idee!'],
+done:['Proost! Op jou!','Wat een kanjer ben jij.','Mijn staart kwispelt van trots!','Zo, die benen zijn klaar voor de piste.'],
+rek:['Rustig rekken. Lekker ontspannen.','Niet veren, gewoon rustig blijven.','Mooi zo, je spieren bedanken je.'],
+miss:['{v} mist je! Zullen we weer trainen?','{v} zit al dagen bij de deur te wachten...','{v} heeft je skischoenen al klaargezet.']},
+rood:{work:['Rode vossen geven nooit op!','Ik ruik al warme choco aan het eind!','Snel? Nee hoor, netjes. Dat is pas stoer.'],
+hold:['Ik hou het ook vol. Kijk maar naar mijn staart!','Stil blijven, alsof je een haas bespiedt.'],
+cheer:['Nog tien seconden! Daarna dans ik een vossendansje.','Nog tien seconden! Mijn staart wappert al van trots.'],
+rest:['Ik ga even op de sneeuw liggen. Jij ook?'],
+miss:['{v} mist je... en heeft al je warme choco opgedronken.','{v} heeft zich verveeld en de hele bank opgerold. Tijd om te trainen!','{v} oefent alvast alleen. Het gaat niet zo goed zonder jou.']},
+pool:{work:['Brrr! Bewegen houdt me warm!','Ik ben poolvos. Ik weet alles van kou en doorzetten!','Sneller bewegen? Nee, netter. Maar wel warm graag.'],
+hold:['Stilstaan... ik bevries bijna. Jij nog niet!','Mijn neus is een ijsklontje, maar ik hou vol!'],
+cheer:['Nog tien seconden... ik voel mijn staart niet meer!','Nog tien seconden! Dan mag ik onder een dekentje.'],
+rest:['Even rust. Ik doe mijn sjaal nog een keer om.'],
+miss:['{v} is bijna bevroren van het wachten. Kom je trainen?','{v} heeft drie truien aan en wacht op je.']},
+zilver:{work:['Soepel als zilver, rustig en sterk.','Ik glim al van trots.','Mooi zo. Zilver is voor kampioenen in wording.'],
+hold:['Stil als een maanlichtnacht.','Adem in... adem uit... zen-vos-modus.'],
+cheer:['Nog tien seconden. Rustig glimmen.','Nog tien seconden. Je bent echt van zilver.'],
+rest:['Rust. Zelfs zilver moet poetsen.'],
+miss:['{v} glimt niet meer zo... tijd voor een training!','{v} heeft zichzelf al drie keer gepoetst. Nu jij!']},
+woestijn:{work:['Sneeuw? Wie heeft dat bedacht? Doorgaan maar!','Mijn grote oren vangen alle aanmoedigingen op!','In de woestijn is het warmer, maar dit is leuker.'],
+hold:['Volhouden! Ik droom ondertussen van zand.','Stil staan. Mijn oren staan ook stil.'],
+cheer:['Nog tien seconden! Mijn oren bevriezen bijna.','Nog tien seconden! Dan zoek ik een zonnetje op.'],
+rest:['Pauze! Heeft iemand zonnebrand? O nee, het is winter.'],
+miss:['{v} is teruggegaan naar de woestijn. Grapje! Kom trainen!','{v} hoort met die grote oren dat je niet traint...']},
+zwart:{work:['Stoer en sterk. Zo doen we dat.','Als een ninja-vos door de sneeuw!','Geen geluid, alleen kracht.'],
+hold:['Ninja-vossen bewegen niet. Jij ook niet.','Stil als de nacht.'],
+cheer:['Nog tien seconden. Ninja-modus aan!','Nog tien seconden. Niemand ziet je zweten.'],
+rest:['Even onzichtbaar uitrusten.'],
+miss:['{v} heeft zich verstopt. Vind je hem met een training?','{v} wacht in het donker... op jou.']},
+goud:{work:['Uiteraard doe jij het goed. Je traint met MIJ.','Goud trainen, goud skiën. Logisch.','Ik zou het zelf ook kunnen, maar ik kijk liever.'],
+hold:['Blijf staan. Ik ben ondertussen prachtig.','Volhouden! Goud roest nooit.'],
+cheer:['Nog tien seconden. Bijna net zo goed als ik!','Nog tien seconden. Applaus voor mij. En voor jou.'],
+rest:['Pauze. Even mijn vacht laten glanzen.'],
+miss:['{v} is niet blij. Een gouden vos laat je niet wachten!','{v} heeft een spiegel gevonden, maar mist je toch.']},
+regenboog:{work:['Elke herhaling maakt een nieuwe kleur!','Jij bent magisch bezig!','Rood, oranje, geel... jij bent er allemaal!'],
+hold:['Volhouden! Dan komt er een regenboog.','Stil zijn. Ik tover ondertussen.'],
+cheer:['Nog tien seconden! Ik tel in kleuren.','Nog tien seconden! Sprankel-sprankel!'],
+rest:['Pauze. Even kleuren bijvullen.'],
+miss:['{v} is een beetje grijs geworden zonder jou...','{v} tovert al dagen. Tijd voor een training!']}};
+const lastLn=[];
+function pickLn(cat){const k=foxOf().k,a=(LN[k]&&LN[k][cat])||[],b=LN.gen[cat]||[];let pool=(a.length&&Math.random()<.55)?a:b.length?b:a;
+const g=goalOf();if(cat==='work'&&g&&Math.random()<.2)return `Denk aan je doel: ${g.n}!`;
+const fresh=pool.filter(x=>!lastLn.includes(x));const t=(fresh.length?fresh:pool)[Math.floor(Math.random()*(fresh.length?fresh:pool).length)]||'';lastLn.push(t);if(lastLn.length>8)lastLn.shift();return t}
+function foxDance(sel){if(RM)return;document.querySelectorAll(sel).forEach(el=>{el.classList.remove('dance');void el.getBoundingClientRect();el.classList.add('dance');setTimeout(()=>el.classList.remove('dance'),2600)})}
+
+// ===== doel =====
+const GOALS=[{k:'blauw',n:'Lekker leren skiën',lv:0},{k:'rood',n:'Rode piste zonder stoppen',lv:1},{k:'zwart',n:'Mijn eerste zwarte piste',lv:3},{k:'bult',n:'Bulten overleven',lv:3}];
+const goalOf=(pid=act)=>GOALS.find(g=>g.k===chOf(pid).goal)||null;
+let goalEdit=false;
+function renderGoal(){const el=$('goalbox');if(!el)return;const g=goalOf();
+if(g&&!goalEdit){el.innerHTML=`<div class="goalrow"><span>Mijn doel: <b>${esc(g.n)}</b></span><button type="button" class="linkb" data-g="~">Wijzig</button></div>`;return}
+el.innerHTML=`<div class="goalpick"><b>Wat is jouw doel op de piste?</b><div>${GOALS.map(x=>`<button type="button" data-g="${x.k}" aria-pressed="${!!g&&g.k===x.k}">${x.n}</button>`).join('')}</div></div>`}
+
+// ===== vossenwelp =====
+const WELP=new Set(['Squat','Muurzit','Uitvalspas','Zijwaartse uitvalspas','Vliegtuigje','Plank','Zijplank','Op één been']);
+const isWelp=(pid=act)=>!!chOf(pid).welp;
+function renderWelp(){const b=$('welptog');if(!b)return;const on=isWelp();b.setAttribute('aria-pressed',on);b.innerHTML=`<span class="sw" aria-hidden="true"></span><span><b>Vossenwelp</b><small>${on?'Aan: korte training, ongeveer 15 min, zonder sprongen':'Korte training voor kids: ongeveer 15 min, zonder sprongen'}</small></span>`}
+
+// ===== oefening van de week =====
+const WKX=[
+{n:'Skihouding op een kussen',h:'Sta op een bankkussen in skihouding: knieën licht gebogen, handen voor je. Probeer 30 seconden in balans te blijven. Lukt het? Doe je ogen dicht.',s:'Handen op de knieën'},
+{n:'Bochten met je heupen',h:'Sta in skihouding. Draai je knieën en heupen samen naar links en naar rechts. Je bovenlijf blijft recht naar voren kijken. 20 keer.',s:'Zonder stokken'},
+{n:'Tandenpoetsen op één been',h:'Poets je tanden op één been. Na een minuut wissel je van been. Zo oefen je balans zonder dat het tijd kost.',s:'Binnenste ski optillen'},
+{n:'Stokinzet-tik',h:'Sta in skihouding met een pollepel in je hand. Tik om en om links en rechts voor je op de grond. Alleen je pols beweegt. 30 keer.',s:'Stokinzet bij korte bochten'},
+{n:'Pizza-squat',h:'Zet je tenen naar elkaar toe en je hielen uit elkaar, zoals een pizzapunt. Zak rustig een klein stukje door je knieën en weer omhoog. 10 keer.',s:'Ploegbochten (pizza)'},
+{n:'Veren als een bult',h:'Sta in skihouding en spring heel zachtjes op de plaats. Land als een veer, met gebogen knieën en zonder geluid. 15 keer.',s:'Bulten opvangen'},
+{n:'Vliegtuig in de gang',h:'Loop met je armen wijd door de gang. Kantel bij elke stap je vleugels: de ene arm omlaag, de andere omhoog.',s:'Vliegtuig'},
+{n:'Schuifelsokken',h:'Op sokken op een gladde vloer: schuif je voeten om en om naar voren en naar achteren, 30 seconden. Houd je vast aan het aanrecht.',s:'Schuifelen'}];
+const wkIdx=()=>((Math.floor((weekStart()-new Date(2026,10,30).getTime())/W7+.01)%8)+8)%8;
+const wkDone=()=>chOf(act).wkx===weekStart();
+function renderWkx(){const el=$('wkx');if(!el)return;const w=WKX[wkIdx()],d=wkDone();
+el.innerHTML=`<h2>Oefening van de week</h2><p class="wkn">${esc(w.n)}</p><p style="margin:4px 0 8px">${esc(w.h)}</p><p class="meta" style="text-align:left;margin:0 0 10px">Op de piste: probeer daarna <b>${esc(w.s)}</b>.</p><button type="button" class="okb" id="wkxok" aria-pressed="${d}">${d?'Gedaan deze week!':'Gedaan? Vink af'}</button>`}
+
+// ===== seizoensbadges =====
+const SBG=[{id:'kerst',v:10,n:'Kerstvos',d:'Trainen met kerst',ok:t=>t.getMonth()===11&&t.getDate()>=24&&t.getDate()<=26},
+{id:'oud',v:11,n:'Oudejaarsvos',d:'Trainen op 31 december',ok:t=>t.getMonth()===11&&t.getDate()===31},
+{id:'nieuw',v:12,n:'Nieuwjaarsvos',d:'Trainen op 1 januari',ok:t=>t.getMonth()===0&&t.getDate()===1},
+{id:'vroeg',v:13,n:'Vroege vos',d:'Klaar met trainen voor 8 uur',ok:t=>t.getHours()<8&&t.getHours()>=4},
+{id:'bijna',v:14,n:'Bijna op de piste',d:'Trainen in de week voor de vakantie',ok:t=>t.getMonth()===1&&t.getDate()>=14&&t.getDate()<=20}];
+const sbGot=(pid=act)=>SBG.filter(b=>mineOf(pid).some(x=>b.ok(new Date(x.t))));
+const SBI={kerst:'<path d="M20 7l7 11h-4l6 9H11l6-9h-4z" fill="#2f7d4a"/><rect x="18" y="27" width="4" height="5" fill="#8a5a2b"/><circle cx="20" cy="7" r="2" fill="#ffd34d"/>',
+oud:'<path d="M20 8v6M20 26v6M8 20h6M26 20h6M12 12l4 4M24 24l4 4M28 12l-4 4M16 24l-4 4" stroke="#ffd34d" stroke-width="3" stroke-linecap="round"/>',
+nieuw:'<text x="20" y="27" text-anchor="middle" font-size="18" font-weight="800" fill="#fff" font-family="Fredoka,sans-serif">1</text>',
+vroeg:'<circle cx="20" cy="22" r="6" fill="#ffd34d"/><path d="M20 10v3M11 22H8M32 22h-3M13 15l2 2M27 15l-2 2" stroke="#ffd34d" stroke-width="2.5" stroke-linecap="round"/><path d="M8 28h24" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>',
+bijna:'<path d="M7 30l9-15 5 7 4-5 8 13z" fill="#fff"/><path d="M16 15l2 3-2 1-2-1z" fill="#cfe6f7"/>'};
+const SBC={kerst:'#d8324f',oud:'#1b2a4a',nieuw:'#ee6a1f',vroeg:'#2f6fd6',bijna:'#2f6b5a'};
+const sbIcon=(b,on)=>`<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="${on?SBC[b.id]:'#c7ccd6'}"/>${SBI[b.id]}</svg>`;
+
+// ===== verrassingsbox =====
+const PINS=[{id:'vlok',n:'Sneeuwvlok-speld',c:'#2f6fd6',g:'<path d="M20 9v22M10.5 14.5l19 11M10.5 25.5l19-11" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="20" cy="20" r="2.5" fill="#fff"/>'},
+{id:'berg',n:'Bergtop-speld',c:'#35507f',g:'<path d="M7 29l9-15 5 7 4-5 8 13z" fill="#fff"/>'},
+{id:'gondel',n:'Gondel-speld',c:'#d8324f',g:'<path d="M6 11l28 5" stroke="#fff" stroke-width="2"/><path d="M20 13v5" stroke="#fff" stroke-width="2"/><rect x="13" y="18" width="14" height="12" rx="3" fill="#fff"/><rect x="15.5" y="20.5" width="9" height="4" rx="1" fill="#d8324f"/>'},
+{id:'pop',n:'Sneeuwpop-speld',c:'#8fd3ff',g:'<circle cx="20" cy="25" r="7" fill="#fff"/><circle cx="20" cy="14" r="5" fill="#fff"/><path d="M20 14l4 1-4 1z" fill="#ee6a1f"/><circle cx="18.5" cy="13" r=".9" fill="#1b2a4a"/>'},
+{id:'ster',n:'Sterren-speld',c:'#e5b33a',g:'<path d="M20 8l3.5 7.5 8 1-6 5.5 1.6 8L20 26l-7.1 4 1.6-8-6-5.5 8-1z" fill="#fff"/>'},
+{id:'mok',n:'Warme choco-speld',c:'#8a5a2b',g:'<rect x="12" y="15" width="13" height="14" rx="3" fill="#fff"/><path d="M25 18h3a3 3 0 0 1 0 6h-3" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M15 9c1 2-1 3 0 5M20 9c1 2-1 3 0 5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none"/>'},
+{id:'den',n:'Dennenboom-speld',c:'#2f7d4a',g:'<path d="M20 7l8 12h-4l6 9H10l6-9h-4z" fill="#fff"/>'},
+{id:'poot',n:'Vossenpoot-speld',c:'#ee6a1f',g:'<ellipse cx="20" cy="24" rx="6" ry="5" fill="#fff"/><circle cx="13" cy="16" r="2.6" fill="#fff"/><circle cx="18" cy="12.5" r="2.6" fill="#fff"/><circle cx="23" cy="12.5" r="2.6" fill="#fff"/><circle cx="28" cy="16" r="2.6" fill="#fff"/>'}];
+const pinIcon=(p,on=true)=>`<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="${on?p.c:'#c7ccd6'}"/>${p.g}</svg>`;
+const JOKES=['Waarom draagt de vos een muts op de piste? Zijn oren willen ook mee naar de après-ski!','Wat zegt een sneeuwpop tegen een andere sneeuwpop? Ruik jij ook wortels?','Waarom is de skilift altijd zo rustig? Hij houdt van een beetje hangen.','Wat is de lievelingsdans van een skiër? De slalom-swing!','Hoe noem je een vos die heel hard skiet? Een snelvos!','Waarom heeft de pinguïn geen ski\'s nodig? Hij glijdt gewoon op zijn buik!','Wat doet een sneeuwvlok in de sportschool? Een sneeuwbal-squat!','Waarom lacht de berg altijd? Omdat hij zoveel toppen heeft!','Wat zegt de ene ski tegen de andere? Blijf jij maar naast me, dan gaan we parallel!','Waarom ging de vos muurzitten? Hij wilde alvast oefenen voor een zitplaats in de gondel!','Hoe heet een vos met een zonnebril? Een cool-vos!','Waarom nam de vos een ladder mee naar de piste? Hij wilde naar de hogere niveaus!','Wat is het lievelingsliedje van een skiër? Alles komt goed, zolang je naar beneden gaat!','Waarom wil de muurzit nooit stoppen? Hij zit er helemaal klaar voor!'];
+const boxOf=()=>{const c=chOf(act);return c.box||(c.box={o:0,pins:[],jk:[]})};
+const boxPending=()=>Math.floor(mine().length/5)-boxOf().o;
+function openBox(){const b=boxOf();if(boxPending()<=0)return null;b.o++;const free=PINS.filter(p=>!b.pins.includes(p.id));let res;
+if(free.length&&(Math.random()<.7||!JOKES.some((_,i)=>!b.jk.includes(i)))){const p=free[Math.floor(Math.random()*free.length)];b.pins.push(p.id);res={html:`${pinIcon(p)}<b>${esc(p.n)}</b><span>Een zeldzame speld voor je verzameling!</span>`}}
+else{const fj=JOKES.map((_,i)=>i).filter(i=>!b.jk.includes(i)),i=fj.length?fj[Math.floor(Math.random()*fj.length)]:Math.floor(Math.random()*JOKES.length);if(!b.jk.includes(i))b.jk.push(i);res={html:`<b>Vossengrap!</b><span>${esc(JOKES[i])}</span>`}}
+saveCh();return res}
+const GIFT='<svg class="gift" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="26" width="48" height="32" rx="4" fill="#ee6a1f"/><rect x="5" y="18" width="54" height="11" rx="3" fill="#d8324f"/><rect x="28" y="18" width="8" height="40" fill="#ffd34d"/><path d="M32 18c-6-10-16-8-13-2 2 3 8 2 13 2zM32 18c6-10 16-8 13-2-2 3-8 2-13 2z" fill="#ffd34d"/></svg>';
+function boxUI(el){const n=boxPending();if(n<=0){el.innerHTML='';el.hidden=true;return}el.hidden=false;
+el.innerHTML=`<button type="button" class="boxbtn">${GIFT}<span><b>${n>1?`${n} verrassingen!`:'Verrassing!'}</b><small>Tik om open te maken</small></span></button><div class="boxres" hidden></div>`;
+el.querySelector('.boxbtn').addEventListener('click',e=>{const bt=e.currentTarget;bt.disabled=true;bt.classList.add('shake');setTimeout(()=>{const r=openBox();const rs=el.querySelector('.boxres');if(r){rs.innerHTML=r.html;rs.hidden=false;confetti(el.closest('#done')?'dconf':'pconf');beep(880,160);setTimeout(()=>beep(1320,260),180);foxDance('#done .vos,#vossec .vos')}bt.remove();renderVerz();if(boxPending()>0){const more=document.createElement('button');more.type='button';more.className='linkb';more.textContent='Nog een verrassing openen';more.addEventListener('click',()=>boxUI(el));el.appendChild(more)}},800)})}
+function renderVerz(){const el=$('verz');if(!el)return;const b=boxOf(),sg=sbGot().map(x=>x.id);boxUI($('vbox'));
+$('verzg').innerHTML=SBG.map(x=>{const on=sg.includes(x.id);return `<div class="vz ${on?'':'off'}">${sbIcon(x,on)}<b>${x.n}</b><small>${on?'verdiend':x.d}</small></div>`}).join('')+PINS.map(p=>{const on=b.pins.includes(p.id);return `<div class="vz ${on?'':'off'}">${pinIcon(p,on)}<b>${on?p.n:'Speld'}</b><small>${on?'uit een verrassing':'nog geheim'}</small></div>`}).join('');
+$('verzj').innerHTML=b.jk.length?`<details><summary>Grappenboek (${b.jk.length}) · tik om te lezen</summary><ul>${b.jk.map(i=>`<li>${esc(JOKES[i])}</li>`).join('')}</ul></details>`:'<p class="meta" style="text-align:left;margin:8px 0 0">Na elke 5 trainingen krijg je een verrassing: een speld of een vossengrap.</p>'}
+
+// ===== terugkom-bericht =====
+function renderMiss(){const el=$('miss');if(!el)return;const M=mine(),c=chOf(act);if(!M.length||c.miss===today()){el.hidden=true;return}
+const last=Math.max(...M.map(x=>x.t)),days=Math.floor((Date.now()-last)/864e5);if(days<3){el.hidden=true;return}
+const f=foxOf(),v=f.n||'Je vos';if(!c.missTxt||c.missDay!==today()){const k=LN[f.k]&&LN[f.k].miss||[],pool=k.concat(LN.gen.miss);c.missTxt=pool[Math.floor(Math.random()*pool.length)];c.missDay=today();saveCh()}
+el.hidden=false;el.innerHTML=`${foxIcon(f.k,'mfox big2')}<p class="bub">${esc(c.missTxt.replace('{v}',v))}<small> Al ${days} dagen niet getraind.</small></p><button type="button" aria-label="Sluiten" id="missx">×</button>`;
+$('missx').addEventListener('click',()=>{c.miss=today();saveCh();el.hidden=true})}
+
 // vos met praatwolkje
 let bubT=null;
 function say(t){const b=$('bub');if(!b)return;const fn=foxOf().n;b.innerHTML=fn?`<b>${esc(fn)}:</b> ${esc(t)}`:esc(t);b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');b.hidden=false;clearTimeout(bubT);bubT=setTimeout(()=>{b.hidden=true},4500)}
@@ -789,13 +976,13 @@ function chipsOf(e,d){const c=[e.m==='hold'?'<span class="still">Stil vasthouden
 const CHEER=['Nog tien seconden. Je doet het super!','Nog tien seconden. Denk aan de piste!','Nog tien seconden. Het vosje is trots op je!','Nog tien seconden. Volhouden!','Nog tien seconden. Bijna bij de après-ski!'];
 function speakStep(s){const e=s.e;
 if(s.p==='prep')say(`Klaar voor de start? We beginnen met: ${e.n}.`);
-else if(s.p==='werk'){const G=e.m==='hold'?['Vasthouden! Jij kan dit.','Blijf staan als een rots!','Rustig ademen en volhouden.','Sterk zo, niet loslaten!']:['Kom op, lekker bezig!','Netjes gaat voor snel!','Denk aan die eerste afdaling!','Je benen worden sterker!','Rustig tempo, mooi zo!'];say(G[Math.floor(Math.random()*G.length)])}
-else if(s.p==='rust')say(`Even uitblazen. Hierna: ${e.n}.`);
-else if(s.p==='rek')say('Rustig rekken. Lekker ontspannen.');
+else if(s.p==='werk')say(pickLn(e.m==='hold'?'hold':'work'));
+else if(s.p==='rust')say(`${pickLn('rest')} Hierna: ${e.n}.`);
+else if(s.p==='rek')say(pickLn('rek'));
 else if(s.p==='warm'&&s.i===0)say('Eerst even opwarmen! Rustig tempo.')}
 function speakTick(s,sec){if(s.p!=='werk'&&s.p!=='rek')return;
 if(SW.has(s.e.a)&&sec===Math.round(s.d/2))say(s.e.a==='balans'?'Wissel van been!':'Wissel van kant!');
-else if(s.p==='werk'&&s.d>=30&&sec===10)say(CHEER[Math.floor(Math.random()*CHEER.length)])}
+else if(s.p==='werk'&&s.d>=30&&sec===10)say(pickLn('cheer'))}
 
 // profielenbalk
 function renderWho(){$('who').innerHTML='<b>Wie traint?</b>'+PR.map(p=>`<button type="button" data-p="${esc(p.id)}" aria-pressed="${p.id===act}">${foxIcon(foxOf(p.id).k)} ${esc(p.n)}</button>`).join('')+'<button type="button" class="add" data-p="+">+ Erbij</button><button type="button" class="add" data-p="~">Wijzig</button>'}
@@ -869,9 +1056,9 @@ if(cm==='pl'){const left=Math.ceil(plTarget(c.pl)-el);$('cnum').textContent=Math
 if(left<=0)chalEnd(true)}
 else{const s=Math.floor(el);$('cnum').textContent=s;if(s!==lastCs){lastCs=s;if(cm!=='wb'){if(s>0&&s%15===0)cbub(['Sterk zo!','Mooi, blijf ademen!','Goed bezig!','Nog even volhouden!'][s/15%4])}else if(c.wb&&s===c.wb)cbub('Zo lang als je record! Nog even...');else if(c.wb&&s===c.wb+1)cbub('Nieuw record! Ga door!');else if(s>0&&s%15===0)cbub(['Sterk zo!','Benen van staal!','Denk aan de piste!','Nog even volhouden!'][s/15%4])}}}
 function chalEnd(ok){clearInterval(ct);keepAwake(false);const c=chOf(act);$('cstop').hidden=true;$('cclose').hidden=false;
-if(cm==='pl'){dareDone('plank',ok?c.pl+1:c.pl);if(ok){c.pl++;c.pd=today();saveCh();famPush(act,{kind:'plank',value:c.pl,cid:'pl'+c.pl});$('cnum').textContent='Gelukt!';$('cnum').style.fontSize='min(18vw,84px)';cbub('Topper! Morgen 5 seconden langer.');beep(880,200);setTimeout(()=>beep(1320,300),220);confetti('cconf')}else{cbub('Bijna! Morgen gewoon opnieuw proberen.')}}
-else if(cm==='in1'||cm==='in2'){const s=cStart?Math.floor((performance.now()-cStart)/1000):0;if(cm==='in1'){inRes[0]=s;if(s>0)famPush(act,{kind:'muurzit',value:s,cid:'wb'+Date.now()});if(s>c.wb){c.wb=s;saveCh()}$('csub').textContent=`${s} seconden. Goed gedaan!`;cbub('Top! Even uitschudden, dan de plank.');$('cclose').textContent='Volgende: plank';inNext='in2'}else{inRes[1]=s;const sc=inRes[0]+inRes[1],st=sc<50?1:sc<100?2:3;c.plan={s:weekStart(),o:st-1};c.free=false;saveCh();$('cnum').textContent=`Week ${st}`;$('cpic').hidden=true;$('ctip').hidden=true;$('chal').classList.remove('withpic');$('cnum').style.fontSize='min(18vw,84px)';$('csub').textContent=`Muurzit ${inRes[0]} sec + plank ${s} sec. Je 8-wekenplan begint in week ${st}.`;cbub(st===1?'Mooi begin! We bouwen het rustig op.':st===2?'Goede basis! Je slaat week 1 over.':'Sterk! Je start in week 3.');confetti('cconf');inNext=null;renderPlan()}}
-else if(cStart){const s=Math.floor((performance.now()-cStart)/1000);if(s>0)famPush(act,{kind:'muurzit',value:s,cid:'wb'+Date.now()});dareDone('muurzit',s);if(s>c.wb){c.wb=s;saveCh();$('csub').textContent=`Nieuw record: ${s} sec!`;cbub('Nieuw record! Proost!');beep(880,200);setTimeout(()=>beep(1320,300),220);confetti('cconf')}else{$('csub').textContent=`${s} sec. Record: ${c.wb} sec.`;cbub('Goed gedaan! Volgende keer pak je het record.')}}
+if(cm==='pl'){dareDone('plank',ok?c.pl+1:c.pl);if(ok){c.pl++;c.pd=today();saveCh();famPush(act,{kind:'plank',value:c.pl,cid:'pl'+c.pl});$('cnum').textContent='Gelukt!';$('cnum').style.fontSize='min(18vw,84px)';cbub('Topper! Morgen 5 seconden langer.');foxDance('#chal .vos');beep(880,200);setTimeout(()=>beep(1320,300),220);confetti('cconf')}else{cbub('Bijna! Morgen gewoon opnieuw proberen.')}}
+else if(cm==='in1'||cm==='in2'){const s=cStart?Math.floor((performance.now()-cStart)/1000):0;if(cm==='in1'){inRes[0]=s;if(s>0)famPush(act,{kind:'muurzit',value:s,cid:'wb'+Date.now()});if(s>c.wb){c.wb=s;saveCh()}$('csub').textContent=`${s} seconden. Goed gedaan!`;cbub('Top! Even uitschudden, dan de plank.');$('cclose').textContent='Volgende: plank';inNext='in2'}else{inRes[1]=s;const sc=inRes[0]+inRes[1],st=sc<50?1:sc<100?2:3;c.plan={s:weekStart(),o:st-1};c.free=false;saveCh();$('cnum').textContent=`Week ${st}`;$('cpic').hidden=true;$('ctip').hidden=true;$('chal').classList.remove('withpic');$('cnum').style.fontSize='min(18vw,84px)';$('csub').textContent=`Muurzit ${inRes[0]} sec + plank ${s} sec. Je 8-wekenplan begint in week ${st}.`;foxDance('#chal .vos');cbub(st===1?'Mooi begin! We bouwen het rustig op.':st===2?'Goede basis! Je slaat week 1 over.':'Sterk! Je start in week 3.');confetti('cconf');inNext=null;renderPlan()}}
+else if(cStart){const s=Math.floor((performance.now()-cStart)/1000);if(s>0)famPush(act,{kind:'muurzit',value:s,cid:'wb'+Date.now()});dareDone('muurzit',s);if(s>c.wb){c.wb=s;saveCh();$('csub').textContent=`Nieuw record: ${s} sec!`;cbub('Nieuw record! Kijk, ik dans!');foxDance('#chal .vos');beep(880,200);setTimeout(()=>beep(1320,300),220);confetti('cconf')}else{$('csub').textContent=`${s} sec. Record: ${c.wb} sec.`;cbub('Goed gedaan! Volgende keer pak je het record.')}}
 renderChal()}
 $('plgo').addEventListener('click',()=>chalOpen('pl'));$('wbgo').addEventListener('click',()=>chalOpen('wb'));
 $('cstop').addEventListener('click',()=>{if(cReady){chalGo();return}if(!cStart){clearInterval(ct);keepAwake(false);$('chal').hidden=true;document.documentElement.style.overflow='';return}chalEnd(false)});
@@ -914,12 +1101,16 @@ document.querySelectorAll('.sndb').forEach(b=>b.addEventListener('click',()=>{so
 
 // piste-badges
 const skiDone=()=>{const c=chOf(act);return c.ski||(c.ski=[])};
-function renderBadges(){if(!$('badges'))return;const dn=skiDone();
-document.querySelectorAll('.okb').forEach(b=>{const on=dn.includes(SKI[b.dataset.ok].n);b.setAttribute('aria-pressed',on);b.textContent=on?'Gelukt!':'Gelukt? Vink af'});
-$('badges').innerHTML=LVS.map((L,lv)=>{const all=SKI.filter(d=>d.lv===lv),k=all.filter(d=>dn.includes(d.n)).length,got=k===all.length;
-return `<div class="bdg ${got?'got':''}"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="${got?L[2]:'none'}" stroke="${L[2]}" stroke-width="3" ${got?'':'stroke-dasharray="4 4"'}/>${got?'<path d="M12 21l5 5 11-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>':`<text x="20" y="25" text-anchor="middle" font-size="13" font-weight="800" fill="${L[2]}">${k}/${all.length}</text>`}</svg><b>${L[1].replace(' piste','')}</b></div>`}).join('')}
+function renderBadges(){if(!$('piste'))return;const dn=skiDone();
+document.querySelectorAll('.okb[data-ok]').forEach(b=>{const on=dn.includes(SKI[b.dataset.ok].n);b.setAttribute('aria-pressed',on);b.textContent=on?'Gelukt!':'Gelukt? Vink af'});
+LVS.forEach((L,lv)=>{const all=SKI.filter(d=>d.lv===lv),k=all.filter(d=>dn.includes(d.n)).length,got=k===all.length;const kk=document.querySelector(`[data-lvk="${lv}"]`);if(kk)kk.textContent=got?'badge verdiend!':`${k} van ${all.length} gelukt`;const bb=document.querySelector(`[data-lvb="${lv}"]`);if(bb)bb.innerHTML=`<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="${got?L[2]:'none'}" stroke="${L[2]}" stroke-width="3" ${got?'':'stroke-dasharray="4 4"'}/>${got?'<path d="M12 21l5 5 11-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>':`<text x="20" y="25" text-anchor="middle" font-size="13" font-weight="800" fill="${L[2]}">${k}/${all.length}</text>`}</svg>`});renderToday()}
 $('piste').addEventListener('click',e=>{const b=e.target.closest('.okb');if(!b)return;const d=SKI[b.dataset.ok],dn=skiDone(),i=dn.indexOf(d.n);
-if(i>=0)dn.splice(i,1);else{dn.push(d.n);const all=SKI.filter(x=>x.lv===d.lv);if(all.every(x=>dn.includes(x.n))){famPush(act,{kind:'badge',value:d.lv,cid:'bd'+d.lv});confetti('pconf');beep(880,200);setTimeout(()=>beep(1320,300),220)}}saveCh();renderBadges()});
+if(i>=0)dn.splice(i,1);else{dn.push(d.n);const all=SKI.filter(x=>x.lv===d.lv);if(all.every(x=>dn.includes(x.n))){famPush(act,{kind:'badge',value:d.lv,cid:'bd'+d.lv});confetti('pconf');foxDance('.ifox');beep(880,200);setTimeout(()=>beep(1320,300),220)}}saveCh();renderBadges()});
+
+function renderToday(){const el=$('today');if(!el)return;const dn=skiDone(),g=goalOf(),gl=g?g.lv:1;
+let i=SKI.findIndex(d=>d.lv<=gl&&!dn.includes(d.n));if(i<0)i=SKI.findIndex(d=>!dn.includes(d.n));const all=i<0;if(all)i=Math.floor(Date.now()/864e5)%SKI.length;const d=SKI[i],w=WKX[wkIdx()];
+el.innerHTML=`<h2>Vandaag op de berg</h2><div class="tday"><span class="lvb">${document.querySelector(`[data-lvb="${d.lv}"]`)?.innerHTML||''}</span><div><b>${esc(d.n)}</b><p style="margin:2px 0 0;color:var(--soft)">${all?'Alles al gelukt! Deze nog een keer, voor de lol.':LVS[d.lv][1]+(g?` · past bij je doel`:'')}</p></div></div><button type="button" class="go2" data-go="${i}">Bekijk oefening</button>${wkDone()?`<p class="meta" style="text-align:left;margin:10px 0 0">Thuis geoefend: <b>${esc(w.n)}</b>. Probeer nu <b>${esc(w.s)}</b>.</p>`:''}`}
+$('today').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const i=+b.dataset.go,el=$('ski'+i);el.closest('details').open=true;el.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})});
 
 // familie (online via Supabase)
 const SB='https://zkahlgufegdazeideggw.supabase.co',SBK='sb_publishable_Ev-c8AnkkCz6GPVqG68JtA_rHAu0R7B';
@@ -946,12 +1137,15 @@ const urlCode=(()=>{try{const c=new URLSearchParams(location.search).get('code')
 function vcolPick(){return `<div class="vcol" id="vcol">${Object.entries(VCOL).map(([k,c])=>`<button type="button" data-c="${k}" aria-pressed="${k===famColor}"><span class="vdot" style="background:${c}"></span>${k==='rood'?'Rood':k==='sneeuw'?'Sneeuw':'Zilver'}</button>`).join('')}</div>`}
 const STK=[['top','Top!'],['sterk','Sterk!'],['proost','Proost!'],['vuur','Vuur!']];
 const ago=t=>{const m=Math.round((Date.now()-new Date(t))/60000);return m<2?'net':m<60?`${m} min geleden`:m<1440?`${Math.round(m/60)} uur geleden`:m<2880?'gisteren':`${Math.round(m/1440)} dagen geleden`};
-const feedTxt=e=>e.kind==='training'?`deed een training${e.value?` (${e.value} min)`:''}`:e.kind==='plank'?`haalde plank-niveau ${e.value}`:e.kind==='muurzit'?`hield de muurzit ${e.value} sec vol`:`verdiende de badge ${(LVS[e.value]||['',''])[1]}`;
+const feedTxt=e=>e.kind==='training'?`deed een training${e.value?` (${e.value} min)`:''}`:e.kind==='plank'?`haalde plank-niveau ${e.value}`:e.kind==='muurzit'?`hield de muurzit ${e.value} sec vol`:(e.value>=10?`verdiende de badge ${(SBG.find(x=>x.v===e.value)||{n:'?'}).n}`:`verdiende de badge ${(LVS[e.value]||['',''])[1]}`);
 const kindNm=k=>k==='plank'?'plank-ladder':k==='muurzit'?'muurzit':'een training';
 function duelTxt(d){const u=d.kind==='muurzit'?' sec':'';if(!d.done)return `${esc(d.from)} daagde ${esc(d.to)} uit voor ${kindNm(d.kind)}. Wacht op ${esc(d.to)}.`;
 if(d.kind==='training')return `${esc(d.to)} nam de uitdaging van ${esc(d.from)} aan en deed een training!`;
 const a=d.from_value||0,b=d.to_value||0,lbl=d.kind==='plank'?'niveau ':'';const res=b>a?`${esc(d.to)} wint!`:b<a?`${esc(d.from)} wint!`:'Gelijkspel!';
 return `${kindNm(d.kind)[0].toUpperCase()+kindNm(d.kind).slice(1)}: ${esc(d.to)} ${lbl}${b}${u} tegen ${esc(d.from)} ${lbl}${a}${u}. <b>${res}</b>`}
+function missionHtml(b){const m=b.mission;if(!m||!m.goal)return '';const T={training:`Samen ${m.goal} trainingen`,muurzit:`Samen ${m.goal} seconden muurzit`,iedereen:'Iedereen minstens 2 trainingen',plank:`Samen ${m.goal} keer de plank-ladder halen`},U={training:'',muurzit:' sec',iedereen:'',plank:''},pc=Math.min(100,Math.round(m.done/m.goal*100)),ok=m.done>=m.goal;
+if(ok){const k='vosfit-mis-'+weekStart()+'-'+b.me;try{if(!localStorage.getItem(k)){localStorage.setItem(k,'1');setTimeout(()=>confetti('pconf'),200)}}catch(e){}}
+return `<div class="goal mis"><b>Familie-missie van de week</b><div class="mist">${T[m.kind]||''}</div><div class="gbar"><i style="width:${pc}%"></i></div><div class="sub" style="margin-top:4px">${m.kind==='iedereen'?`${m.done} van ${m.goal} klaar`:`${m.done} van ${m.goal}${U[m.kind]}`}</div>${ok?'<div style="margin-top:6px;font-weight:800">Missie gelukt! Samen zijn jullie een sterke roedel.</div>':''}<div class="mper">${(m.per||[]).map(x=>`<span>${foxIcon(x.color,'mfox')} ${esc(x.name)} <b>${x.n}${U[m.kind]}</b></span>`).join('')}</div></div>`}
 function myFoxNote(){const f=foxOf();return `<div style="display:flex;align-items:center;gap:8px">${foxIcon(f.k,'mfox')}<span>Je vos: <b>${esc(f.n||FOXES[f.k].n)}</b> · wijzig bij Mijn vos</span></div>`}
 let famMore=false,famRx=null;
 function renderFam(){const box=$('famin');if(!box)return;const f=famOf(act);if(!f||!(lastBoard&&lastBoard.pid===act)){$('dares').innerHTML='';$('chdot').hidden=true}
@@ -972,7 +1166,7 @@ ${(()=>{$('dares').innerHTML=(b.dares||[]).map(d=>`<div class="dare"><span>${esc
 <div class="goal"><b>Weekduel</b><span class="sub"> · maandag een nieuwe ronde</span>${podium}<details class="pinfo"><summary>Hoe werken de punten?</summary><ul><li><b>Training: 10 punten.</b> 2 dagen achter elkaar: 12, 3 of meer dagen: 15. Maximaal 2 trainingen per dag.</li><li><b>Muurzit:</b> 1 punt per 5 sec beter dan je eigen record. De eerste keer: 2 punten.</li><li><b>Plank-ladder:</b> 2 punten per niveau hoger.</li><li><b>Duel gewonnen:</b> 3 punten. <b>Piste-badge:</b> 5 punten.</li><li>Muurzit, plank, duels en badges samen: <b>maximaal 5 punten per dag</b>.</li></ul><p>Je strijdt dus tegen je eigen record: zo kan iedereen winnen, groot of klein.</p></details></div>
 
 <div class="goal"><b>Scorebord</b>${(()=>{const mi=rank.findIndex(m=>m.id===b.me),me=rank[mi],up=mi>0?rank[mi-1]:null,gap=up?P(up)-P(me):0;return me?`<div class="sgap">${mi===0?(P(me)>0?'Jij staat bovenaan!':'Doe een training en kom bovenaan.'):gap>0?`Nog <b>${gap}</b> ${gap===1?'punt':'punten'} tot ${esc(up.name)}`:`Gelijk met ${esc(up.name)}. Eén training en je staat voor!`}</div>`:''})()}<div class="sb">${rank.map((m,i)=>`<div class="sr${m.id===b.me?' me':''}"><span class="sn">${i+1}</span>${fx(m,'mfox')}<div class="si"><b>${esc(m.name)}</b><small>${m.week} deze week · ${m.total} totaal${m.plank?` · plank ${m.plank}`:''}${m.muurzit?` · muurzit ${m.muurzit}s`:''}</small></div><div class="sp"><b>${P(m)}</b><small>punten</small>${m.id===b.me?'':`<button data-dto="${m.id}" data-nm="${esc(m.name)}">Daag uit</button>`}</div></div>`).join('')}</div><div id="dpick" hidden></div></div>
-<div class="goal"><b>Samen naar de piste</b><div>${b.goal_done} van ${b.goal_target} trainingen samen${days?` · nog ${days} dagen`:''}</div><div class="gbar"><i style="width:${gp}%"></i></div>${gp>=100?'<div style="margin-top:6px;font-weight:800">Gehaald! Iedereen is een gouden pistevos.</div>':''}</div>
+${missionHtml(b)}<div class="goal"><b>Samen naar de piste</b><div>${b.goal_done} van ${b.goal_target} trainingen samen${days?` · nog ${days} dagen`:''}</div><div class="gbar"><i style="width:${gp}%"></i></div>${gp>=100?'<div style="margin-top:6px;font-weight:800">Gehaald! Iedereen is een gouden pistevos.</div>':''}</div>
 
 <div class="goal"><b>Nieuws</b>${(b.feed||[]).length?(b.feed||[]).slice(0,famMore?15:3).map(e=>{const got=STK.filter(([k])=>e.st&&e.st[k]).map(([k,l])=>`<span class="st">${l} ${e.st[k]}</span>`).join('');return `<div class="fi">${foxIcon(e.color,'mfox')}<div><div><b>${esc(e.name)}</b> ${feedTxt(e)} <small>${ago(e.ts)}</small></div>${e.mid===b.me?(got?`<div class="stk">${got}</div>`:''):famRx===e.id?`<div class="stk">${STK.map(([k,l])=>`<button data-st="${k}" data-r="${e.id}" aria-pressed="${(e.mine||[]).includes(k)}">${l}${e.st&&e.st[k]?` ${e.st[k]}`:''}</button>`).join('')}</div>`:`<div class="stk">${got}<button class="rx" data-rx="${e.id}">Reageer</button></div>`}</div></div>`}).join('')+((b.feed||[]).length>3?`<button class="morebtn" data-more="1">${famMore?'Toon minder':'Toon meer'}</button>`:''):'<div>Hier zie je straks wat iedereen doet. Doe een training en jij staat er als eerste!</div>'}</div>
 <details class="goal"><summary>Weekbeker</summary>${lastCup.length?`<div class="cupline">${CUP}<span>Vorige week: <b>${lastCup.map(c=>esc(c.name)).join(' en ')}</b> met ${lastCup[0].n} ${b.scoring==='punten'?'punten':'trainingen'}</span></div>`:'<div>De eerste beker wordt maandag uitgereikt aan wie deze week het meest traint.</div>'}${Object.keys(cupN).length?`<div class="kastf">${M.filter(m=>cupN[m.id]).map(m=>`<span>${fx(m,'mfox')} ${esc(m.name)} ${CUP.repeat(Math.min(cupN[m.id],8))}</span>`).join('')}</div>`:''}</details>
@@ -1041,7 +1235,7 @@ let sideNow='',t0=0,S=[],cur=0,end=0,left=0,paused=false,tick=null,lastSec=-1,wa
 const C=326.7,LBL={prep:'Klaar maken',warm:'Warming-up',werk:'Gaan!',rust:'Even rust',rek:'Rekken'};
 function step(i){cur=Math.max(0,Math.min(i,S.length-1));const s=S[cur];left=s.d*1000;end=performance.now()+left;lastSec=-1;
 const pl=$('play');pl.className=s.p==='rust'||s.p==='prep'?'rest':s.p==='rek'?'rek':s.p==='warm'?'warm':'';
-$('phase').textContent=LBL[s.p]+(s.r?` · ronde ${s.r}/${cfg().r}`:'');
+$('phase').textContent=LBL[s.p]+(s.r?` · ronde ${s.r}/${s.R}`:'');
 $('pname').textContent=(s.p==='rust'||s.p==='prep'?'Hierna: ':'')+s.e.n;const tg=s.p==='werk'?target(s.e,s.d):0;$('pchips').innerHTML=(s.p==='rust'||s.p==='prep'?'':chipsOf(s.e,s.d))+'<span class="pside" id="pside" hidden></span>';$('ppic').classList.remove('flip');sideNow='';$('phow').textContent=s.p==='rust'||s.p==='prep'?'':(tg?`Doel: ongeveer ${tg} keer. `:'')+s.e.h;$('ptip').textContent=s.e.t;$('ppic').innerHTML=fig(s.e);
 const nx=S.slice(cur+1).find(x=>x.p==='werk'||x.p==='rek'||x.p==='warm');$('pnext').textContent=s.p==='werk'||s.p==='rek'||s.p==='warm'?(nx?'Daarna: '+nx.e.n:'Laatste oefening!'):'';
 const work=S.filter(x=>x.p==='werk'||x.p==='rek'||x.p==='warm'),wi=work.indexOf(s);$('pcount').textContent=wi>=0?`${wi+1} / ${work.length}`:`0 / ${work.length}`;
@@ -1055,7 +1249,8 @@ async function start(){try{ac=ac||new (window.AudioContext||window.webkitAudioCo
 keepAwake(true);
 S=plan();paused=false;t0=Date.now();document.documentElement.style.overflow='hidden';$('pause').textContent='Pauze';$('play').hidden=false;step(0);clearInterval(tick);tick=setInterval(draw,200)}
 function close(){clearInterval(tick);keepAwake(false);document.documentElement.style.overflow='';hush();$('play').hidden=true;try{wake?.release()}catch(e){}wake=null}
-function finish(){if($('play').hidden)return;close();beep(880,200);setTimeout(()=>beep(1320,300),220);const m=Math.max(1,Math.round((Date.now()-t0)/60000));addLog(m);const nw=ITEMS.find(i=>i.at===mine().length);confetti('dconf');$('donetxt').textContent=`${m} ${m===1?'minuut':'minuten'} getraind (${cfg().n}).`+(nw?` Nieuw voor je vos: ${nw.n}!`:' Je benen worden blij op de piste.');$('done').hidden=false}
+function finish(){if($('play').hidden)return;close();beep(880,200);setTimeout(()=>beep(1320,300),220);const m=Math.max(1,Math.round((Date.now()-t0)/60000)),sb0=sbGot().map(x=>x.id);addLog(m);const nw=ITEMS.find(i=>i.at===mine().length),nsb=sbGot().filter(x=>!sb0.includes(x.id));nsb.forEach(x=>famPush(act,{kind:'badge',value:x.v,cid:'sb'+x.id}));confetti('dconf');
+const g=goalOf(),dl=pickLn('done');$('donetxt').textContent=`${m} ${m===1?'minuut':'minuten'} getraind (${isWelp()?'Vossenwelp':cfg().n}).`+(nw?` Nieuw voor je vos: ${nw.n}!`:g?` Weer een stap dichter bij: ${g.n}.`:' Je benen worden blij op de piste.')+(nsb.length?` Nieuwe badge: ${nsb.map(x=>x.n).join(' en ')}!`:'');$('donefox').textContent=dl?`${foxOf().n||'Je vos'}: ${dl}`:'';boxUI($('dbox'));$('done').hidden=false;if(nw||nsb.length||boxPending()>0)setTimeout(()=>foxDance('#done .vos'),300)}
 $('start').addEventListener('click',start);
 $('stop').addEventListener('click',close);
 $('back').addEventListener('click',()=>{$('done').hidden=true});
