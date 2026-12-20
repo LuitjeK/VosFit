@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ee6a1f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="VosFit">
+<title>VosFit</title>
+<meta name="claude:search" content="VosFit is een vrolijke trainingsapp om thuis met eigen lichaamsgewicht fit te worden voor de wintersport. Je kiest een tempo, start een training met timer, bewegende poppetjes en uitleg per oefening, en houdt een logboek bij. Een vosje met een praatwolkje moedigt je aan. Installeerbaar als app, met back-up, gezinsprofielen, uitdagingen zoals plank-ladder en muurzit-record, en een pistekaart en verdient bij elke training iets nieuws, zoals een muts of ski's. Warme après-ski-sfeer met een vosje als mascotte, oranje en sneeuwwit. Lijkt op een interval- of HIIT-timer voor skiërs, met ook oefeningen op de piste van gevorderd tot expert.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sel:light-dark(#1b2a4a,#ee6a1f);--holdbg:light-dark(#1b2a4a,#5b7cc4);--bg:light-dark(#fbf6ef,#131d33);--card:light-dark(#ffffff,#1c2944);--ink:light-dark(#1b2440,#f3eee7);--soft:light-dark(#5d6379,#aab3c8);--fox:#ee6a1f;--fox2:#c9500f;--night:#1b2a4a;--berry:#d8324f;--line:light-dark(#eadfd2,#2c3b5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px}
+button:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.fig{stroke:currentColor;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:linear-gradient(#f08a3e,#ee6a1f 45%,#e0553a);color:#fff;position:relative;overflow:hidden;padding:26px 0 120px}
+header .wrap{position:relative;z-index:2}
+header h1{font-size:clamp(42px,10vw,56px);font-weight:700;text-shadow:0 3px 0 #c9500f}
+header p{margin:6px 0 0;font-weight:700;opacity:.95;max-width:20em}
+.range{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:130px;display:block;z-index:1}
+.hfox{position:absolute;right:max(14px,calc(50% - 370px));bottom:22px;width:96px;z-index:3;animation:bob 3.2s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes bob{50%{transform:translateY(-4px) rotate(-2deg)}}
+.flakes{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.flakes i{position:absolute;top:-8px;border-radius:50%;background:#fff;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(var(--dx),var(--fy,320px))}}
+nav{display:flex;gap:4px;margin:-28px auto 0;position:relative;z-index:4;background:var(--card);border-radius:18px;padding:5px;box-shadow:0 6px 18px #0002}
+nav button{flex:1 1 auto;min-width:0;padding:0 8px;border-radius:13px;font-size:clamp(13px,3.6vw,17px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:transparent;color:var(--ink);font-family:Fredoka,sans-serif;font-weight:600;transition:background .2s}
+nav button[aria-selected=true]{background:var(--sel);color:#fff}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="v-base" viewBox="0 0 40 40">
+<path d="M14 36 Q3 34 3 24 Q3 17 8 16 Q6 24 15 29Z" fill="#ee6a1f"/><path d="M8 16 Q3 17 3 24 Q5 20 9 20Z" fill="#fff"/>
+<path d="M13 37 Q11 23 20 18 Q29 23 27 37Z" fill="#ee6a1f"/><path d="M17 37 Q16 27 20 22 Q24 27 23 37Z" fill="#fff"/>
+<path d="M15 37 v-3 M25 37 v-3" stroke="#1b2a4a" stroke-width="2" stroke-linecap="round"/>
+<path d="M13 11 L12 3 L18 8Z M27 11 L28 3 L22 8Z" fill="#ee6a1f"/><path d="M13.6 9 L13.2 5 L16 7.6Z M26.4 9 L26.8 5 L24 7.6Z" fill="#1b2a4a"/>
+<path d="M12 11 Q20 5 28 11 L20 22Z" fill="#ee6a1f"/><path d="M14 13.5 Q20 16.5 26 13.5 L20 22Z" fill="#fff"/>
+<circle cx="20" cy="21.3" r="1.3" fill="#1b2a4a"/><circle cx="17.3" cy="13.6" r=".9" fill="#1b2a4a"/><circle cx="22.7" cy="13.6" r=".9" fill="#1b2a4a"/>
+</symbol>
+<symbol id="v-bril" viewBox="0 0 40 40"><rect x="13.2" y="8.6" width="13.6" height="3.6" rx="1.8" fill="#1b2a4a"/><rect x="14.4" y="9.2" width="5" height="2.4" rx="1.2" fill="#8fd3ff"/><rect x="20.6" y="9.2" width="5" height="2.4" rx="1.2" fill="#8fd3ff"/></symbol>
+<symbol id="v-goud" viewBox="0 0 40 40"><rect x="13.2" y="8.6" width="13.6" height="3.6" rx="1.8" fill="#b8860b"/><rect x="14.4" y="9.2" width="5" height="2.4" rx="1.2" fill="#ffd34d"/><rect x="20.6" y="9.2" width="5" height="2.4" rx="1.2" fill="#ffd34d"/><path d="M27.5 6 l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6Z" fill="#fff"/></symbol>
+<symbol id="v-sjaal" viewBox="0 0 40 40"><path d="M14.5 21.5 Q20 25 25.5 21.5 L25 24 Q20 26.5 15 24Z" fill="#d8324f"/><path d="M23 23.5 l2 6 l2.6-1Z" fill="#d8324f"/></symbol>
+<symbol id="v-muts" viewBox="0 0 40 40"><path d="M12.4 10.4 Q13 2.5 20 2.2 Q27 2.5 27.6 10.4Z" fill="#d8324f"/><rect x="12" y="8.6" width="16" height="2.8" rx="1.4" fill="#fff"/><circle cx="20" cy="2" r="2.3" fill="#fff"/></symbol>
+<symbol id="v-ski" viewBox="0 0 40 40"><path d="M30.5 38 L34 8 Q34.6 6 35.6 7.4 M33.5 38 L37 9 Q37.6 7 38.6 8.4" stroke="#1b2a4a" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M30.8 36 L33.6 12 M33.8 36 L36.6 13" stroke="#ee6a1f" stroke-width="1" stroke-linecap="round"/></symbol>
+<symbol id="v-choco" viewBox="0 0 40 40"><rect x="5.5" y="30" width="6" height="7" rx="1.2" fill="#fff" stroke="#1b2a4a" stroke-width=".7"/><path d="M11.5 32 q2 0 2 1.6 t-2 1.6" fill="none" stroke="#1b2a4a" stroke-width=".7"/><rect x="5.5" y="32.5" width="6" height="1.4" fill="#d8324f"/><path d="M7.5 28.5 q-1-1.3 0-2.6 M9.5 28.5 q-1-1.3 0-2.6" stroke="#fff" stroke-width=".7" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="v-medaille" viewBox="0 0 40 40"><path d="M17.5 23 L20 28 L22.5 23" stroke="#3d7be0" stroke-width="1.4" fill="none"/><circle cx="20" cy="29.5" r="2.6" fill="#e5b33a" stroke="#b8860b" stroke-width=".6"/></symbol>
+<symbol id="fox" viewBox="0 0 40 40"><use href="#v-base"/><use href="#v-sjaal"/><use href="#v-bril"/></symbol>
+</defs></svg>
+<header>
+  <div class="flakes" id="flakes" aria-hidden="true"></div>
+  <div class="wrap">
+    <h1>VosFit</h1>
+    <p>Thuistraining met eigen gewicht, en oefeningen op de latten.</p>
+  </div>
+  <svg class="range" viewBox="0 0 400 130" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 130V62 L38 30 L76 52 L124 12 L170 48 L214 22 L262 56 L318 16 L360 44 L400 26 V130Z" fill="#ffffff40"/>
+    <path d="M124 12 L113 22 L119 21 L124 26 L129 21 L136 23Z M318 16 L306 26 L312 25 L318 30 L324 25 L330 27Z M214 22 L205 30 L210 29 L214 33 L219 29 L224 31Z" fill="#fff"/>
+    <path d="M0 130V86 L46 50 L92 80 L150 38 L206 82 L258 46 L314 84 L362 54 L400 78 V130Z" fill="#1b2a4a"/>
+    <path d="M46 50 L36 58 L42 57 L46 62 L51 57 L57 59Z M150 38 L138 48 L145 46 L150 52 L155 46 L163 49Z M258 46 L247 55 L253 54 L258 59 L263 54 L270 56Z M362 54 L352 62 L358 61 L362 66 L367 61 L373 63Z" fill="#fff"/>
+    <g fill="#2f6b5a"><path d="M30 112 l7-20 l7 20Z M48 116 l6-17 l6 17Z M338 114 l7-21 l7 21Z"/></g>
+    <g fill="#fff"><path d="M37 92 l-3 8 l3-2 l3 2Z M54 99 l-2.6 7 l2.6-1.6 l2.6 1.6Z M345 93 l-3 8 l3-2 l3 2Z"/></g>
+    <path d="M0 130 V108 Q70 92 150 106 T300 100 T400 104 V130Z" fill="var(--bg)"/>
+  </svg>
+  <svg class="hfox vos" viewBox="0 0 40 40" aria-hidden="true"><use href="#fox"/></svg>
+</header>
+
+<div class="wrap">
+  <nav role="tablist">
+    <button id="tab-thuis" role="tab" aria-selected="true" data-v="thuis">Thuis</button>
+    <button id="tab-vos" role="tab" aria-selected="false" data-v="vos">Mijn vos</button>
+    <button id="tab-chal" role="tab" aria-selected="false" data-v="chal">Uitdagingen</button>
+    <button id="tab-piste" role="tab" aria-selected="false" data-v="piste">Piste</button>
+  </nav>
+</div>
+
+<style>
+main{padding:22px 0 60px}
+section{margin-top:26px}
+h2{font-size:28px;margin-bottom:12px}
+.card{background:var(--card);border-radius:20px;padding:18px;box-shadow:0 2px 0 var(--line)}
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.levels button{background:var(--bg);color:var(--ink);border:2px solid var(--line);padding:10px 6px;line-height:1.2}
+.levels button b{display:block;font-family:Fredoka,sans-serif;font-size:17px}
+.levels button small{color:var(--soft);font-size:13px}
+.levels button[aria-pressed=true]{border-color:var(--fox);background:var(--fox);color:#fff}
+.levels button[aria-pressed=true] small{color:#fff}
+.rest{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px;font-weight:800}
+#rests{display:flex;gap:6px}#rests button{min-height:40px;min-width:52px;padding:0 10px;border-radius:12px;background:var(--bg);color:var(--ink);border:2px solid var(--line);font-weight:800}#rests button[aria-pressed=true]{background:var(--sel);border-color:var(--sel);color:#fff}
+.strip-h{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px}.strip-h b{font-family:Fredoka,sans-serif;font-size:18px}.strip-h small{color:var(--soft)}
+.strip{display:flex;gap:8px;overflow-x:auto;padding:8px 2px 6px;scroll-snap-type:x proximity}
+.strip button{flex:none;width:76px;display:grid;justify-items:center;gap:4px;padding:6px 4px;border-radius:14px;background:var(--bg);border:2px solid transparent;color:var(--ink);font-size:12px;font-weight:800;line-height:1.15;scroll-snap-align:start}
+.strip button[aria-pressed=true]{border-color:var(--fox)}
+.strip .pic{width:60px;aspect-ratio:1;overflow:hidden;border-radius:12px;background:radial-gradient(ellipse 80% 30% at 50% 100%,#fff 0 70%,transparent 72%),linear-gradient(#d9ecf9,#f4faff);color:#1b2a4a}
+.exinfo{background:var(--bg);border-radius:14px;padding:12px 14px;margin-top:6px}
+.exinfo b{font-family:Fredoka,sans-serif;font-size:18px}.exinfo p{margin:4px 0 0;font-size:15px}.exinfo .how{font-weight:800}
+.go{width:100%;margin-top:14px;background:var(--berry);color:#fff;font-family:Fredoka,sans-serif;font-size:24px;font-weight:600;padding:16px;border-radius:18px;box-shadow:0 5px 0 #9e1f36}
+.go:active{transform:translateY(3px);box-shadow:0 2px 0 #9e1f36}
+.meta{margin:10px 0 0;text-align:center;color:var(--soft);font-size:14px}
+.week{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.wfox{width:58px;flex:none}
+.dots{display:flex;gap:8px}
+.dots i{width:30px;height:30px;border-radius:50%;border:3px solid var(--fox);display:block}
+.dots i.on{background:var(--fox)}
+</style>
+<main class="wrap" id="v-thuis">
+<style>
+.who{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 14px}
+.who b{font-family:Fredoka,sans-serif;font-size:17px;margin-right:4px}
+.who button{min-height:40px;padding:4px 14px;border-radius:999px;font-weight:800;background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.who button[aria-pressed=true]{background:var(--sel);border-color:var(--sel);color:#fff}
+.who .add{border-style:dashed;color:var(--soft)}
+.who [data-p='~']{border:0;background:none;text-decoration:underline;padding:4px 6px}
+#pform{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 14px}
+#pform[hidden]{display:none}
+#pform input{flex:1 1 160px;font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:2px solid var(--line);padding:0 12px;background:var(--card);color:var(--ink)}
+#pform button{padding:0 14px;font-weight:800}
+#psave{background:var(--fox);color:#fff}#pdel{background:transparent;color:var(--berry)}#pcancel{background:transparent;color:var(--soft)}
+</style>
+  <div class="who" id="who"></div>
+  <form id="pform" hidden><input id="pnm" maxlength="20" placeholder="Naam" aria-label="Naam"><button id="psave" type="submit">Opslaan</button><button id="pdel" type="button">Verwijder</button><button id="pcancel" type="button">Annuleer</button></form>
+  <section class="card" style="margin-top:0">
+    <h2>Kies je tempo</h2>
+    <div class="levels" id="levels"></div>
+    <div class="rest"><span>Rust tussendoor</span><div id="rests"></div></div>
+    <button class="go" id="start">Start training</button>
+    <p class="meta" id="dur"></p>
+    <div class="strip-h"><b>In deze training</b><small>Tik voor uitleg</small></div>
+    <div class="strip scroll" id="strip"></div>
+    <div class="exinfo" id="exinfo" hidden aria-live="polite"></div>
+  </section>
+
+  <section class="card week">
+    <svg class="wfox vos" viewBox="0 0 40 40" aria-hidden="true"><use href="#fox"/></svg>
+    <div style="flex:1"><h3 style="font-size:22px">Deze week</h3><span id="wk" style="color:var(--soft)"></span></div>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+  </section>
+<style>
+#mapsec svg{width:100%;display:block;border-radius:16px;margin-top:4px}
+#mapsec text{font:800 12px Nunito,sans-serif;fill:#1b2a4a;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+#mapnext{margin:0;color:var(--soft)}
+</style>
+  <section class="card" id="mapsec">
+    <h2>Pistekaart</h2>
+    <p id="mapnext"></p>
+    <svg id="map" viewBox="0 0 360 480" role="img" aria-label="Pistekaart met jouw route naar beneden"></svg>
+  </section>
+
+
+<style>
+.group h3{font-size:20px;margin:22px 0 10px;color:var(--fox2)}
+:root[data-theme=dark] .group h3{color:#ff9a5c}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .group h3{color:#ff9a5c}}
+.ex{background:var(--card);border-radius:18px;margin-bottom:8px;overflow:hidden}
+.ex summary{display:grid;grid-template-columns:64px minmax(0,1fr) 22px;gap:12px;align-items:center;padding:8px 12px 8px 8px;cursor:pointer;list-style:none}
+.ex summary::-webkit-details-marker{display:none}
+.ex summary:focus-visible{outline:3px solid var(--berry);outline-offset:-3px;border-radius:18px}
+.ex .chev{width:22px;height:22px;transition:transform .2s;color:var(--soft)}
+.ex[open] .chev{transform:rotate(180deg)}
+.ex .more{padding:0 16px 14px 84px}
+@media(max-width:420px){.ex .more{padding-left:16px}}
+.ex .pic{background:radial-gradient(ellipse 80% 30% at 50% 100%,#fff 0 70%,transparent 72%),linear-gradient(#d9ecf9,#f4faff);border-radius:14px;color:#1b2a4a;aspect-ratio:1}
+.ex b{font-family:Fredoka,sans-serif;font-size:18px;font-weight:600}
+.ex p{margin:2px 0 0;font-size:15px;color:var(--soft)}
+.tag{display:inline-block;margin-left:8px;font-size:12px;font-weight:800;border-radius:999px;padding:1px 9px;background:var(--fox);color:#fff;vertical-align:2px}.tag.hold{background:var(--holdbg)}
+.ex .how{color:var(--soft);font-weight:600;margin-top:2px;font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ex[open] .how{display:block;color:var(--ink);font-weight:700}
+.ex .more p{color:var(--ink)}
+.ex .why{color:var(--ink);font-size:14px;margin-top:4px}
+.exinfo .why{font-size:14px}.exinfo .why::before,.ex .why::before{content:"Op de piste: ";font-weight:800;color:var(--berry)}
+</style>
+
+</main>
+
+<style>
+.pintro{position:relative;overflow:hidden;padding-right:110px;min-height:150px}
+.pintro>*{position:relative;z-index:2}.pintro .flakes{position:absolute;z-index:1}
+.ifox{position:absolute!important;right:12px;bottom:6px;width:92px}
+.ski{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;background:var(--card);border-radius:18px;padding:10px 10px 14px;margin-bottom:12px}
+.ski svg{width:100%;max-height:230px;border-radius:14px;display:block}
+.ski>div{padding:0 6px}
+.ski b{font-family:Fredoka,sans-serif;font-size:19px;font-weight:600}
+.ski p{margin:4px 0 0;color:var(--soft);font-size:15px}
+.ski .how{color:var(--ink);font-weight:700}
+.lvl{display:inline-block;width:16px;height:16px;border-radius:4px;margin-right:8px;vertical-align:-1px;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.group h3 small{font-family:Nunito,sans-serif;font-size:14px;color:var(--soft);font-weight:600}
+@media(min-width:620px){.ski{grid-template-columns:240px minmax(0,1fr);align-items:center}}
+</style>
+<style>
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.ch{background:var(--card);border-radius:20px;padding:18px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center}
+.ch svg{width:64px}
+.ch h3{font-size:21px}
+.ch p{margin:4px 0 10px;color:var(--soft);font-size:15px}
+.ch .big{font-family:Fredoka,sans-serif;font-size:30px;font-weight:700;color:var(--ink)}
+.ch button{background:var(--fox);color:#fff;font-weight:800;padding:0 16px}
+.ch button:disabled{background:var(--line);color:var(--soft)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--soft);font-weight:800}
+td:first-child{font-weight:800}
+tr.me td{background:light-dark(#fff2e8,#2a2f45)}
+</style>
+<main class="wrap" id="v-vos" hidden>
+<style>
+#vossec .vg{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;align-items:center}
+#vossec .big{width:130px;background:radial-gradient(ellipse 80% 22% at 50% 96%,#fff 0 70%,transparent 72%),linear-gradient(#d9ecf9,#f4faff);border-radius:20px;padding:6px}
+#vosnext{margin:0 0 10px;font-weight:800;font-size:17px}
+.bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--fox);border-radius:99px;transition:width .6s}
+.kast{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px;margin-top:16px}
+.kast button{position:relative;display:grid;justify-items:center;gap:4px;padding:10px 6px 8px;border-radius:16px;background:var(--bg);border:2px solid var(--line);color:var(--ink);font-size:13px;font-weight:800;line-height:1.2;min-height:112px}
+.kast button svg{width:54px;height:40px}
+.kast button small{font-weight:700;color:var(--soft);font-size:12px}
+.kast button.lock{cursor:default}.kast button.lock svg{filter:grayscale(1);opacity:.3}
+.kast button.lock::after{content:"";position:absolute;top:8px;right:8px;width:14px;height:16px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 16'%3E%3Cpath d='M3 7V5a4 4 0 0 1 8 0v2' fill='none' stroke='%238a93a6' stroke-width='2'/%3E%3Crect x='1' y='7' width='12' height='9' rx='2' fill='%238a93a6'/%3E%3C/svg%3E")}
+.kast button[aria-pressed=true]{border-color:var(--fox);background:light-dark(#fff2e8,#3a2a22)}
+.kast button[aria-pressed=false].got small::after{content:" · uit"}
+</style>
+  <section class="card" id="vossec" style="margin-top:0">
+    <h2>Jouw vos</h2>
+    <div class="vg"><svg class="vos big" viewBox="0 0 40 40" aria-hidden="true"></svg><div><p id="vosnext"></p><div class="bar"><i id="vosbar"></i></div><p class="meta" style="text-align:left;margin-top:10px">Elke training levert iets op. Tik op een verdiend item om het aan of uit te doen.</p></div></div>
+    <div class="kast" id="items"></div>
+  </section>
+<style>
+.log{list-style:none;padding:0;margin:0}
+.log li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.log li span{flex:1}
+.log li small{color:var(--soft)}
+.log button{background:transparent;color:var(--soft);width:44px;font-size:22px}
+</style>
+  <section class="card">
+    <h2>Logboek</h2>
+    <ul class="log" id="log"></ul>
+  </section>
+<style>
+#backup textarea{width:100%;min-height:90px;font:13px/1.4 ui-monospace,monospace;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:10px;margin-top:8px}
+#backup .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#backup button{padding:0 16px;font-weight:800;background:var(--fox);color:#fff}
+#backup button.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+#bkmsg{margin:8px 0 0;font-weight:700;color:var(--fox2)}
+</style>
+  <section class="card" id="backup">
+    <h2>Back-up</h2>
+    <p style="margin:0;color:var(--soft)">Je trainingen, profielen en records staan op dit apparaat. Maak af en toe een back-up: kopieer de code en stuur hem naar jezelf, bijvoorbeeld via WhatsApp of mail. Zo kun je alles terugzetten of overzetten naar een andere telefoon.</p>
+    <div class="row"><button id="bkcopy">Kopieer back-up</button><button class="ghost" id="bkdl">Download bestand</button></div>
+    <textarea id="bktext" aria-label="Back-up code" placeholder="Plak hier een back-up code om terug te zetten"></textarea>
+    <div class="row"><button class="ghost" id="bkload">Zet back-up terug</button><button id="bkyes" hidden>Ja, vervang alles</button></div>
+    <p id="bkmsg" aria-live="polite"></p>
+  </section>
+</main>
+
+<main class="wrap" id="v-chal" hidden>
+  <section class="card" style="margin-top:0;background:linear-gradient(#ee6a1f,#e0553a);color:#fff">
+    <h2>Uitdagingen</h2>
+    <p style="margin:0">Kleine wedstrijdjes voor tussendoor. Je doet ze als <b id="chwho"></b>. Wie wordt de sterkste vos van de familie?</p>
+  </section>
+  <section class="cgrid">
+    <div class="ch"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 C24 12 32 15 31 25 C30 33 25 37 20 37 C14 37 9 33 9 26 C9 20 13 17 14 11 C17 15 17 18 19 20 C20 14 18 9 20 4Z" fill="#ee6a1f"/><path d="M20 20 C23 24 26 27 25 31 C24 35 22 36 20 36 C17 36 15 34 15 31 C15 28 18 26 18 23 C19 25 20 26 20 27 Z" fill="#ffd34d"/></svg>
+      <div><h3>Weekstreak</h3><div class="big" id="streak"></div><p id="streakt"></p></div></div>
+    <div class="ch"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="fig" stroke="#1b2a4a"><line x1="6" y1="90" x2="94" y2="90" stroke-width="3" opacity=".35"/><line x1="27" y1="69" x2="54" y2="75"/><line x1="54" y1="75" x2="84" y2="85"/><line x1="27" y1="69" x2="27" y2="87"/><line x1="27" y1="87" x2="40" y2="87"/></g><circle cx="18" cy="64" r="7" fill="#1b2a4a"/></svg>
+      <div><h3>Plank-ladder</h3><div class="big" id="plt"></div><p id="plp"></p><button id="plgo">Start plank</button></div></div>
+    <div class="ch"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="fig" stroke="#1b2a4a"><line x1="27" y1="10" x2="27" y2="88"/><line x1="34" y1="38" x2="34" y2="62"/><line x1="34" y1="62" x2="58" y2="62"/><line x1="58" y1="62" x2="58" y2="87"/><line x1="34" y1="44" x2="52" y2="58"/></g><circle cx="34" cy="28" r="7" fill="#1b2a4a"/></svg>
+      <div><h3>Muurzit-record</h3><div class="big" id="wbt"></div><p id="wbp"></p><button id="wbgo">Start muurzit</button></div></div>
+  </section>
+  <section class="card">
+    <h2>Scorebord familie</h2>
+    <table><thead><tr><th>Naam</th><th>Deze week</th><th>Totaal</th><th>Plank</th><th>Muurzit</th></tr></thead><tbody id="score"></tbody></table>
+  </section>
+</main>
+<style>
+#chal{position:fixed;inset:0;z-index:11;background:var(--night);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;overflow:hidden}
+#chal[hidden]{display:none}
+#chal h2{font-size:30px}
+#cnum{font-family:Fredoka,sans-serif;font-size:min(30vw,140px);font-weight:700;line-height:1;margin:10px 0}
+#csub{margin:0 0 14px;opacity:.9;font-weight:700}
+#chal .coach{padding:0;justify-content:center}
+#chal .row{display:flex;gap:10px;margin-top:18px}
+#chal .row button{background:#fff;color:var(--night);font-family:Fredoka,sans-serif;font-size:19px;font-weight:600;padding:0 26px}
+#chal .row button.ghost{background:#ffffff2e;color:#fff}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.confetti i{position:absolute;top:-14px;width:9px;height:14px;border-radius:2px;animation:conf linear forwards}
+@keyframes conf{to{transform:translate(var(--dx),110vh) rotate(var(--r))}}
+</style>
+<div id="chal" hidden role="dialog" aria-label="Uitdaging">
+  <div class="confetti" id="cconf"></div>
+  <h2 id="ctitle"></h2>
+  <div id="cnum"></div>
+  <p id="csub"></p>
+  <div class="coach"><svg class="vos cfox" viewBox="0 0 40 40" aria-hidden="true"><use href="#fox"/></svg><p class="bub" id="cbub" aria-live="polite"></p></div>
+  <div class="row"><button id="cstop">Stop</button><button class="ghost" id="cclose" hidden>Klaar</button></div>
+</div>
+
+<main class="wrap" id="v-piste" hidden>
+  <section class="card pintro" style="margin-top:0;background:linear-gradient(#1b2a4a,#35507f);color:#fff">
+    <div class="flakes" id="iflakes" aria-hidden="true"></div>
+    <svg class="ifox vos" viewBox="0 0 40 40" aria-hidden="true"><use href="#fox"/></svg>
+    <h2>Op de latten</h2>
+    <p style="margin:0">Oefeningen voor op de piste, van gevorderd tot expert. Begin elke dag met een paar rustige afdalingen en kies dan één of twee oefeningen.</p>
+  </section>
+  <section id="piste"></section>
+</main>
+
+<style>
+#play{position:fixed;inset:0;z-index:9;background:var(--fox);color:#fff;display:flex;flex-direction:column;transition:background .4s;overflow:auto}
+#play[hidden]{display:none}
+#play.rest{background:var(--night)}
+#play.rek{background:#2f7d6b}
+.prange{position:absolute;left:0;right:0;bottom:0;width:100%;height:28vh;pointer-events:none}
+.ptop,.pmid,.pbot{position:relative;z-index:3}
+.ptop{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;font-weight:800}
+.ptop button{background:#ffffff2e;color:#fff;padding:0 14px}
+.pmid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 20px;gap:6px}
+.phase{font-family:Fredoka,sans-serif;font-size:18px;letter-spacing:.02em;background:#ffffff2e;border-radius:999px;padding:4px 14px}
+.bigpic{width:min(52vw,30vh,250px);color:#1b2a4a;background:radial-gradient(ellipse 80% 30% at 50% 100%,#fff 0 70%,transparent 72%),linear-gradient(#d9ecf9,#f4faff);border-radius:28px;box-shadow:0 8px 0 #0002}
+#pname{font-size:clamp(30px,8vw,46px);margin-top:6px}
+#phow{margin:4px 0 0;font-weight:800;font-size:18px;max-width:28em}
+#ptip{margin:0;max-width:30em;opacity:.95}
+.ring{position:relative;width:min(120px,15vh);height:min(120px,15vh);margin-top:6px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:Fredoka,sans-serif;font-size:clamp(32px,5.5vh,48px)}
+#pnext{opacity:.85;font-size:15px;margin:4px 0 0}
+.coach{position:relative;z-index:3;display:flex;align-items:flex-end;gap:6px;padding:0 16px;min-height:66px}
+.cfox{width:62px;flex:none}
+.bub{position:relative;margin:0 0 30px;background:#fff;color:#1b2a4a;font-weight:800;font-size:16px;line-height:1.3;border-radius:18px 18px 18px 4px;padding:9px 14px;box-shadow:0 4px 0 #0002;max-width:calc(100% - 70px)}
+.bub::before{content:"";position:absolute;left:-7px;bottom:6px;border:7px solid transparent;border-right-color:#fff;border-left:0}
+.bub.pop{animation:pop .35s ease-out}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.05)}100%{transform:none;opacity:1}}
+@media(max-height:800px){#ptip{display:none}#pname{font-size:28px;margin-top:2px}#phow{font-size:16px}.pmid{gap:4px}.coach{min-height:52px}.cfox{width:50px}.bub{margin-bottom:22px;font-size:15px}.pbot{padding-top:8px!important}}
+@media(max-height:700px){.bigpic{width:min(46vw,24vh)}.ptop{padding:8px 16px}#phow{font-size:14px}.phase{font-size:15px}.ring{margin-top:2px}}
+.pbot{display:flex;gap:10px;padding:16px}
+.pbot button{flex:1;background:#fff;color:var(--night);font-family:Fredoka,sans-serif;font-size:19px;font-weight:600}
+.pbot button.ghost{background:#ffffff2e;color:#fff}
+</style>
+<div id="play" hidden role="dialog" aria-label="Training">
+  <div class="flakes" id="pflakes" aria-hidden="true"></div><svg class="prange" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120V60 L50 26 L100 56 L160 14 L220 52 L280 22 L340 58 L400 30 V120Z" fill="#ffffff26"/><path d="M0 120V84 L60 52 L120 82 L190 44 L250 86 L320 50 L400 80 V120Z" fill="#ffffff40"/></svg>
+  <div class="ptop"><span id="pcount"></span><button id="stop">Stoppen</button></div>
+  <div class="pmid">
+    <span class="phase" id="phase"></span>
+    <div class="bigpic" id="ppic"></div>
+    <h2 id="pname"></h2>
+    <p id="phow"></p><p id="ptip"></p>
+    <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" stroke="#ffffff33" stroke-width="10" fill="none"/><circle id="arc" cx="60" cy="60" r="52" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg><b id="psec"></b></div>
+    <p id="pnext"></p>
+  </div>
+  <div class="coach"><svg class="vos cfox" viewBox="0 0 40 40" aria-hidden="true"><use href="#fox"/></svg><p class="bub" id="bub" hidden aria-live="polite"></p></div>
+  <div class="pbot"><button class="ghost" id="prev">Terug</button><button id="pause">Pauze</button><button class="ghost" id="skip">Verder</button></div>
+</div>
+
+<style>
+#done{position:fixed;inset:0;z-index:10;background:linear-gradient(#e0553a,#d8324f);overflow:hidden;color:#fff;display:grid;place-items:center;text-align:center;padding:24px}
+#done[hidden]{display:none}
+#done h2{font-size:clamp(40px,11vw,60px)}
+#done button{background:#fff;color:var(--berry);font-family:Fredoka,sans-serif;font-size:20px;font-weight:600;padding:0 28px;margin-top:18px}
+</style>
+<div id="done" hidden role="dialog" aria-label="Training klaar">
+  <div class="flakes" id="dflakes" aria-hidden="true"></div><div class="confetti" id="dconf"></div><svg class="prange" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120V60 L50 26 L100 56 L160 14 L220 52 L280 22 L340 58 L400 30 V120Z" fill="#ffffff26"/><path d="M0 120V84 L60 52 L120 82 L190 44 L250 86 L320 50 L400 80 V120Z" fill="#ffffff40"/></svg>
+  <div style="position:relative;z-index:3">
+    <div style="display:flex;align-items:flex-end;justify-content:center;gap:4px"><svg class="vos" viewBox="0 0 40 40" width="140" aria-hidden="true"><use href="#fox"/></svg><svg viewBox="0 0 100 100" width="62" aria-hidden="true"><path d="M30 20h40l-6 44a14 14 0 0 1-28 0z" fill="#ffd27a" stroke="#fff" stroke-width="4"/><path d="M33 20h34l-1 10H34z" fill="#fff"/><path d="M50 78v12M38 90h24" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg></div>
+    <h2>Proost!</h2>
+    <p id="donetxt" style="font-size:18px;margin:8px 0 0"></p>
+    <button id="back">Terug naar de hut</button>
+  </div>
+</div>
+
+<script>
+{
+const P={
+stand:[[50,14],[50,25],[50,52],[51,69],[51,87],[49,69],[49,87],[56,38],[58,52],[44,38],[42,52]],
+squat:[[46,26],[48,37],[36,60],[58,64],[52,87],[55,65],[49,87],[62,40],[76,40],[60,43],[74,43]],
+wall0:[[34,14],[34,25],[34,52],[36,69],[38,87],[35,69],[37,87],[40,38],[42,52],[38,38],[40,52],'<line x1="27" y1="10" x2="27" y2="88"/>'],
+wall:[[34,28],[34,38],[34,62],[58,62],[58,87],[55,63],[55,87],[42,50],[54,58],[40,52],[52,60],'<line x1="27" y1="10" x2="27" y2="88"/>'],
+lstand:[[49,13],[49,24],[49,50],[60,69],[70,87],[37,69],[24,87],[56,36],[52,46],[42,36],[46,46]],
+lunge:[[48,27],[48,38],[48,64],[69,66],[70,87],[40,82],[24,87],[55,50],[51,60],[41,50],[45,60]],
+wide:[[50,15],[50,26],[50,52],[37,70],[24,87],[63,70],[76,87],[43,38],[50,42],[57,38],[50,42]],
+zijlunge:[[39,26],[38,37],[36,62],[22,70],[24,87],[56,74],[76,87],[31,47],[38,52],[45,47],[38,52]],
+kuit0:[[50,19],[50,30],[50,57],[50,73],[50,87],[49,73],[49,87],[54,43],[55,57],[46,43],[45,57]],
+kuit:[[50,12],[50,23],[50,50],[50,66],[50,81],[49,66],[49,81],[54,36],[55,50],[46,36],[45,50]],
+plank:[[18,64],[27,69],[54,75],[68,80],[84,85],[68,80],[84,85],[27,87],[40,87],[29,87],[42,87]],
+zijplank:[[18,50],[27,56],[54,70],[68,77],[84,85],[68,78],[84,86],[27,87],[37,87],[30,42],[32,28]],
+brug0:[[14,83],[24,82],[46,84],[62,64],[70,87],[60,65],[68,87],[36,87],[48,87],[36,87],[48,87]],
+brug:[[14,83],[24,82],[50,64],[66,58],[70,87],[64,59],[68,87],[36,87],[48,87],[36,87],[48,87]],
+balans:[[50,14],[50,25],[50,52],[50,69],[50,87],[62,62],[58,76],[38,30],[24,30],[62,30],[76,30]],
+skater:[[37,21],[36,32],[34,56],[30,71],[32,87],[41,70],[45,79],[26,40],[19,48],[46,40],[52,47]],
+quad:[[50,14],[50,25],[50,52],[50,69],[50,87],[52,70],[40,56],[44,38],[41,55],[57,36],[62,24]],
+ham:[[54,58],[46,64],[28,84],[52,84],[74,84],[52,85],[74,85],[58,72],[70,80],[58,73],[70,81]],
+heup:[[50,18],[50,29],[48,56],[66,58],[66,87],[40,86],[24,86],[57,40],[52,52],[43,40],[47,52]],
+kuitrek:[[70,22],[68,32],[54,54],[64,68],[66,87],[42,72],[32,87],[76,32],[86,30],[76,36],[86,34],'<line x1="88" y1="10" x2="88" y2="88"/>']
+};
+P.zijlunge2=[0,1,2,5,6,3,4,9,10,7,8].map(i=>[100-P.zijlunge[i][0],P.zijlunge[i][1]]);
+P.skater2=[0,1,2,5,6,3,4,9,10,7,8].map(i=>[100-P.skater[i][0],P.skater[i][1]]);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ease=x=>x<.5?2*x*x:1-((-2*x+2)**2)/2;
+function tAt(m,ms){if(m==='hold')return 1;if(RM)return Math.floor(ms/1500)%2;if(m==='both')ms%=3400;
+const c=m==='jump'?1600:3400,x=ms%c;
+if(m==='jump')return x<450?ease(x/450):x<800?1:x<1250?1-ease((x-800)/450):0;
+return x<2000?ease(x/2000):x<2400?1:x<3400?1-ease((x-2400)/1000):0}
+function body(e,t,alt){const A=P[e.a],B=P[(alt&&e.c)||e.b||e.a],p=A.slice(0,11).map((a,i)=>[a[0]+(B[i][0]-a[0])*t,a[1]+(B[i][1]-a[1])*t]),
+L=(a,b)=>`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}"/>`;
+if(e.m==='jump'){const up=12*Math.sin(Math.PI*t);p.forEach(q=>q[1]-=up)}
+const ft=e.feet?L(p[4],[p[4][0]+7,88])+L(p[6],[p[6][0]+7,88]):'';
+return `<line x1="6" y1="90" x2="94" y2="90" stroke-width="3" opacity=".35"/>${(t>.5?B[11]:A[11])||''}${L(p[1],p[2])}${L(p[2],p[5])}${L(p[5],p[6])}${L(p[2],p[3])}${L(p[3],p[4])}${L(p[1],p[9])}${L(p[9],p[10])}${L(p[1],p[7])}${L(p[7],p[8])}${ft}<circle cx="${p[0][0].toFixed(1)}" cy="${p[0][1].toFixed(1)}" r="7" fill="currentColor" stroke="none"/>`}
+const fig=e=>`<svg viewBox="0 0 100 100" aria-hidden="true" data-i="${EX.indexOf(e)}"><g class="fig">${body(e,e.m==='hold'?1:0)}</g></svg>`;
+let lastA=0;function anim(ts){if(ts-lastA<33){requestAnimationFrame(anim);return}lastA=ts;document.querySelectorAll('svg[data-i]').forEach(s=>{const e=EX[s.dataset.i];if(!e||e.m==='hold'||!s.getClientRects().length)return;s.firstChild.innerHTML=body(e,tAt(e.m,ts),e.m==='both'&&ts%(RM?6000:6800)>=(RM?3000:3400))});
+document.querySelectorAll('svg[data-s]').forEach(s=>{const d=SKI[s.dataset.s];if(!s.getClientRects().length)return;s.innerHTML=scene(d,RM?800:ts)});requestAnimationFrame(anim)}
+
+const HOLD='Vasthouden: blijf de hele tijd stil in deze houding.';
+const EX=[
+{a:'stand',b:'squat',m:'reps',g:'Benen',n:'Squat',h:'Rustig herhalen: 2 tellen omlaag, 1 tel omhoog. Zo kom je op 10 tot 12 keer. Netjes gaat voor snel.',t:'Voeten op heupbreedte, zak door alsof je gaat zitten. Knieën boven je tenen, rug recht.',w:'Sterke bovenbenen houden je laag en stabiel in de bocht.'},
+{a:'wall0',b:'wall',m:'hold',g:'Benen',n:'Muurzit',h:'Vasthouden: zak één keer omlaag en blijf de hele tijd zitten.',t:'Rug tegen de muur, zak tot je knieën ongeveer haaks staan.',w:'Precies je skihouding: lang volhouden zonder branderige benen.'},
+{a:'lstand',b:'lunge',m:'reps',g:'Benen',n:'Uitvalspas',h:'Rustig op en neer: 2 tellen omlaag, 1 tel omhoog. Halverwege wissel je van been.',t:'Zet één grote stap naar voren en blijf zo staan. Zak recht omlaag tot je achterste knie bijna de grond raakt. Voorste knie blijft boven je enkel.',w:'Balans en kracht per been, handig als je ski even wegglijdt.'},
+{a:'wide',b:'zijlunge',c:'zijlunge2',m:'both',g:'Benen',n:'Zijwaartse uitvalspas',h:'Rustig om en om: zak naar links, terug naar het midden, zak naar rechts, terug.',t:'Sta breed, je voeten blijven op hun plek. Buig één knie en schuif je billen naar achteren. Het andere been blijft gestrekt. Rug recht.',w:'Traint het duwen naar buiten, net als bij het draaien van een bocht.'},
+{a:'kuit0',b:'kuit',m:'reps',feet:1,g:'Benen',n:'Kuitheffen',h:'Rustig herhalen: omhoog op je tenen en langzaam weer zakken.',t:'Houd je gerust vast aan een stoel of de muur.',w:'Sterke enkels en kuiten in je skischoenen.'},
+{a:'plank',m:'hold',g:'Core',n:'Plank',h:HOLD,t:'Op onderarmen en tenen, lijf recht als een plank. Buik aanspannen, blijven ademen.',w:'Een sterke romp houdt je bovenlijf rustig op hobbelige pistes.'},
+{a:'zijplank',m:'hold',g:'Core',n:'Zijplank',h:'Vasthouden, halverwege wisselen naar de andere kant.',t:'Op één onderarm, heupen omhoog. Te zwaar? Laat je knieën op de grond.',w:'Zijkant van je romp, belangrijk voor kantelen in de bocht.'},
+{a:'brug0',b:'brug',m:'reps',g:'Core',n:'Bruggetje',h:'Rustig herhalen: billen omhoog, even vasthouden, langzaam omlaag.',t:'Op je rug, voeten plat op de grond. Knijp je billen samen als je boven bent.',w:'Billen en onderrug ontlasten je knieën.'},
+{a:'balans',m:'hold',g:'Balans',n:'Op één been',h:'Vasthouden, halverwege wisselen naar het andere been.',t:'Armen opzij. Extra moeilijk: ogen dicht.',w:'Beter evenwicht als je net even op één ski staat.'},
+{a:'skater',b:'skater2',m:'jump',g:'Balans',n:'Schaatssprongen',h:'Spring opzij van je linkerbeen naar je rechterbeen en weer terug, zoals een schaatser. Land zacht met een gebogen knie.',t:'Je andere been houd je licht gebogen van de grond. Je landt dus steeds op één been. Te pittig? Stap dan opzij in plaats van te springen.',w:'Snel reageren en zacht landen, voor ribbels en bulten.'},
+{a:'quad',m:'hold',g:'Rekken',n:'Bovenbeen rekken',h:'Rustig vasthouden, halverwege wisselen.',t:'Pak je enkel en trek je hiel naar je bil.',r:1},
+{a:'ham',m:'hold',g:'Rekken',n:'Achterkant been rekken',h:'Rustig vasthouden, niet veren.',t:'Zit met gestrekte benen en reik rustig naar je tenen.',r:1},
+{a:'heup',m:'hold',g:'Rekken',n:'Heup rekken',h:'Rustig vasthouden, halverwege wisselen.',t:'Halve knielzit, schuif je heup rustig naar voren.',r:1},
+{a:'kuitrek',m:'hold',g:'Rekken',n:'Kuit rekken',h:'Rustig vasthouden, halverwege wisselen.',t:'Handen tegen de muur, één been ver naar achter met de hiel op de grond.',r:1}
+];
+const STR=EX.filter(e=>!e.r),REK=EX.filter(e=>e.r);
+const LV=[{n:'Rustig',w:30,r:2},{n:'Lekker bezig',w:40,r:2},{n:'Vol gas',w:45,r:3}];
+let REST=15;try{REST=+localStorage.getItem('vosfit-rest')||15}catch(e){}
+const REKS=30,PREP=5;
+
+const LVS=[['Gevorderd','Rode piste','#d8324f'],['Ver gevorderd','Rood-zwarte piste','#7a1f33'],['Expert','Zwarte piste','#111']];
+const SKI=[
+{lv:0,T:3200,A:28,h:'wave',arms:'poles',n:'Hoog en laag',h2:'Kom tussen twee bochten omhoog en zak in de bocht weer laag.',t:'Rustige, brede piste. Je voelt hoe je benen het ritme maken.'},
+{lv:0,T:3200,A:26,h:'low',arms:'knees',n:'Handen op de knieën',h2:'Ski een paar bochten met je handen op je knieën.',t:'Stokken aan de lus om je pols. Je voelt meteen of je laag en naar voren zit.'},
+{lv:0,T:3000,A:26,arms:'tray',n:'Zonder stokken',h2:'Bochten met je handen voor je, alsof je een dienblad vasthoudt.',t:'Geef je stokken even af. Je stuurt alleen met je benen en je bovenlijf blijft rustig.'},
+{lv:1,T:3200,A:28,lift:1,arms:'poles',n:'Binnenste ski optillen',h2:'Til midden in de bocht je binnenste ski een paar centimeter op en zet hem weer neer.',t:'Lukt dit, dan sta je goed op je buitenste ski. Begin op een vlak stuk.'},
+{lv:1,T:1400,A:11,arms:'plant',n:'Stokinzet bij korte bochten',h2:'Korte bochten achter elkaar. Prik bij elke bocht je stok voor je in de sneeuw, aan de kant waar je naartoe draait.',t:'Vooral je pols beweegt, je arm blijft voor je. De stok geeft het ritme aan.'},
+{lv:1,T:3200,A:24,shuf:1,arms:'poles',n:'Schuifelen',h2:'Schuif tijdens de bochten je ski\'s om en om naar voren en naar achteren.',t:'Houd je gewicht midden op je ski\'s. Sta je te ver achterover, dan lukt het niet.'},
+{lv:2,T:3400,A:28,lift:2,arms:'poles',n:'Op één ski',h2:'Ski elke bocht op alleen je buitenste ski. De binnenste ski blijft de hele bocht in de lucht.',t:'Na elke bocht wissel je van ski. Kies een vlakke piste met weinig mensen.'},
+{lv:2,T:1800,A:14,hop:1,arms:'poles',n:'Sprongetjes in de bocht',h2:'Spring tussen twee bochten met beide ski\'s tegelijk een stukje omhoog en land zacht.',t:'Land met gebogen knieën en blijf in balans. Begin met hele kleine sprongetjes.'},
+{lv:2,T:1600,A:12,h:'bump',bump:1,arms:'poles',n:'Bulten opvangen',h2:'Laat je knieën omhoog komen op de bult en strek je benen weer in het dal ernaast.',t:'Je bovenlijf blijft op dezelfde hoogte. Je benen werken als veren.'}
+];
+function scene(d,ts){
+const DG=Math.PI/180,c=LVS[d.lv][2],T=d.T,A=d.A,v=.045,w=2*Math.PI/T,ph=w*ts,sn=Math.sin(ph),cs=Math.cos(ph),f=n=>n.toFixed(1);
+const sc=1.5,cP=Math.cos(28*DG),sP=Math.sin(28*DG),cA=Math.cos(30*DG),sA=Math.sin(30*DG);
+const pr=p=>[66+(p[0]*cP-p[2]*sP)*sc,74-p[1]*sc*cA+(p[0]*sP+p[2]*cP)*sc*sA];
+const dep=p=>p[0]*sP+p[2]*cP;
+const X=t=>A*Math.sin(w*t),xs=X(ts),th=Math.atan2(A*w*cs,v),ins=sn>0?-1:1,phi=-ins*Math.abs(sn)*Math.min(26,6+A*.6)*DG;
+const roll=(p,a,o=[0,0,0])=>{const x=p[0]-o[0],y=p[1]-o[1];return [o[0]+x*Math.cos(a)-y*Math.sin(a),o[1]+x*Math.sin(a)+y*Math.cos(a),p[2]]};
+const yaw=(p,a,o=[0,0,0])=>{const x=p[0]-o[0],z=p[2]-o[2];return [o[0]+x*Math.cos(a)+z*Math.sin(a),p[1],o[2]-x*Math.sin(a)+z*Math.cos(a)]};
+const POS={mid:[25,38,22],high:[12,16,10],low:[38,60,36]},mix=(a,b,k)=>a.map((q,i)=>q+(b[i]-q)*k);
+let ps=POS.mid;if(d.h==='wave')ps=mix(POS.low,POS.high,cs*cs);if(d.h==='low')ps=POS.low;if(d.h==='bump')ps=mix(POS.mid,POS.low,cs*cs);
+const [ka,kb,kc]=ps.map(q=>q*DG),L1=9.5,L2=9.5;
+let up=0;if(d.hop){const fr=(((ph%Math.PI)+Math.PI)%Math.PI)/Math.PI;up=fr<.35?7*Math.sin(Math.PI*fr/.35):0}
+const H=[0,L1*Math.cos(ka)+L2*Math.cos(kb),L1*Math.sin(ka)-L2*Math.sin(kb)];
+const shf=d.shuf?4*Math.sin(2*Math.PI*ts/900):0;
+const W=p=>{let q=roll(p,phi);q=yaw(q,th);return [q[0]+xs,q[1]+up,q[2]]};
+const WU=p=>{let q=roll(p,-phi*.55,H);q=yaw(q,-th*.6,H);return W(q)};
+const legs=[-1,1].map(sd=>{const lift=(d.lift===2&&sd===ins)||(d.lift===1&&sd===ins&&Math.abs(sn)>.55);
+const an=[sd*4.3,lift?4.5:0,sd*shf],hp=[H[0]+sd*3.1,H[1],H[2]],uy=hp[1]-an[1],uz=hp[2]-an[2],D=Math.hypot(uy,uz),off=Math.sqrt(Math.max(0,L1*L1-D*D/4));
+const kn=[(an[0]+hp[0])/2+sd*.4,(an[1]+hp[1])/2+off*(-uz)/D,(an[2]+hp[2])/2+off*uy/D];
+return {sd,lift,an,kn,hp}});
+const sh=[0,H[1]+12*Math.cos(kc),H[2]+12*Math.sin(kc)],hd=[0,sh[1]+5.2*Math.cos(kc*.5),sh[2]+5.2*Math.sin(kc*.5)];
+const P=p=>pr(W(p)),PU=p=>pr(WU(p));
+const ln=(a,b,col,wd)=>`<line x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" stroke="${col}" stroke-width="${wd}" stroke-linecap="round"/>`;
+let o='<rect width="140" height="100" fill="#f3f7fc"/><rect width="140" height="24" fill="#cfe6f7"/><path d="M0 26V14 L16 5 L30 14 L50 1 L70 15 L90 6 L108 16 L126 6 L140 12 V26Z" fill="#7f9fc9"/><path d="M16 5 L12 8 L16 7.5 L20 8Z M50 1 L45 5 L50 4.2 L55 5Z M90 6 L86 9 L90 8.4 L94 9Z M126 6 L122 9 L126 8.4 L130 9Z" fill="#fff"/><path d="M0 30 V20 Q35 14 70 19 T140 17 V30Z" fill="#f3f7fc"/>';
+const zr=(k,sp)=>{const r=((ts*v+k*sp)%180+180)%180;return 60-r};
+for(let k=0;k<9;k++){const z=zr(k,20);for(const x of[-34,34]){const a=pr([x,0,z]),b=pr([x,5,z]);o+=ln(a,b,c,2)}}
+for(let k=0;k<6;k++){const z=zr(k,30),x=k%2?50:-50,b=pr([x,0,z]),t=pr([x,13,z]);o+=`<polygon points="${f(t[0])},${f(t[1])} ${f(b[0]-6)},${f(b[1]-1)} ${f(b[0]+6)},${f(b[1]-1)}" fill="#2f6b5a"/><polygon points="${f(t[0])},${f(t[1])} ${f(t[0]-2.8)},${f(t[1]+6)} ${f(t[0])},${f(t[1]+4.6)} ${f(t[0]+2.8)},${f(t[1]+6)}" fill="#fff"/>`}
+for(const [k,x,sp] of [[1,-46,67],[4,47,41]]){const b=pr([x,0,zr(k,sp)]);o+=`<use href="#fox" x="${f(b[0]-9)}" y="${f(b[1]-17)}" width="18" height="18"/>`}
+if(d.bump){const H2=T/2,k0=Math.floor((ts-150/v)/H2),k1=Math.ceil((ts+60/v)/H2);for(let k=k0;k<=k1;k++){const q=pr([0,0,(k*H2-ts)*v]);o+=`<ellipse cx="${f(q[0])}" cy="${f(q[1])}" rx="12" ry="5.5" fill="#d3e0f0"/><ellipse cx="${f(q[0]-2)}" cy="${f(q[1]-2)}" rx="7" ry="2.3" fill="#fff"/>`}}
+let T1='',T2='';for(let dz=-8;dz>=-150;dz-=3){const tp=ts+dz/v,xp=X(tp),a=pr([xp-3.6,0,dz]),b=pr([xp+3.6,0,dz]);T1+=`${f(a[0])},${f(a[1])} `;T2+=`${f(b[0])},${f(b[1])} `}
+o+=`<g fill="none" stroke="#c3d2e6" stroke-width="1.5"><polyline points="${T1}"/><polyline points="${T2}"/></g>`;
+const s0=pr([xs,0,0]);o+=`<ellipse cx="${f(s0[0])}" cy="${f(s0[1])}" rx="${f(11-up*.4)}" ry="4" fill="#1b2a4a" opacity=".13"/>`;
+const ski=g=>{const y=g.an[1],x=g.an[0],z=g.an[2],a=P([x,y,z-12]),b=P([x,y,z+13]),t=P([x,y+1.6,z+15.5]);return `<path d="M${f(a[0])} ${f(a[1])}L${f(b[0])} ${f(b[1])}L${f(t[0])} ${f(t[1])}" stroke="#ee6a1f" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`};
+legs.forEach(g=>{if(g.lift){const x=g.an[0],z=g.an[2],a=pr(W([x,0,z-12])),b=pr(W([x,0,z+13]));a[1]+=up*sc*cA;b[1]+=up*sc*cA;o+=ln(a,b,'#1b2a4a',3).replace('/>',' opacity=".12"/>')}});
+const order=legs.slice().sort((p,q)=>dep(W(p.kn))-dep(W(q.kn)));
+order.forEach(g=>o+=ski(g));
+order.forEach(g=>{const a=P(g.an),k=P(g.kn),h=P(g.hp),bt=P([g.an[0],g.an[1]+3,g.an[2]+.8]);o+=ln(a,bt,'#2a2f45',6.5)+ln(bt,k,'#1b2a4a',4.4)+ln(k,h,'#1b2a4a',5.2)+`<circle cx="${f(k[0])}" cy="${f(k[1])}" r="1.5" fill="#8fd3ff"/>`});
+const plantSide=cs>0?-1:1;
+const arms=[-1,1].map(sd=>{const s=[sd*4.8,sh[1]-.5,sh[2]];let hand,tip=null,abs=false;
+if(d.arms==='tray')hand=[sd*3.2,s[1]-5,s[2]+9];
+else if(d.arms==='knees'){const g=legs.find(z=>z.sd===sd);hand=g.kn.map((q,i)=>q+[sd*.8,.8,1.2][i]);abs=true}
+else if(d.arms==='plant'&&sd===plantSide&&Math.abs(cs)>.7){hand=[sd*7,s[1]-6,s[2]+10];tip=[sd*8,0,s[2]+17]}
+else{hand=[sd*6.5,s[1]-7,s[2]+6];tip=[sd*8,0,s[2]-6]}
+const el=[(s[0]+hand[0])/2+sd*1.6,(s[1]+hand[1])/2-1.2,(s[2]+hand[2])/2];
+return {sd,s,hand,tip,el,abs}});
+const pa=a=>{const S=PU(a.s),E=PU(a.el),Hh=a.abs?P(a.hand):PU(a.hand);let r=ln(S,E,'#ee6a1f',3.4)+ln(E,Hh,'#ee6a1f',3.2);if(a.tip){const tp=WU(a.tip);tp[1]=Math.max(tp[1],up);r=ln(Hh,pr(tp),'#7d8aa0',1.5)+r}return r+`<circle cx="${f(Hh[0])}" cy="${f(Hh[1])}" r="1.8" fill="#1b2a4a"/>`};
+const ao=arms.slice().sort((p,q)=>dep(WU(p.hand))-dep(WU(q.hand)));
+o+=pa(ao[0]);
+const hl=P([-3.1,H[1],H[2]]),hr=P([3.1,H[1],H[2]]),hc=P(H),S=PU(sh);
+o+=ln(hl,hr,'#1b2a4a',5.5)+ln(hc,S,'#ee6a1f',8)+ln(PU([-4.8,sh[1]-.5,sh[2]]),PU([4.8,sh[1]-.5,sh[2]]),'#ee6a1f',5);
+const Hd=PU(hd),G=PU([hd[0],hd[1]-.4,hd[2]+3.4]);
+o+=`<circle cx="${f(Hd[0])}" cy="${f(Hd[1])}" r="5.4" fill="#d8324f"/><ellipse cx="${f(G[0])}" cy="${f(G[1])}" rx="3.2" ry="1.9" fill="#8fd3ff" stroke="#1b2a4a" stroke-width=".8"/>`;
+o+=pa(ao[1]);
+for(let k=0;k<16;k++){const fx=(k*53)%140+3*Math.sin(ts/700+k),fy=((ts*.015+k*19)%112)-6;o+=`<circle cx="${f(fx)}" cy="${f(fy)}" r="${f(.7+(k%3)*.4)}" fill="#fff" stroke="#b9c8dc" stroke-width=".4"/>`}
+return o}
+
+const $=i=>document.getElementById(i);
+let lvl=1,log=[],db=null,uid=null;
+try{const s=localStorage.getItem('skiklaar-lvl');if(s!==null)lvl=+s||0}catch(e){}
+try{log=JSON.parse(localStorage.getItem('skiklaar-log')||'[]')}catch(e){log=[]}
+const saveLocal=()=>{try{localStorage.setItem('skiklaar-log',JSON.stringify(log))}catch(e){}};
+// gezinsprofielen
+let PR=[],act='p1';
+try{PR=JSON.parse(localStorage.getItem('vosfit-profiles')||'[]')}catch(e){PR=[]}
+if(!PR.length)PR=[{id:'p1',n:'Ik'}];
+try{act=localStorage.getItem('vosfit-active')||PR[0].id}catch(e){}
+if(!PR.find(p=>p.id===act))act=PR[0].id;
+const saveProf=()=>{try{localStorage.setItem('vosfit-profiles',JSON.stringify(PR));localStorage.setItem('vosfit-active',act)}catch(e){}};
+const pidOf=x=>x.p||'p1',mineOf=id=>log.filter(x=>pidOf(x)===id),mine=()=>mineOf(act),actName=()=>(PR.find(p=>p.id===act)||PR[0]).n;
+function syncProfiles(){let ch=false;log.forEach(x=>{const id=pidOf(x);if(!PR.find(p=>p.id===id)){PR.push({id,n:x.pn||'Vos'});ch=true}});if(ch)saveProf()}
+
+
+function plan(){const L=LV[lvl],s=[{p:'prep',d:PREP,e:STR[0]}];
+for(let r=1;r<=L.r;r++)STR.forEach((e,i)=>{s.push({p:'werk',d:L.w,e,r,i});const last=r===L.r&&i===STR.length-1;if(!last)s.push({p:'rust',d:REST,e:STR[(i+1)%STR.length],r})});
+REK.forEach((e,i)=>s.push({p:'rek',d:REKS,e,i}));return s}
+const mins=()=>Math.round(plan().reduce((a,b)=>a+b.d,0)/60);
+
+function renderRests(){$('rests').innerHTML=[10,15,20,30].map(r=>`<button aria-pressed="${r===REST}" data-r="${r}">${r}s</button>`).join('')}
+$('rests').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;REST=+b.dataset.r;try{localStorage.setItem('vosfit-rest',REST)}catch(x){}renderRests();renderLevels()});
+function renderLevels(){$('levels').innerHTML=LV.map((l,i)=>`<button aria-pressed="${i===lvl}" data-l="${i}"><b>${l.n}</b><small>${l.w} sec · ${l.r} rondes</small></button>`).join('');
+$('dur').textContent=`Ongeveer ${mins()} minuten · ${STR.length} oefeningen + ${REK.length} keer rekken`}
+$('levels').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lvl=+b.dataset.l;try{localStorage.setItem('skiklaar-lvl',lvl)}catch(x){}renderLevels()});
+
+function renderList(){$('strip').innerHTML=EX.map((e,i)=>`<button type="button" data-x="${i}" aria-pressed="false"><div class="pic">${fig(e)}</div>${e.n}</button>`).join('');
+let lv=-1,ph='';SKI.forEach((d,i)=>{if(d.lv!==lv){lv=d.lv;const L=LVS[lv];ph+=`<div class="group"><h3><span class="lvl" style="background:${L[2]}"></span>${L[0]} <small>${L[1]}</small></h3></div>`}
+ph+=`<div class="ski"><svg viewBox="0 0 140 100" aria-hidden="true" data-s="${i}">${scene(d,800)}</svg><div><b>${d.n}</b><p class="how">${d.h2}</p><p>${d.t}</p></div></div>`});$('piste').innerHTML=ph}
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+function weekStart(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime()}
+function renderLog(){log.sort((a,b)=>b.t-a.t);syncProfiles();const M=mine(),ws=weekStart(),n=M.filter(x=>x.t>=ws).length;
+$('wk').textContent=n===0?'Nog geen training. Doel: 3 per week.':n>=3?`${n} trainingen. Doel gehaald!`:`${n} van de 3 trainingen`;
+$('dots').innerHTML=[0,1,2].map(i=>`<i class="${i<n?'on':''}"></i>`).join('');
+renderWho();renderFox();renderMap();renderChal();$('log').innerHTML=M.length?M.slice(0,15).map(x=>{const d=new Date(x.t);return `<li><span><b>${esc(d.toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'}))}</b><br><small>${esc(x.lvl)} · ${esc(x.min)} min</small></span><button aria-label="Verwijderen" data-id="${esc(x.id)}">×</button></li>`}).join(''):'<li><small>Hier verschijnen je trainingen.</small></li>'}
+$('log').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;const id=b.dataset.id;log=log.filter(x=>x.id!==id);saveLocal();renderLog();if(db&&uid)db.doc(`data/users/${uid}/${id}`).delete().catch(()=>{})});
+
+function addLog(min){const x={id:'t'+Date.now(),t:Date.now(),lvl:LV[lvl].n,min,p:act,pn:actName()};log.push(x);saveLocal();renderLog();
+if(db&&uid)db.doc(`data/users/${uid}/${x.id}`).set({t:x.t,lvl:x.lvl,min:x.min,p:x.p,pn:x.pn}).catch(()=>{})}
+
+const ITEMS=[{id:'bril',n:'Skibril',at:1},{id:'sjaal',n:'Rode sjaal',at:3},{id:'muts',n:'Muts met pompon',at:5},{id:'ski',n:"Eigen ski's",at:8},{id:'choco',n:'Warme choco',at:12},{id:'medaille',n:'Medaille',at:16},{id:'goud',n:'Gouden skibril',at:20}];
+let hide=new Set();const hkey=()=>act==='p1'?'vosfit-hide':'vosfit-hide-'+act;function loadHide(){try{hide=new Set(JSON.parse(localStorage.getItem(hkey())||'[]'))}catch(e){hide=new Set()}}loadHide();
+const got=i=>mine().length>=i.at,wear=id=>{const i=ITEMS.find(x=>x.id===id);return got(i)&&!hide.has(id)};
+function foxInner(){const u=id=>`<use href="#v-${id}"/>`;return (wear('ski')?u('ski'):'')+u('base')+(wear('medaille')?u('medaille'):'')+(wear('sjaal')?u('sjaal'):'')+(wear('muts')?u('muts'):'')+(wear('goud')?u('goud'):wear('bril')?u('bril'):'')+(wear('choco')?u('choco'):'')}
+function renderFox(){const h=foxInner();document.querySelectorAll('svg.vos').forEach(s=>s.innerHTML=h);
+const n=mine().length,nx=ITEMS.find(i=>i.at>n),prev=[...ITEMS].reverse().find(i=>i.at<=n);
+$('vosnext').textContent=nx?`Nog ${nx.at-n} ${nx.at-n===1?'training':'trainingen'} tot: ${nx.n}`:'Alles verdiend! Jij bent een echte VosFit-kampioen.';
+const lo=prev?prev.at:0,hi=nx?nx.at:n||1;$('vosbar').style.width=(nx?Math.round((n-lo)/(hi-lo)*100):100)+'%';
+const VB={bril:'11 5 18 10',sjaal:'12 19 17 12',muts:'10 -1.5 20 13',ski:'27 5 14 34',choco:'3.5 24.5 12 13.5',medaille:'14 21 12 12',goud:'11 4 18 10'};
+$('items').innerHTML=ITEMS.map(i=>{const g=got(i),ic=`<svg viewBox="${VB[i.id]}" aria-hidden="true"><use href="#v-${i.id}" width="40" height="40"/></svg>`;return g?`<button class="got" data-it="${i.id}" aria-pressed="${!hide.has(i.id)}">${ic}${i.n}<small>verdiend</small></button>`:`<button class="lock" disabled>${ic}${i.n}<small>na ${i.at} trainingen</small></button>`}).join('')}
+$('items').addEventListener('click',e=>{const b=e.target.closest('button[data-it]');if(!b)return;const id=b.dataset.it;hide.has(id)?hide.delete(id):hide.add(id);try{localStorage.setItem(hkey(),JSON.stringify([...hide]))}catch(x){}renderFox()});
+
+// vos met praatwolkje
+let bubT=null;
+function say(t){const b=$('bub');if(!b)return;b.textContent=t;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');b.hidden=false;clearTimeout(bubT);bubT=setTimeout(()=>{b.hidden=true},4500)}
+function hush(){clearTimeout(bubT);const b=$('bub');if(b)b.hidden=true}
+const SW=new Set(['lstand','zijplank','balans','quad','heup','kuitrek']);
+const CHEER=['Nog tien seconden. Je doet het super!','Nog tien seconden. Denk aan de piste!','Nog tien seconden. Het vosje is trots op je!','Nog tien seconden. Volhouden!','Nog tien seconden. Bijna bij de après-ski!'];
+function speakStep(s){const e=s.e;
+if(s.p==='prep')say(`Klaar voor de start? We beginnen met: ${e.n}.`);
+else if(s.p==='werk'){const G=e.m==='hold'?['Vasthouden! Jij kan dit.','Blijf staan als een rots!','Rustig ademen en volhouden.','Sterk zo, niet loslaten!']:['Kom op, lekker bezig!','Netjes gaat voor snel!','Denk aan die eerste afdaling!','Je benen worden sterker!','Rustig tempo, mooi zo!'];say(G[Math.floor(Math.random()*G.length)])}
+else if(s.p==='rust')say(`Even uitblazen. Hierna: ${e.n}.`);
+else if(s.p==='rek')say('Rustig rekken. Lekker ontspannen.')}
+function speakTick(s,sec){if(s.p!=='werk'&&s.p!=='rek')return;
+if(SW.has(s.e.a)&&sec===Math.round(s.d/2))say(s.e.a==='balans'?'Wissel van been!':'Wissel van kant!');
+else if(s.p==='werk'&&s.d>=30&&sec===10)say(CHEER[Math.floor(Math.random()*CHEER.length)])}
+
+// profielenbalk
+function renderWho(){$('who').innerHTML='<b>Wie traint?</b>'+PR.map(p=>`<button type="button" data-p="${esc(p.id)}" aria-pressed="${p.id===act}">${esc(p.n)}</button>`).join('')+'<button type="button" class="add" data-p="+">+ Erbij</button><button type="button" class="add" data-p="~">Wijzig</button>'}
+let editing=null;
+$('who').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;const v=b.dataset.p;
+if(v==='+'||v==='~'){editing=v==='+'?'new':act;$('pnm').value=v==='+'?'':actName();$('pdel').hidden=v==='+'||PR.length<2;$('pform').hidden=false;$('pnm').focus();return}
+act=v;saveProf();loadHide();renderLog()});
+$('pform').addEventListener('submit',e=>{e.preventDefault();const n=$('pnm').value.trim().slice(0,20);if(!n)return;
+if(editing==='new'){const id='p'+Date.now().toString(36);PR.push({id,n});act=id}else{const p=PR.find(q=>q.id===editing);if(p)p.n=n}
+saveProf();$('pform').hidden=true;loadHide();renderLog()});
+$('pcancel').addEventListener('click',()=>{$('pform').hidden=true});
+$('pdel').addEventListener('click',()=>{if(PR.length<2)return;PR=PR.filter(p=>p.id!==editing);act=PR[0].id;saveProf();$('pform').hidden=true;loadHide();renderLog()});
+
+// pistekaart
+const STOPS=24,LM={0:'Vossenkop · 2800 m',4:'Uitzichtpunt',8:'Hut De Warme Staart',12:'Rode bocht',16:'Bultenbos',20:'Après-hut',24:'Het dorp'};
+const MP=Array.from({length:STOPS+1},(_,i)=>[180+108*Math.sin(i*.5),72+i*14]);
+const TREES=[[40,150],[70,190],[30,240],[320,170],[300,230],[335,290],[44,330],[22,380],[318,350],[340,400],[112,258],[255,300],[150,342],[22,450],[338,455]];
+function renderMap(){const n=mine().length,pos=n===0?0:((n-1)%STOPS)+1,berg=n===0?1:Math.floor((n-1)/STOPS)+1,f=v=>v.toFixed(1);
+const nk=Object.keys(LM).map(Number).find(k=>k>pos);
+$('mapnext').textContent=pos===STOPS?`Berg ${berg} gehaald! Je bent beneden in het dorp. De volgende training start je op een nieuwe berg.`:`Berg ${berg} · stop ${pos} van ${STOPS}. Volgende: ${LM[nk]} (nog ${nk-pos} ${nk-pos===1?'training':'trainingen'}).`;
+const pts=MP.map(p=>`${f(p[0])},${f(p[1])}`);
+let o=`<defs><linearGradient id="msky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0f7"/><stop offset=".35" stop-color="#eaf4fc"/><stop offset="1" stop-color="#f6fbff"/></linearGradient></defs>
+<rect width="360" height="480" fill="url(#msky)"/>
+<path d="M0 150 L50 80 L95 120 L140 60 L180 18 L225 66 L265 40 L310 95 L360 70 V480 H0Z" fill="#9fbde0"/>
+<path d="M0 200 Q90 120 180 30 Q270 120 360 200 V480 H0Z" fill="#fff"/><path d="M180 30 Q270 120 360 200 V480 H230 Q250 200 180 30Z" fill="#e3eef9"/>
+<path d="M180 30 L168 46 L176 43 L180 50 L185 43 L193 47Z" fill="#cfe0f2"/>`;
+o+=TREES.map(([x,y])=>`<path d="M${x} ${y-16} l-8 16 h16Z" fill="#2f6b5a"/><path d="M${x} ${y-16} l-3 6 l3-2 l3 2Z" fill="#fff"/>`).join('');
+o+=`<path d="M0 480 V446 Q180 418 360 446 V480Z" fill="#f4f9ff"/><g transform="translate(180 462)">${[[-150,4],[-112,-2],[-70,4],[40,2],[80,-4],[122,4]].map(([x,y])=>`<rect x="${x-13}" y="${y-12}" width="26" height="18" fill="#8a5a3b"/><path d="M${x-17} ${y-11} L${x} ${y-26} L${x+17} ${y-11}Z" fill="#1b2a4a"/><path d="M${x-15} ${y-13} L${x} ${y-26} L${x+15} ${y-13} L${x+9} ${y-14} L${x} ${y-21} L${x-9} ${y-14}Z" fill="#fff"/><rect x="${x-8}" y="${y-7}" width="6" height="6" fill="#ffd34d"/><rect x="${x+2}" y="${y-7}" width="6" height="6" fill="#ffd34d"/>`).join('')}<rect x="-24" y="-26" width="30" height="30" fill="#c9500f"/><rect x="-14" y="-50" width="10" height="26" fill="#c9500f"/><path d="M-17 -50 L-9 -64 L-1 -50Z" fill="#1b2a4a"/><path d="M-28 -25 L-9 -40 L10 -25Z" fill="#1b2a4a"/><path d="M-26 -27 L-9 -40 L8 -27Z" fill="#fff" opacity=".9"/><circle cx="-9" cy="-40" r="3" fill="#ffd34d"/><rect x="-14" y="-12" width="10" height="16" rx="5" fill="#ffd34d"/></g>`;
+o+=`<polyline points="${pts.join(' ')}" fill="none" stroke="#9fb3cf" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round" stroke-linejoin="round"/>`;
+if(pos>0)o+=`<polyline points="${pts.slice(0,pos+1).join(' ')}" fill="none" stroke="#ee6a1f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
+MP.forEach((p,i)=>{const lm=i in LM,done=i<=pos;o+=`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="${lm?7:4}" fill="${lm?(done?'#d8324f':'#fff'):(done?'#ee6a1f':'#fff')}" stroke="${lm?'#d8324f':'#9fb3cf'}" stroke-width="2"/>`;
+if(lm){const r=p[0]>180||i===STOPS;o+=`<text x="${f(p[0]+(r?-12:12))}" y="${f(p[1]+4)}" text-anchor="${r?'end':'start'}">${LM[i]}</text>`}});
+o+=`<path d="M180 34 v-20 l13 5 l-13 5" fill="#d8324f" stroke="#1b2a4a" stroke-width="1.4"/>`;
+const c=MP[pos],lr=!(c[0]>180||pos===STOPS);o+=`<svg class="vos" x="${f(lr?c[0]-46:c[0]-2)}" y="${f(c[1]-42)}" width="48" height="48" viewBox="0 0 40 40">${foxInner()}</svg>`;
+$('map').innerHTML=o}
+
+// uitdagingen
+let CH={};try{CH=JSON.parse(localStorage.getItem('vosfit-ch')||'{}')}catch(e){CH={}}
+const chOf=id=>CH[id]||(CH[id]={pl:0,pd:'',wb:0}),saveCh=()=>{try{localStorage.setItem('vosfit-ch',JSON.stringify(CH))}catch(e){}};
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
+const plTarget=l=>20+5*l;
+function streakOf(id){const L=mineOf(id),W=7*864e5;let ws=weekStart(),s=0;const cnt=a=>L.filter(x=>x.t>=a&&x.t<a+W).length;
+if(cnt(ws)<3)ws-=W;while(cnt(ws)>=3){s++;ws-=W}return s}
+function weekOf(id){const ws=weekStart();return mineOf(id).filter(x=>x.t>=ws).length}
+function renderChal(){const c=chOf(act),s=streakOf(act),w=weekOf(act);$('chwho').textContent=actName();
+$('streak').textContent=s===1?'1 week':`${s} weken`;$('streakt').textContent=(s?'Op rij 3 trainingen per week. ':'Haal 3 trainingen in een week en je vlammetje gaat branden. ')+`Deze week: ${w} van 3.`;
+const done=c.pd===today();$('plt').textContent=`Niveau ${c.pl+1} · ${plTarget(c.pl)} sec`;$('plp').textContent=done?'Vandaag gelukt! Morgen 5 seconden langer.':'Houd de plank vol tot de tijd op is. Gelukt? Morgen 5 seconden langer.';$('plgo').disabled=done;$('plgo').textContent=done?'Morgen weer':'Start plank';
+$('wbt').textContent=c.wb?`${c.wb} sec`:'Nog geen record';$('wbp').textContent='Zo lang mogelijk in je muurzit. Stop als je niet meer kunt.';
+$('score').innerHTML=PR.map(p=>{const q=chOf(p.id);return `<tr class="${p.id===act?'me':''}"><td>${esc(p.n)}</td><td>${weekOf(p.id)}</td><td>${mineOf(p.id).length}</td><td>${q.pl}</td><td>${q.wb?q.wb+'s':'-'}</td></tr>`}).join('')}
+
+// confetti
+function confetti(id){const el=$(id);if(!el||RM)return;const C=['#ee6a1f','#d8324f','#ffd34d','#8fd3ff','#fff','#2f6b5a'];
+el.innerHTML=Array.from({length:90},()=>`<i style="left:${(Math.random()*100).toFixed(1)}%;background:${C[Math.floor(Math.random()*C.length)]};--dx:${(Math.random()*160-80).toFixed(0)}px;--r:${(Math.random()*900-450).toFixed(0)}deg;animation-duration:${(2.2+Math.random()*2.4).toFixed(2)}s;animation-delay:${(Math.random()*.6).toFixed(2)}s;${Math.random()<.4?'border-radius:50%;width:8px;height:8px;':''}"></i>`).join('');
+setTimeout(()=>{el.innerHTML=''},5500)}
+
+// uitdaging-scherm
+let cm=null,ct=null,cStart=0,cPrep=0;
+function cbub(t){const b=$('cbub');b.textContent=t;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
+function chalOpen(mode){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}
+cm=mode;const c=chOf(act);$('chal').hidden=false;$('cclose').hidden=true;$('cstop').hidden=false;$('cstop').textContent='Stop';
+$('ctitle').textContent=mode==='pl'?`Plank-ladder: ${plTarget(c.pl)} sec`:'Muurzit-record';$('csub').textContent=mode==='pl'?'Op je onderarmen, lijf recht.':(c.wb?`Huidig record: ${c.wb} sec`:'Zet je eerste record neer!');
+cbub('Maak je klaar... 3, 2, 1!');cPrep=performance.now()+3000;cStart=0;clearInterval(ct);ct=setInterval(chalTick,100);chalTick()}
+let lastCs=-1;
+function chalTick(){const now=performance.now(),c=chOf(act);
+if(!cStart){const r=Math.ceil((cPrep-now)/1000);$('cnum').textContent=r>0?r:'Go!';if(r!==lastCs){lastCs=r;if(r>0)beep(660,110)}if(now>=cPrep){cStart=now;beep(1040,260);cbub(cm==='pl'?'Vasthouden! Buik aan, rug recht.':'Zakken en zitten blijven!')}return}
+const el=(now-cStart)/1000;
+if(cm==='pl'){const left=Math.ceil(plTarget(c.pl)-el);$('cnum').textContent=Math.max(0,left);if(left!==lastCs){lastCs=left;if(left<=3&&left>0)beep(660,110);if(left===10)cbub('Nog tien seconden, bijna!');if(left===Math.round(plTarget(c.pl)/2))cbub('Halverwege! Je kan dit.')}
+if(left<=0)chalEnd(true)}
+else{const s=Math.floor(el);$('cnum').textContent=s;if(s!==lastCs){lastCs=s;if(c.wb&&s===c.wb)cbub('Zo lang als je record! Nog even...');else if(c.wb&&s===c.wb+1)cbub('Nieuw record! Ga door!');else if(s>0&&s%15===0)cbub(['Sterk zo!','Benen van staal!','Denk aan de piste!','Nog even volhouden!'][s/15%4])}}}
+function chalEnd(ok){clearInterval(ct);const c=chOf(act);$('cstop').hidden=true;$('cclose').hidden=false;
+if(cm==='pl'){if(ok){c.pl++;c.pd=today();saveCh();$('cnum').textContent='Gelukt!';cbub('Topper! Morgen 5 seconden langer.');beep(880,200);setTimeout(()=>beep(1320,300),220);confetti('cconf')}else{cbub('Bijna! Morgen gewoon opnieuw proberen.')}}
+else if(cStart){const s=Math.floor((performance.now()-cStart)/1000);if(s>c.wb){c.wb=s;saveCh();$('csub').textContent=`Nieuw record: ${s} sec!`;cbub('Nieuw record! Proost!');beep(880,200);setTimeout(()=>beep(1320,300),220);confetti('cconf')}else{$('csub').textContent=`${s} sec. Record: ${c.wb} sec.`;cbub('Goed gedaan! Volgende keer pak je het record.')}}
+renderChal()}
+$('plgo').addEventListener('click',()=>chalOpen('pl'));$('wbgo').addEventListener('click',()=>chalOpen('wb'));
+$('cstop').addEventListener('click',()=>{if(!cStart){clearInterval(ct);$('chal').hidden=true;return}chalEnd(false)});
+$('cclose').addEventListener('click',()=>{$('chal').hidden=true});
+
+// back-up
+const bkKeys=()=>{const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^(vosfit|skiklaar)/.test(k))o[k]=localStorage.getItem(k)}}catch(e){}return o};
+const bkCode=()=>'VOSFIT1:'+btoa(unescape(encodeURIComponent(JSON.stringify({d:new Date().toISOString().slice(0,10),k:bkKeys()}))));
+const bkMsg=t=>{$('bkmsg').textContent=t};
+$('bkcopy').addEventListener('click',async()=>{const c=bkCode();$('bktext').value=c;try{await navigator.clipboard.writeText(c);bkMsg('Gekopieerd! Plak de code in een berichtje aan jezelf.')}catch(e){$('bktext').select();bkMsg('De code staat hierboven geselecteerd. Kopieer hem zelf.')}});
+$('bkdl').addEventListener('click',async()=>{const c=bkCode(),fn=`vosfit-backup-${new Date().toISOString().slice(0,10)}.txt`;$('bktext').value=c;
+let dl=null;try{if(window.claude?.use)dl=await Promise.race([claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),1500))])}catch(e){}
+if(dl){try{await dl.save({filename:fn,data:c});bkMsg('Back-up opgeslagen als bestand.')}catch(e){bkMsg('Opslaan is niet gelukt. Gebruik Kopieer back-up.')}return}
+try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:'text/plain'}));a.download=fn;document.body.appendChild(a);a.click();a.remove();bkMsg('Download gestart. Lukt het niet? Gebruik dan Kopieer back-up.')}catch(e){bkMsg('Downloaden lukt hier niet. Gebruik Kopieer back-up.')}});
+let bkData=null;
+$('bkload').addEventListener('click',()=>{const t=$('bktext').value.trim();bkData=null;$('bkyes').hidden=true;
+try{if(!t.startsWith('VOSFIT1:'))throw 0;const o=JSON.parse(decodeURIComponent(escape(atob(t.slice(8)))));if(!o||typeof o.k!=='object')throw 0;bkData=o.k;$('bkyes').hidden=false;bkMsg(`Back-up van ${o.d||'onbekende datum'} gevonden. Dit vervangt alles op dit apparaat.`)}catch(e){bkMsg('Dit lijkt geen VosFit back-up. Plak de hele code.')}});
+$('bkyes').addEventListener('click',()=>{if(!bkData)return;try{Object.keys(bkKeys()).forEach(k=>localStorage.removeItem(k));Object.entries(bkData).forEach(([k,v])=>{if(/^(vosfit|skiklaar)/.test(k)&&typeof v==='string')localStorage.setItem(k,v)});bkMsg('Teruggezet! De app laadt opnieuw.');setTimeout(()=>location.reload(),900)}catch(e){bkMsg('Terugzetten lukte niet op dit apparaat.')}});
+// installeerbaar (werkt op je eigen website, zoals GitHub Pages)
+try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+
+$('strip').addEventListener('click',ev=>{const b=ev.target.closest('button[data-x]');if(!b)return;const on=b.getAttribute('aria-pressed')==='true';$('strip').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));const box=$('exinfo');if(on){box.hidden=true;return}b.setAttribute('aria-pressed','true');const e=EX[b.dataset.x];box.innerHTML=`<b>${e.n}</b><span class="tag ${e.m==='hold'?'hold':''}">${e.m==='hold'?'Vasthouden':'Herhalen'}</span><p class="how">${e.h}</p><p>${e.t}</p>${e.w?`<p class="why">${e.w}</p>`:''}`;box.hidden=false});
+// tabs
+document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show(b.dataset.v)});
+function show(v){document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));['thuis','vos','chal','piste'].forEach(k=>$('v-'+k).hidden=v!==k);scrollTo({top:0})}
+
+// audio
+let ac=null;
+function beep(f=880,ms=140){try{if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.2,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+ms/1000);o.start();o.stop(ac.currentTime+ms/1000)}catch(e){}}
+
+// player
+let t0=0,S=[],cur=0,end=0,left=0,paused=false,tick=null,lastSec=-1,wake=null;
+const C=326.7,LBL={prep:'Klaar maken',werk:'Gaan!',rust:'Even rust',rek:'Rekken'};
+function step(i){cur=Math.max(0,Math.min(i,S.length-1));const s=S[cur];left=s.d*1000;end=performance.now()+left;lastSec=-1;
+const pl=$('play');pl.className=s.p==='rust'||s.p==='prep'?'rest':s.p==='rek'?'rek':'';
+$('phase').textContent=LBL[s.p]+(s.r?` · ronde ${s.r}/${LV[lvl].r}`:'');
+$('pname').textContent=(s.p==='rust'||s.p==='prep'?'Hierna: ':'')+s.e.n;$('phow').textContent=s.p==='rust'||s.p==='prep'?'':s.e.h;$('ptip').textContent=s.e.t;$('ppic').innerHTML=fig(s.e);
+const nx=S.slice(cur+1).find(x=>x.p==='werk'||x.p==='rek');$('pnext').textContent=s.p==='werk'||s.p==='rek'?(nx?'Daarna: '+nx.e.n:'Laatste oefening!'):'';
+const work=S.filter(x=>x.p==='werk'||x.p==='rek'),wi=work.indexOf(s);$('pcount').textContent=wi>=0?`${wi+1} / ${work.length}`:`0 / ${work.length}`;
+if(s.p==='werk'||s.p==='rek')beep(1040,260);speakStep(s);draw()}
+function draw(){const now=performance.now(),ms=paused?left:Math.max(0,end-now),s=S[cur],sec=Math.ceil(ms/1000);
+$('psec').textContent=sec;$('arc').style.strokeDashoffset=C*(1-ms/(s.d*1000));
+if(!paused&&sec!==lastSec){const first=lastSec<0;lastSec=sec;if(sec<=3&&sec>0)beep(660,110);if(!first)speakTick(s,sec)}
+if(!paused&&ms<=0){if(cur>=S.length-1)finish();else step(cur+1)}}
+async function start(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}
+try{wake=await navigator.wakeLock?.request('screen')}catch(e){}
+S=plan();paused=false;t0=Date.now();$('pause').textContent='Pauze';$('play').hidden=false;step(0);clearInterval(tick);tick=setInterval(draw,200)}
+function close(){clearInterval(tick);hush();$('play').hidden=true;try{wake?.release()}catch(e){}wake=null}
+function finish(){if($('play').hidden)return;close();beep(880,200);setTimeout(()=>beep(1320,300),220);const m=Math.max(1,Math.round((Date.now()-t0)/60000));addLog(m);const nw=ITEMS.find(i=>i.at===mine().length);confetti('dconf');$('donetxt').textContent=`${m} ${m===1?'minuut':'minuten'} getraind op tempo "${LV[lvl].n}".`+(nw?` Nieuw voor je vos: ${nw.n}!`:' Je benen worden blij op de piste.');$('done').hidden=false}
+$('start').addEventListener('click',start);
+$('stop').addEventListener('click',close);
+$('back').addEventListener('click',()=>{$('done').hidden=true});
+$('skip').addEventListener('click',()=>{if(cur>=S.length-1)finish();else step(cur+1)});
+$('prev').addEventListener('click',()=>{let i=cur-1;while(i>0&&S[i].p==='rust')i--;step(i)});
+$('pause').addEventListener('click',()=>{if(paused){paused=false;end=performance.now()+left;$('pause').textContent='Pauze'}else{left=Math.max(0,end-performance.now());paused=true;$('pause').textContent='Verder gaan';hush()}draw()});
+document.addEventListener('keydown',e=>{if($('play').hidden)return;if(e.key==='ArrowRight')$('skip').click();if(e.key==='ArrowLeft')$('prev').click();if(e.key===' '){e.preventDefault();$('pause').click()}});
+
+function snow(id,n,h){const el=$(id);if(!el||RM)return;el.innerHTML=Array.from({length:n},()=>{const z=2+Math.random()*4;return `<i style="left:${(Math.random()*100).toFixed(1)}%;width:${z.toFixed(1)}px;height:${z.toFixed(1)}px;opacity:${(.5+Math.random()*.5).toFixed(2)};--dx:${(Math.random()*60-30).toFixed(0)}px;--fy:${h}px;animation-duration:${(5+Math.random()*9).toFixed(1)}s;animation-delay:-${(Math.random()*14).toFixed(1)}s"></i>`}).join('')}
+snow('flakes',45,340);snow('pflakes',40,1000);snow('dflakes',40,1000);snow('iflakes',25,260);
+renderRests();renderLevels();renderList();renderLog();requestAnimationFrame(anim);
+
+// db: logboek bewaren per persoon
+(async()=>{try{if(!window.claude?.use)return;const d=await claude.use('db'),u=await claude.use('user');if(!d||!u)return;const id=await u.id();if(!id)return;db=d;uid=id;
+const to=new Promise((_,rj)=>setTimeout(()=>rj('t'),10000));const snap=await Promise.race([d.collection('data/users/'+id).get(),to]);
+if(snap.metadata?.fromCache&&!snap.docs.length)return;
+const remote=snap.docs.map(x=>({id:x.id,...x.data()}));const ids=new Set(remote.map(x=>x.id));
+const localOnly=log.filter(x=>!ids.has(x.id));localOnly.forEach(x=>d.doc(`data/users/${id}/${x.id}`).set({t:x.t,lvl:x.lvl,min:x.min,p:pidOf(x),pn:x.pn||''}).catch(()=>{}));
+log=remote.concat(localOnly);saveLocal();renderLog()}catch(e){}})();
+}
+</script>
+</body>
+</html>
