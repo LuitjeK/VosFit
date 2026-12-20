@@ -42,6 +42,18 @@ header p{margin:6px 0 0;font-weight:700;opacity:.95;max-width:20em}
 nav{display:flex;gap:4px;margin:-28px auto 0;position:relative;z-index:4;background:var(--card);border-radius:18px;padding:5px;box-shadow:0 6px 18px #0002}
 nav button{flex:1 1 auto;min-width:0;padding:0 8px;border-radius:13px;font-size:clamp(13px,3.6vw,17px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:transparent;color:var(--ink);font-family:Fredoka,sans-serif;font-weight:600;transition:background .2s}
 nav button[aria-selected=true]{background:var(--sel);color:#fff}
+.tdot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#d8324f;margin-left:4px;vertical-align:4px;box-shadow:0 0 0 2px var(--card)}
+.tdot[hidden]{display:none}
+details.fold{display:block;margin-top:26px}
+details.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary h2{margin:0}
+details.fold>summary::after{content:"";width:10px;height:10px;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(45deg);margin:0 6px 4px 0;transition:transform .2s;opacity:.6;flex:none}
+details.fold[open]>summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+details.fold[open]>summary{margin-bottom:12px}
+details.goal>summary{font-weight:800;cursor:pointer;font-family:Fredoka,sans-serif;font-size:18px}
+.morebtn{min-height:40px;margin-top:8px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:800;padding:0 14px}
+.stk .rx{border-style:dashed;color:var(--soft)}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="v-base" viewBox="0 0 40 40">
@@ -85,9 +97,9 @@ nav button[aria-selected=true]{background:var(--sel);color:#fff}
 <div class="wrap">
   <nav role="tablist">
     <button id="tab-thuis" role="tab" aria-selected="true" data-v="thuis">Thuis</button>
-    <button id="tab-vos" role="tab" aria-selected="false" data-v="vos">Mijn vos</button>
-    <button id="tab-chal" role="tab" aria-selected="false" data-v="chal">Uitdagingen</button>
     <button id="tab-piste" role="tab" aria-selected="false" data-v="piste">Piste</button>
+    <button id="tab-chal" role="tab" aria-selected="false" data-v="chal">Uitdagingen<span class="tdot" id="chdot" hidden aria-label="Je bent uitgedaagd"></span></button>
+    <button id="tab-vos" role="tab" aria-selected="false" data-v="vos">Mijn vos</button>
   </nav>
 </div>
 
@@ -167,16 +179,6 @@ h2{font-size:28px;margin-bottom:12px}
     <svg class="wfox vos" viewBox="0 0 40 40" aria-hidden="true"><use href="#fox"/></svg>
     <div style="flex:1"><h3 style="font-size:22px">Deze week</h3><span id="wk" style="color:var(--soft)"></span><div class="wstreak" id="wstreak"></div></div>
     <div class="dots" id="dots" aria-hidden="true"></div>
-  </section>
-<style>
-#mapsec svg{width:100%;display:block;border-radius:16px;margin-top:4px}
-#mapsec text{font:800 12px Nunito,sans-serif;fill:#1b2a4a;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
-#mapnext{margin:0;color:var(--soft)}
-</style>
-  <section class="card" id="mapsec">
-    <h2>Pistekaart</h2>
-    <p id="mapnext"></p>
-    <svg id="map" viewBox="0 0 360 480" role="img" aria-label="Pistekaart met jouw route naar beneden"></svg>
   </section>
 
 
@@ -266,18 +268,29 @@ tr.me td{background:light-dark(#fff2e8,#2a2f45)}
 #foxpick .nrow button{background:var(--fox);color:#fff;font-weight:800;padding:0 18px;border-radius:12px}
 .mfox{width:26px;height:26px;vertical-align:middle;flex:none}
 </style>
-  <section class="card" id="foxpick" style="margin-top:0">
-    <h2>Kies je vos</h2>
-    <div class="fgrid" id="fgrid"></div>
-    <label style="display:block;font-weight:800;font-size:14px;margin-top:14px" for="foxname">Hoe heet je vos?</label>
-    <div class="nrow" style="margin-top:6px"><input id="foxname" maxlength="16" placeholder="Bijvoorbeeld Flits"><button type="button" id="foxsave">Opslaan</button></div>
-    <p class="meta" id="foxmsg" style="text-align:left" aria-live="polite"></p>
-  </section>
-  <section class="card" id="vossec">
+  
+  <section class="card" id="vossec" style="margin-top:0">
     <h2>Jouw vos</h2>
     <div class="vg"><svg class="vos big" viewBox="0 0 40 40" aria-hidden="true"></svg><div><p id="vosnext"></p><div class="bar"><i id="vosbar"></i></div><p class="meta" style="text-align:left;margin-top:10px">Elke training levert iets op. Tik op een verdiend item om het aan of uit te doen.</p></div></div>
     <div class="kast" id="items"></div>
   </section>
+<style>
+#mapsec svg{width:100%;display:block;border-radius:16px;margin-top:4px}
+#mapsec text{font:800 12px Nunito,sans-serif;fill:#1b2a4a;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+#mapnext{margin:0;color:var(--soft)}
+</style>
+  <section class="card" id="mapsec">
+    <h2>Pistekaart</h2>
+    <p id="mapnext"></p>
+    <svg id="map" viewBox="0 0 360 480" role="img" aria-label="Pistekaart met jouw route naar beneden"></svg>
+  </section>
+  <details class="card fold" id="foxpick">
+    <summary><h2>Vos aanpassen</h2></summary>
+    <div class="fgrid" id="fgrid"></div>
+    <label style="display:block;font-weight:800;font-size:14px;margin-top:14px" for="foxname">Hoe heet je vos?</label>
+    <div class="nrow" style="margin-top:6px"><input id="foxname" maxlength="16" placeholder="Bijvoorbeeld Flits"><button type="button" id="foxsave">Opslaan</button></div>
+    <p class="meta" id="foxmsg" style="text-align:left" aria-live="polite"></p>
+  </details>
 <style>
 .log{list-style:none;padding:0;margin:0}
 .log li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -288,6 +301,7 @@ tr.me td{background:light-dark(#fff2e8,#2a2f45)}
   <section class="card">
     <h2>Logboek</h2>
     <ul class="log" id="log"></ul>
+    <button type="button" class="morebtn" id="logmore" hidden></button>
   </section>
 <style>
 #backup textarea{width:100%;min-height:90px;font:13px/1.4 ui-monospace,monospace;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:10px;margin-top:8px}
@@ -296,14 +310,14 @@ tr.me td{background:light-dark(#fff2e8,#2a2f45)}
 #backup button.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
 #bkmsg{margin:8px 0 0;font-weight:700;color:var(--fox2)}
 </style>
-  <section class="card" id="backup">
-    <h2>Back-up</h2>
+  <details class="card fold" id="backup">
+    <summary><h2>Back-up</h2></summary>
     <p style="margin:0;color:var(--soft)">Je trainingen, profielen en records staan op dit apparaat. Maak af en toe een back-up: kopieer de code en stuur hem naar jezelf, bijvoorbeeld via WhatsApp of mail. Zo kun je alles terugzetten of overzetten naar een andere telefoon.</p>
     <div class="row"><button id="bkcopy">Kopieer back-up</button><button class="ghost" id="bkdl">Download bestand</button></div>
     <textarea id="bktext" aria-label="Back-up code" placeholder="Plak hier een back-up code om terug te zetten"></textarea>
     <div class="row"><button class="ghost" id="bkload">Zet back-up terug</button><button id="bkyes" hidden>Ja, vervang alles</button></div>
     <p id="bkmsg" aria-live="polite"></p>
-  </section>
+  </details>
 </main>
 
 <main class="wrap" id="v-chal" hidden>
@@ -340,18 +354,20 @@ tr.me td{background:light-dark(#fff2e8,#2a2f45)}
 .stk button.pop{animation:pop .35s ease-out}
 #fmsg{margin:0;font-weight:700;color:var(--fox2)}
 #qrbox{background:#fff;padding:12px;border-radius:16px;justify-self:center}#qrbox[hidden]{display:none}
+#dares{display:grid;gap:10px;margin-top:16px}#dares:empty{display:none}
 .dpick{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 </style>
-  <section class="card" id="famsec">
-    <h2>Familie-uitdaging</h2>
-    <div class="fx" id="famin"></div>
-    <p id="fmsg" aria-live="polite"></p>
-  </section>
+  <div id="dares"></div>
   <section class="cgrid">
     <div class="ch"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="fig" stroke="#1b2a4a"><line x1="6" y1="90" x2="94" y2="90" stroke-width="3" opacity=".35"/><line x1="27" y1="69" x2="54" y2="75"/><line x1="54" y1="75" x2="84" y2="85"/><line x1="27" y1="69" x2="27" y2="87"/><line x1="27" y1="87" x2="14" y2="87"/></g><circle cx="18" cy="64" r="7" fill="#1b2a4a"/></svg>
       <div><h3>Plank-ladder</h3><div class="big" id="plt"></div><p id="plp"></p><button id="plgo">Start plank</button><button class="linkb" id="plrs" type="button">Niveau terugzetten</button></div></div>
     <div class="ch"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="fig" stroke="#1b2a4a"><line x1="27" y1="10" x2="27" y2="88"/><line x1="34" y1="38" x2="34" y2="62"/><line x1="34" y1="62" x2="58" y2="62"/><line x1="58" y1="62" x2="58" y2="87"/><line x1="34" y1="44" x2="52" y2="58"/></g><circle cx="34" cy="28" r="7" fill="#1b2a4a"/></svg>
       <div><h3>Muurzit-record</h3><div class="big" id="wbt"></div><p id="wbp"></p><button id="wbgo">Start muurzit</button><button class="linkb" id="wbrs" type="button">Record wissen</button></div></div>
+  </section>
+  <section class="card" id="famsec">
+    <h2>Familie-uitdaging</h2>
+    <div class="fx" id="famin"></div>
+    <p id="fmsg" aria-live="polite"></p>
   </section>
   <section class="card" id="localscore">
     <h2>Scorebord op deze telefoon</h2>
@@ -435,12 +451,13 @@ header.compact{padding:14px 0 64px}header.compact h1{font-size:32px}header.compa
     <p style="margin:0">Oefeningen voor op de piste, van blauw tot zwart. Kies per dag één of twee oefeningen en vink af wat gelukt is.</p>
   </section>
   <section class="card"><h2>Jouw badges</h2><div class="badges" id="badges"></div></section>
-  <section class="card tips">
-    <h2>Voor de eerste afdaling</h2>
+  <details class="card tips fold">
+    <summary><h2>Tips voor op de piste</h2></summary>
+    <h2 style="font-size:22px">Voor de eerste afdaling</h2>
     <ul><li><b>Knieën heffen:</b> 10 keer per been, ski's nog uit of in de lift-rij.</li><li><b>Heupcirkels:</b> 5 rondjes per kant, handen op je heupen.</li><li><b>Armen zwaaien:</b> grote cirkels, voor en achter.</li><li><b>5 squats</b> leunend op je stokken.</li><li><b>Eerste afdaling rustig:</b> een blauwe of makkelijke rode piste om in te komen.</li></ul>
-    <h2 style="margin-top:18px">Na de lunch en de laatste afdaling</h2>
+    <h2 style="margin-top:18px;font-size:22px">Na de lunch en de laatste afdaling</h2>
     <ul><li>Na de lunch eerst een rustige afdaling, je spieren moeten weer opwarmen.</li><li>De meeste ongelukken gebeuren laat op de middag, als je moe bent. Twijfel je of je nog een rondje kan? Dan is het tijd voor de après-ski.</li><li>Drink genoeg water, ook als het koud is.</li></ul>
-  </section>
+  </details>
   <section id="piste"></section>
 </main>
 
@@ -719,12 +736,14 @@ ph+=`<div class="ski"><svg viewBox="0 0 140 100" aria-hidden="true" data-s="${i}
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 function weekStart(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime()}
+let logAll=false;
 function renderLog(){log.sort((a,b)=>b.t-a.t);syncProfiles();const M=mine(),ws=weekStart(),n=M.filter(x=>x.t>=ws).length;
 const sk=streakOf(act),yd=M.some(x=>{const d=new Date(x.t),y=new Date();y.setDate(y.getDate()-1);return d.toDateString()===y.toDateString()}),td=M.some(x=>new Date(x.t).toDateString()===new Date().toDateString());
 $('wk').textContent=(n===0?'Nog geen training. Doel: 3 per week.':n>=3?`${n} trainingen. Doel gehaald!`:`${n} van de 3 trainingen.`)+(td?' Vandaag al getraind, morgen rust!':yd?' Gisteren getraind? Vandaag is een prima rustdag.':'');
 $('wstreak').innerHTML=sk?`<svg class="flame" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 C24 12 32 15 31 25 C30 33 25 37 20 37 C14 37 9 33 9 26 C9 20 13 17 14 11 C17 15 17 18 19 20 C20 14 18 9 20 4Z" fill="#ee6a1f"/><path d="M20 20 C23 24 26 27 25 31 C24 35 22 36 20 36 C17 36 15 34 15 31 C15 28 18 26 18 23 C19 25 20 26 20 27 Z" fill="#ffd34d"/></svg><b>${sk} ${sk===1?'week':'weken'} op rij</b>`:'';renderPlan();
 $('dots').innerHTML=[0,1,2].map(i=>`<i class="${i<n?'on':''}"></i>`).join('');
-renderWho();renderFox();renderMap();renderChal();renderBadges();renderFam();$('log').innerHTML=M.length?M.slice(0,15).map(x=>{const d=new Date(x.t);return `<li><span><b>${esc(d.toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'}))}</b><br><small>${esc(x.lvl)} · ${esc(x.min)} min</small></span><button aria-label="Verwijderen" data-id="${esc(x.id)}">×</button></li>`}).join(''):'<li><small>Hier verschijnen je trainingen.</small></li>'}
+renderWho();renderFox();renderMap();renderChal();renderBadges();renderFam();$('logmore').hidden=M.length<=5;$('logmore').textContent=logAll?'Toon minder':`Toon alles (${Math.min(M.length,50)})`;$('log').innerHTML=M.length?M.slice(0,logAll?50:5).map(x=>{const d=new Date(x.t);return `<li><span><b>${esc(d.toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'}))}</b><br><small>${esc(x.lvl)} · ${esc(x.min)} min</small></span><button aria-label="Verwijderen" data-id="${esc(x.id)}">×</button></li>`}).join(''):'<li><small>Hier verschijnen je trainingen.</small></li>'}
+$('logmore').addEventListener('click',()=>{logAll=!logAll;renderLog()});
 $('log').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;const id=b.dataset.id;log=log.filter(x=>x.id!==id);saveLocal();renderLog();if(db&&uid)db.doc(`data/users/${uid}/${id}`).delete().catch(()=>{})});
 
 function addLog(min){const x={id:'t'+Date.now(),t:Date.now(),lvl:cfg().n,min,p:act,pn:actName()};log.push(x);saveLocal();renderLog();famPush(act,{kind:'training',value:min,t:x.t,cid:x.id});dareDone('training',1);
@@ -925,7 +944,8 @@ if(d.kind==='training')return `${esc(d.to)} nam de uitdaging van ${esc(d.from)} 
 const a=d.from_value||0,b=d.to_value||0,lbl=d.kind==='plank'?'niveau ':'';const res=b>a?`${esc(d.to)} wint!`:b<a?`${esc(d.from)} wint!`:'Gelijkspel!';
 return `${kindNm(d.kind)[0].toUpperCase()+kindNm(d.kind).slice(1)}: ${esc(d.to)} ${lbl}${b}${u} tegen ${esc(d.from)} ${lbl}${a}${u}. <b>${res}</b>`}
 function myFoxNote(){const f=foxOf();return `<div style="display:flex;align-items:center;gap:8px">${foxIcon(f.k,'mfox')}<span>Je vos: <b>${esc(f.n||FOXES[f.k].n)}</b> · wijzig bij Mijn vos</span></div>`}
-function renderFam(){const box=$('famin');if(!box)return;const f=famOf(act);
+let famMore=false,famRx=null;
+function renderFam(){const box=$('famin');if(!box)return;const f=famOf(act);if(!f||!(lastBoard&&lastBoard.pid===act)){$('dares').innerHTML='';$('chdot').hidden=true}
 $('localscore').hidden=!!f;
 if(!f){if(famView==='make')box.innerHTML=`<p style="margin:0">Je maakt een familie als <b>${esc(actName())}</b>${actName()==='Ik'?' (pas je naam aan bij Thuis, Wie traint?)':''}. Daarna krijg je een code om te delen.</p><label>Naam van de familie<input id="fname" maxlength="40" value="${esc(actName()==='Ik'?'Onze familie':'Familie '+actName())}"></label>${myFoxNote()}<button class="big" id="fmake">Maak familie</button><button class="big ghost" data-fv="start">Terug</button>`;
 else if(famView==='join')box.innerHTML=`<p style="margin:0">Je doet mee als <b>${esc(actName())}</b>${actName()==='Ik'?' (pas je naam aan bij Thuis, Wie traint?)':''}. Vraag de code aan wie de familie heeft gemaakt.</p><label>Familiecode<input id="fcode" maxlength="8" placeholder="VOS-…" autocapitalize="characters" value="${esc(urlCode)}"></label>${myFoxNote()}<button class="big" id="fjoin">Doe mee</button><button class="big ghost" data-fv="start">Terug</button>`;
@@ -939,21 +959,24 @@ const CUP='<svg class="cup" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3
 const podium=pod.length&&P(pod[0])>0?`<div class="pod">${[1,0,2].filter(i=>pod[i]).map(i=>{const m=pod[i];return `<div class="pc p${i+1}">${fx(m,'pfox')}<b>${esc(m.name)}</b><span><b class="ptn">${P(m)}</b> punten</span>${m.pts!=null?`<span>${m.week} ${m.week===1?'training':'trainingen'}</span>`:''}<div class="blk">${i+1}</div></div>`}).join('')}</div>`:`<p style="margin:6px 0 0">Nog niemand heeft deze week getraind. Wie staat straks bovenaan?</p>`;
 const lastCup=cups[0]?cups.filter(c=>c.week===cups[0].week):[];
 box.innerHTML=`<div class="famhead"><b style="font-family:Fredoka,sans-serif;font-size:20px">${esc(b.family)}</b><span class="code" title="Familiecode">${esc(b.code)}</span></div>
-<div class="row2"><button class="big" id="fshare">Deel de code</button><button class="big ghost" id="fqr">QR-code</button></div><div id="qrbox" hidden></div>
-${(b.dares||[]).map(d=>`<div class="dare"><span>${esc(d.from)} daagt je uit: ${kindNm(d.kind)}${d.kind==='muurzit'&&d.from_value?`, versla ${d.from_value} sec`:d.kind==='plank'&&d.from_value?`, versla niveau ${d.from_value}`:''}!</span><button data-dare="${d.id}" data-k="${esc(d.kind)}">Doe het nu</button></div>`).join('')}
+${(()=>{$('dares').innerHTML=(b.dares||[]).map(d=>`<div class="dare"><span>${esc(d.from)} daagt je uit: ${kindNm(d.kind)}${d.kind==='muurzit'&&d.from_value?`, versla ${d.from_value} sec`:d.kind==='plank'&&d.from_value?`, versla niveau ${d.from_value}`:''}!</span><button data-dare="${d.id}" data-k="${esc(d.kind)}">Doe het nu</button></div>`).join('');$('chdot').hidden=!(b.dares||[]).length;return ''})()}
 <div class="goal"><b>Weekduel</b><span class="sub"> · maandag een nieuwe ronde</span>${podium}<details class="pinfo"><summary>Hoe werken de punten?</summary><ul><li><b>Training: 10 punten.</b> 2 dagen achter elkaar: 12, 3 of meer dagen: 15. Maximaal 2 trainingen per dag.</li><li><b>Muurzit:</b> 1 punt per 5 sec beter dan je eigen record. De eerste keer: 2 punten.</li><li><b>Plank-ladder:</b> 2 punten per niveau hoger.</li><li><b>Duel gewonnen:</b> 3 punten. <b>Piste-badge:</b> 5 punten.</li><li>Muurzit, plank, duels en badges samen: <b>maximaal 5 punten per dag</b>.</li></ul><p>Je strijdt dus tegen je eigen record: zo kan iedereen winnen, groot of klein.</p></details></div>
-<div class="goal"><b>Weekbeker</b>${lastCup.length?`<div class="cupline">${CUP}<span>Vorige week: <b>${lastCup.map(c=>esc(c.name)).join(' en ')}</b> met ${lastCup[0].n} ${b.scoring==='punten'?'punten':'trainingen'}</span></div>`:'<div>De eerste beker wordt maandag uitgereikt aan wie deze week het meest traint.</div>'}${Object.keys(cupN).length?`<div class="kastf">${M.filter(m=>cupN[m.id]).map(m=>`<span>${fx(m,'mfox')} ${esc(m.name)} ${CUP.repeat(Math.min(cupN[m.id],8))}</span>`).join('')}</div>`:''}</div>
+
 <div class="goal"><b>Samen naar de piste</b><div>${b.goal_done} van ${b.goal_target} trainingen samen${days?` · nog ${days} dagen`:''}</div><div class="gbar"><i style="width:${gp}%"></i></div>${gp>=100?'<div style="margin-top:6px;font-weight:800">Gehaald! Iedereen is een gouden pistevos.</div>':''}</div>
-${(b.duels||[]).length?`<div class="goal"><b>Duels</b>${b.duels.slice(0,6).map(d=>`<div class="duel">${duelTxt(d)}</div>`).join('')}</div>`:''}
-<div class="goal"><b>Nieuws</b>${(b.feed||[]).length?(b.feed||[]).slice(0,15).map(e=>`<div class="fi">${foxIcon(e.color,'mfox')}<div><div><b>${esc(e.name)}</b> ${feedTxt(e)} <small>${ago(e.ts)}</small></div>${e.mid===b.me?(Object.keys(e.st||{}).length?`<div class="stk">${STK.filter(([k])=>e.st[k]).map(([k,l])=>`<span class="st">${l} ${e.st[k]}</span>`).join('')}</div>`:''):`<div class="stk">${STK.map(([k,l])=>`<button data-st="${k}" data-r="${e.id}" aria-pressed="${(e.mine||[]).includes(k)}">${l}${e.st&&e.st[k]?` ${e.st[k]}`:''}</button>`).join('')}</div>`}</div></div>`).join(''):'<div>Hier zie je straks wat iedereen doet. Doe een training en jij staat er als eerste!</div>'}</div>
-<details class="goal"><summary style="font-weight:800;cursor:pointer">Alle scores en uitdagen</summary><div class="scroll"><table id="fboard"><thead><tr><th>Naam</th><th>Punten</th><th>Week</th><th>Totaal</th><th>Plank</th><th>Muurzit</th><th></th></tr></thead><tbody>${rank.map(m=>`<tr class="${m.id===b.me?'me':''}"><td>${fx(m,'mfox')} ${esc(m.name)}</td><td><b>${P(m)}</b></td><td>${m.week}</td><td>${m.total}</td><td>${m.plank||'-'}</td><td>${m.muurzit?m.muurzit+'s':'-'}</td><td>${m.id===b.me?'':`<button data-dto="${m.id}">Daag uit</button>`}</td></tr>`).join('')}</tbody></table></div><div id="dpick" hidden></div></details>
-<details><summary style="font-weight:800;cursor:pointer">Beheer</summary><div class="fx" style="margin-top:10px">${b.owner?`<button class="big ghost" id="fnew">Nieuwe code maken</button>${M.filter(m=>m.id!==b.me).map(m=>`<button class="big ghost" data-frm="${m.id}">${esc(m.name)} verwijderen</button>`).join('')}`:''}<button class="big ghost" id="fleave" style="color:var(--berry)">Familie verlaten en mijn gegevens wissen</button></div></details>`}
+
+<div class="goal"><b>Nieuws</b>${(b.feed||[]).length?(b.feed||[]).slice(0,famMore?15:3).map(e=>{const got=STK.filter(([k])=>e.st&&e.st[k]).map(([k,l])=>`<span class="st">${l} ${e.st[k]}</span>`).join('');return `<div class="fi">${foxIcon(e.color,'mfox')}<div><div><b>${esc(e.name)}</b> ${feedTxt(e)} <small>${ago(e.ts)}</small></div>${e.mid===b.me?(got?`<div class="stk">${got}</div>`:''):famRx===e.id?`<div class="stk">${STK.map(([k,l])=>`<button data-st="${k}" data-r="${e.id}" aria-pressed="${(e.mine||[]).includes(k)}">${l}${e.st&&e.st[k]?` ${e.st[k]}`:''}</button>`).join('')}</div>`:`<div class="stk">${got}<button class="rx" data-rx="${e.id}">Reageer</button></div>`}</div></div>`}).join('')+((b.feed||[]).length>3?`<button class="morebtn" data-more="1">${famMore?'Toon minder':'Toon meer'}</button>`:''):'<div>Hier zie je straks wat iedereen doet. Doe een training en jij staat er als eerste!</div>'}</div>
+<details class="goal"><summary>Weekbeker</summary>${lastCup.length?`<div class="cupline">${CUP}<span>Vorige week: <b>${lastCup.map(c=>esc(c.name)).join(' en ')}</b> met ${lastCup[0].n} ${b.scoring==='punten'?'punten':'trainingen'}</span></div>`:'<div>De eerste beker wordt maandag uitgereikt aan wie deze week het meest traint.</div>'}${Object.keys(cupN).length?`<div class="kastf">${M.filter(m=>cupN[m.id]).map(m=>`<span>${fx(m,'mfox')} ${esc(m.name)} ${CUP.repeat(Math.min(cupN[m.id],8))}</span>`).join('')}</div>`:''}</details>
+${(b.duels||[]).length?`<details class="goal"><summary>Duels</summary>${b.duels.slice(0,6).map(d=>`<div class="duel">${duelTxt(d)}</div>`).join('')}</details>`:''}
+<details class="goal"><summary>Alle scores en uitdagen</summary><div class="scroll"><table id="fboard"><thead><tr><th>Naam</th><th>Punten</th><th>Week</th><th>Totaal</th><th>Plank</th><th>Muurzit</th><th></th></tr></thead><tbody>${rank.map(m=>`<tr class="${m.id===b.me?'me':''}"><td>${fx(m,'mfox')} ${esc(m.name)}</td><td><b>${P(m)}</b></td><td>${m.week}</td><td>${m.total}</td><td>${m.plank||'-'}</td><td>${m.muurzit?m.muurzit+'s':'-'}</td><td>${m.id===b.me?'':`<button data-dto="${m.id}">Daag uit</button>`}</td></tr>`).join('')}</tbody></table></div><div id="dpick" hidden></div></details>
+<details class="goal"><summary>Code delen en beheer</summary><div class="fx" style="margin-top:10px"><div class="row2"><button class="big" id="fshare">Deel de code</button><button class="big ghost" id="fqr">QR-code</button></div><div id="qrbox" hidden></div>${b.owner?`<button class="big ghost" id="fnew">Nieuwe code maken</button>${M.filter(m=>m.id!==b.me).map(m=>`<button class="big ghost" data-frm="${m.id}">${esc(m.name)} verwijderen</button>`).join('')}`:''}<button class="big ghost" id="fleave" style="color:var(--berry)">Familie verlaten en mijn gegevens wissen</button></div></details>`}
 let pendDare=null;try{pendDare=JSON.parse(localStorage.getItem('vosfit-pdare')||'null')}catch(e){}
 const savePD=()=>{try{localStorage.setItem('vosfit-pdare',JSON.stringify(pendDare))}catch(e){}};
 async function dareDone(kind,value){if(!pendDare||pendDare.pid!==act||pendDare.kind!==kind)return;const f=famOf(act),d=pendDare;pendDare=null;savePD();if(!f)return;try{await flushQ();await rpc('close_dare',{p_member:f.mid,p_secret:f.sec,p_dare:d.id,p_value:value});famRefresh()}catch(e){}}
 async function syncFox(){const f=famOf(act);if(!f)return;const x=foxOf();try{await rpc('update_member',{p_member:f.mid,p_secret:f.sec,p_color:x.k,p_fox:x.n})}catch(e){}}
 $('famin').addEventListener('click',async e=>{const t=e.target.closest('button');if(!t||famBusy)return;
 if(t.dataset.fv){famView=t.dataset.fv;fmsg('');renderFam();return}
+if(t.dataset.more){famMore=!famMore;renderFam();return}
+if(t.dataset.rx){famRx=+t.dataset.rx;renderFam();return}
 const run=async fn=>{famBusy=true;t.disabled=true;try{await fn()}catch(err){fmsg(errNl(err))}finally{famBusy=false;t.disabled=false}};
 const fk=foxOf().k,col=['rood','pool','zilver','woestijn','zwart','goud','regenboog'].includes(fk)?fk:'rood';
 if(t.id==='fmake')return run(async()=>{const r=await rpc('create_family',{p_family:$('fname').value.trim()||'Familie',p_name:actName(),p_color:col==='pool'?'sneeuw':col}).catch(async er=>{if(/check|violat/i.test(er.message))return rpc('create_family',{p_family:$('fname').value.trim()||'Familie',p_name:actName(),p_color:'rood'});throw er});chOf(act).fam={code:r.code,family:r.family,mid:r.member_id,sec:r.secret};saveCh();famView='start';fmsg(`Gelukt! Jullie code is ${r.code}.`);await syncFox();await backfill(act);await famRefresh()});
@@ -963,7 +986,7 @@ if(t.id==='fshare'){const link=`${location.origin}${location.pathname}?code=${en
 if(t.id==='fqr'){const q=$('qrbox');if(!q.hidden){q.hidden=true;return}q.hidden=false;q.textContent='QR-code laden…';const link=`${location.origin}${location.pathname}?code=${encodeURIComponent(f.code)}`;
 const go=()=>{q.innerHTML='';new QRCode(q,{text:link,width:200,height:200,colorDark:'#1b2a4a',colorLight:'#ffffff'})};
 if(window.QRCode)go();else{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';s.onload=go;s.onerror=()=>{q.textContent=`Code: ${f.code}`};document.head.appendChild(s)}return}
-if(t.dataset.dare){const id=+t.dataset.dare,k=t.dataset.k;pendDare={id,kind:k,pid:act};savePD();if(k==='plank')chalOpen('pl');else if(k==='muurzit')chalOpen('wb');else{show('thuis');fmsg('Doe een training, dan telt hij voor de uitdaging.')}return}
+if(t.dataset.dare){$('dares').innerHTML='';$('chdot').hidden=true;const id=+t.dataset.dare,k=t.dataset.k;pendDare={id,kind:k,pid:act};savePD();if(k==='plank')chalOpen('pl');else if(k==='muurzit')chalOpen('wb');else{show('thuis');fmsg('Doe een training, dan telt hij voor de uitdaging.')}return}
 if(t.dataset.st){const k=t.dataset.st,rid=+t.dataset.r;if(t.getAttribute('aria-pressed')==='true')return;t.setAttribute('aria-pressed','true');t.classList.add('pop');return run(async()=>{await rpc('send_sticker',{p_member:f.mid,p_secret:f.sec,p_result:rid,p_kind:k});famRefresh()})}
 if(t.dataset.dto){const p=$('dpick'),nm=t.closest('tr').querySelector('td').textContent.trim();p.hidden=false;p.innerHTML=`<div class="goal"><b>${esc(nm)} uitdagen voor:</b><div class="dpick">${[['muurzit','Muurzit'],['plank','Plank-ladder'],['training','Een training']].map(([k,l])=>`<button class="big ghost" style="flex:1" data-dk="${k}" data-to="${t.dataset.dto}">${l}</button>`).join('')}</div></div>`;return}
 if(t.dataset.dk)return run(async()=>{await rpc('send_dare',{p_member:f.mid,p_secret:f.sec,p_to:t.dataset.to,p_kind:t.dataset.dk});$('dpick').hidden=true;fmsg('Uitdaging verstuurd! Die ziet het de volgende keer dat de app opent.');famRefresh()});
@@ -976,6 +999,7 @@ function renderFoxPick(){if(!$('fgrid'))return;const cur=foxOf();
 $('fgrid').innerHTML=Object.entries(FOXES).map(([k,F])=>{const ok=foxUnlocked(k);return `<button type="button" class="${ok?'':'lock'}" data-fk="${k}" aria-pressed="${k===cur.k}"${ok?'':' aria-disabled="true"'}>${foxIcon(k,'')}${F.n}${ok?'':`<small>${F.earn}</small>`}</button>`}).join('');
 if(document.activeElement!==$('foxname'))$('foxname').value=cur.n;
 $('vossec').querySelector('h2').textContent=cur.n?`${cur.n}, jouw vos`:'Jouw vos'}
+$('dares').addEventListener('click',e=>{const t=e.target.closest('button[data-dare]');if(!t||!famOf(act))return;const id=+t.dataset.dare,k=t.dataset.k;pendDare={id,kind:k,pid:act};savePD();$('dares').innerHTML='';$('chdot').hidden=true;if(k==='plank')chalOpen('pl');else if(k==='muurzit')chalOpen('wb');else{show('thuis');fmsg('Doe een training, dan telt hij voor de uitdaging.')}});
 $('fgrid').addEventListener('click',e=>{const b=e.target.closest('button[data-fk]');if(!b)return;const k=b.dataset.fk;if(!foxUnlocked(k)){$('foxmsg').textContent=`${FOXES[k].n}: ${FOXES[k].earn.toLowerCase()}.`;return}const c=chOf(act);c.fox=Object.assign({},c.fox,{k});saveCh();$('foxmsg').textContent=`Je bent nu een ${FOXES[k].n.toLowerCase()}!`;renderLog();syncFox()});
 $('foxsave').addEventListener('click',()=>{const c=chOf(act);c.fox=Object.assign({},c.fox,{n:$('foxname').value.trim().slice(0,16)});saveCh();$('foxmsg').textContent=c.fox.n?`Hoi ${c.fox.n}!`:'Naam gewist.';renderLog();syncFox()});
 $('foxname').addEventListener('keydown',e=>{if(e.key==='Enter')$('foxsave').click()});
@@ -1032,7 +1056,7 @@ document.addEventListener('keydown',e=>{if($('play').hidden)return;if(e.key==='A
 
 function snow(id,n,h){const el=$(id);if(!el||RM)return;el.innerHTML=Array.from({length:n},()=>{const z=2+Math.random()*4;return `<i style="left:${(Math.random()*100).toFixed(1)}%;width:${z.toFixed(1)}px;height:${z.toFixed(1)}px;opacity:${(.5+Math.random()*.5).toFixed(2)};--dx:${(Math.random()*60-30).toFixed(0)}px;--fy:${h}px;animation-duration:${(5+Math.random()*9).toFixed(1)}s;animation-delay:-${(Math.random()*14).toFixed(1)}s"></i>`}).join('')}
 snow('flakes',45,340);snow('pflakes',40,1000);snow('dflakes',40,1000);snow('iflakes',25,260);
-renderRests();renderList();renderLog();flushQ();if(urlCode){famView='join';show('chal')}requestAnimationFrame(anim);
+renderRests();renderList();renderLog();flushQ();if(urlCode){famView='join';show('chal')}else if(famOf(act))famRefresh();requestAnimationFrame(anim);
 
 // db: logboek bewaren per persoon
 (async()=>{try{if(!window.claude?.use)return;const d=await claude.use('db'),u=await claude.use('user');if(!d||!u)return;const id=await u.id();if(!id)return;db=d;uid=id;
