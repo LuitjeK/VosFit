@@ -117,6 +117,7 @@ h2{font-size:28px;margin-bottom:12px}
 .strip button{flex:none;width:76px;display:grid;justify-items:center;gap:4px;padding:6px 4px;border-radius:14px;background:var(--bg);border:2px solid transparent;color:var(--ink);font-size:12px;font-weight:800;line-height:1.15;scroll-snap-align:start}
 .strip button[aria-pressed=true]{border-color:var(--fox)}
 .strip .pic{width:60px;aspect-ratio:1;overflow:hidden;border-radius:12px;background:radial-gradient(ellipse 80% 30% at 50% 100%,#fff 0 70%,transparent 72%),linear-gradient(#d9ecf9,#f4faff);color:#1b2a4a}
+.chips.ic{justify-content:flex-start;margin:6px 0}.chips.ic span{background:var(--line);color:var(--ink)}.chips.ic span.still{background:var(--holdbg);color:#fff}
 .exinfo{background:var(--bg);border-radius:14px;padding:12px 14px;margin-top:6px}
 .exinfo b{font-family:Fredoka,sans-serif;font-size:18px}.exinfo p{margin:4px 0 0;font-size:15px}.exinfo .how{font-weight:800}
 .go{width:100%;margin-top:14px;background:var(--berry);color:#fff;font-family:Fredoka,sans-serif;font-size:24px;font-weight:600;padding:16px;border-radius:18px;box-shadow:0 5px 0 #9e1f36}
@@ -380,10 +381,13 @@ header.compact{padding:14px 0 64px}header.compact h1{font-size:32px}header.compa
 .ptop,.pmid,.pbot{position:relative;z-index:3}
 .ptop{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;font-weight:800}
 .ptop button{background:#ffffff2e;color:#fff;padding:0 14px}
-.pmid{min-height:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 20px;gap:6px}
+.pmid{min-height:0;overflow:hidden;justify-content:safe center!important;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 20px;gap:6px}
 .phase{font-family:Fredoka,sans-serif;font-size:18px;letter-spacing:.02em;background:#ffffff2e;border-radius:999px;padding:4px 14px}
 .bigpic{width:min(52vw,30vh,250px);color:#1b2a4a;background:radial-gradient(ellipse 80% 30% at 50% 100%,#fff 0 70%,transparent 72%),linear-gradient(#d9ecf9,#f4faff);border-radius:28px;box-shadow:0 8px 0 #0002}
 #pname{font-size:clamp(30px,8vw,46px);margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:4px 0 2px}.chips span{background:#ffffff2e;border-radius:999px;padding:3px 12px;font-weight:800;font-size:14px}.chips span.still{background:#fff;color:#1b2a4a}
+.chips .pside{background:#1b2a4a;color:#fff;font-size:15px}.pside[hidden]{display:none}
+.bigpic.flip svg{transform:scaleX(-1)}
 #phow{margin:4px 0 0;font-weight:800;font-size:18px;max-width:28em}
 #ptip{margin:0;max-width:30em;opacity:.95}
 .ring{position:relative;width:min(120px,15vh);height:min(120px,15vh);margin-top:6px}
@@ -410,7 +414,7 @@ header.compact{padding:14px 0 64px}header.compact h1{font-size:32px}header.compa
     <span class="phase" id="phase"></span>
     <div class="bigpic" id="ppic"></div>
     <h2 id="pname"></h2>
-    <p id="phow"></p><p id="ptip"></p>
+    <div class="chips" id="pchips"><span class="pside" id="pside" hidden></span></div><p id="phow"></p><p id="ptip"></p>
     <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" stroke="#ffffff33" stroke-width="10" fill="none"/><circle id="arc" cx="60" cy="60" r="52" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg><b id="psec"></b></div>
     <p id="pnext"></p>
   </div>
@@ -499,22 +503,22 @@ const EX=[
 {a:'stand',b:'halfsq',m:'reps',g:'Warming-up',wu:1,n:'Lichte squats',h:'Klein beetje door je knieën en weer omhoog, rustig tempo.',t:'Nog niet diep, alleen opwarmen.'},
 {a:'stand',b:'wide',m:'reps',g:'Warming-up',wu:1,n:'Zijstappen',h:'Stap breed opzij en weer terug, om en om links en rechts.',t:'Licht en soepel, op je voorvoeten.'},
 {a:'stand',b:'squat',m:'reps',g:'Benen',n:'Squat',h:'Rustig herhalen: 3 tellen omlaag, 1 tel omhoog. Netjes gaat voor snel.',t:'Voeten op heupbreedte, zak door alsof je gaat zitten. Rug recht.'+KNIE,w:'Sterke bovenbenen houden je laag en stabiel in de bocht.'},
-{a:'wall0',b:'wall',m:'hold',g:'Benen',n:'Muurzit',h:'Vasthouden: zak één keer omlaag en blijf de hele tijd zitten.',t:'Rug tegen de muur, zak tot je knieën ongeveer haaks staan.',w:'Precies je skihouding: lang volhouden zonder branderige benen.'},
+{a:'wall0',b:'wall',m:'hold',g:'Benen',n:'Muurzit',h:'Geen beweging: zak één keer tot je knieën haaks staan en blijf zo zitten.',t:'Rug tegen de muur, zak tot je knieën ongeveer haaks staan.',w:'Precies je skihouding: lang volhouden zonder branderige benen.'},
 {a:'lstand',b:'lunge',m:'reps',g:'Benen',n:'Uitvalspas',h:'Rustig op en neer: 3 tellen omlaag, 1 tel omhoog. Halverwege wissel je van been.',t:'Zet één grote stap naar voren en blijf zo staan. Zak recht omlaag tot je achterste knie bijna de grond raakt.'+KNIE,w:'Balans en kracht per been, handig als je ski even wegglijdt.'},
 {a:'wide',b:'zijlunge',c:'zijlunge2',m:'both',g:'Benen',n:'Zijwaartse uitvalspas',h:'Rustig om en om: zak naar links, terug naar het midden, zak naar rechts, terug.',t:'Sta breed, je voeten blijven op hun plek. Buig één knie en schuif je billen naar achteren. Het andere been blijft gestrekt.'+KNIE,w:'Traint het duwen naar buiten, net als bij het draaien van een bocht.'},
 {a:'kuit0',b:'kuit',m:'reps',feet:1,g:'Benen',n:'Kuitheffen',h:'Rustig herhalen: omhoog op je tenen en in 3 tellen weer zakken.',t:'Houd je gerust vast aan een stoel of de muur.',w:'Sterke enkels en kuiten in je skischoenen.'},
 {a:'v0',b:'vlieg',m:'reps',g:'Knieën beschermen',n:'Vliegtuigje',h:'Op één been voorover kantelen tot je lijf bijna horizontaal is, rustig weer omhoog. Halverwege wisselen.',t:'Standbeen licht gebogen, rug recht, heupen recht naar de grond. Houd je vast als het wiebelt.',w:'Sterke achterkant van je bovenbeen beschermt je kruisband, de meest geblesseerde knieband bij skiën.'},
 {a:'brug10',b:'brug1',m:'reps',g:'Knieën beschermen',n:'Bruggetje op één been',h:'Eén been gestrekt omhoog, duw je billen omhoog met het andere been. Halverwege wisselen.',t:'Te zwaar? Doe het met twee benen op de grond.',w:'Billen en hamstrings vangen de krachten op die anders op je knie komen.'},
 {a:'zb0',b:'zb1',m:'reps',g:'Knieën beschermen',n:'Been zijwaarts heffen',h:'Op je zij, til je bovenste been rustig omhoog en laat het langzaam zakken. Halverwege andere kant.',t:'Tenen wijzen naar voren, niet naar het plafond.',w:'De buitenkant van je heup houdt je knie recht, zodat hij niet naar binnen knikt.'},
-{a:'plank',m:'hold',g:'Core',n:'Plank',h:HOLD,t:'Op onderarmen en tenen, lijf recht als een plank. Buik aanspannen, blijven ademen.',w:'Een sterke romp houdt je bovenlijf rustig op hobbelige pistes.'},
-{a:'zijplank',m:'hold',g:'Core',n:'Zijplank',h:'Vasthouden, halverwege wisselen naar de andere kant.',t:'Op één onderarm, heupen omhoog. Te zwaar? Laat je knieën op de grond.',w:'Zijkant van je romp, belangrijk voor kantelen in de bocht.'},
-{a:'balans',m:'hold',g:'Balans',n:'Op één been',h:'Vasthouden, halverwege wisselen naar het andere been.',t:'Armen opzij. Extra moeilijk: ogen dicht.',w:'Beter evenwicht als je net even op één ski staat.'},
+{a:'plank',m:'hold',g:'Core',n:'Plank',h:'Geen beweging: houd je lijf recht als een plank en blijf rustig ademen.',t:'Op onderarmen en tenen, lijf recht als een plank. Buik aanspannen, blijven ademen.',w:'Een sterke romp houdt je bovenlijf rustig op hobbelige pistes.'},
+{a:'zijplank',m:'hold',g:'Core',n:'Zijplank',h:'Geen beweging: heupen omhoog en blijf zo, halverwege andere arm.',t:'Op één onderarm, heupen omhoog. Te zwaar? Laat je knieën op de grond.',w:'Zijkant van je romp, belangrijk voor kantelen in de bocht.'},
+{a:'balans',m:'hold',g:'Balans',n:'Op één been',h:'Geen beweging: sta stil op één been, armen opzij.',t:'Armen opzij. Extra moeilijk: ogen dicht.',w:'Beter evenwicht als je net even op één ski staat.'},
 {a:'skater',b:'skater2',m:'jump',g:'Balans',n:'Schaatssprongen',h:'Spring opzij van je linkerbeen naar je rechterbeen en weer terug, zoals een schaatser. Land zacht met een gebogen knie.',t:'Je andere been houd je licht gebogen van de grond. Te pittig? Stap dan opzij in plaats van te springen.'+KNIE,w:'Snel reageren en zacht landen, voor ribbels en bulten.'},
 {a:'kw0',b:'kw1',m:'reps',g:'Rekken en enkels',n:'Knie naar de muur',h:'Duw rustig je knie naar de muur en terug. Hiel blijft op de grond. Halverwege wisselen.',t:'Voet een handbreedte van de muur. Lukt het makkelijk? Zet je voet iets verder weg.',w:'Soepele enkels laten je goed naar voren leunen in je skischoen.',r:1},
-{a:'quad',m:'hold',g:'Rekken en enkels',n:'Bovenbeen rekken',h:'Rustig vasthouden, halverwege wisselen.',t:'Pak je enkel en trek je hiel naar je bil.',r:1},
-{a:'ham',m:'hold',g:'Rekken en enkels',n:'Achterkant been rekken',h:'Rustig vasthouden, niet veren.',t:'Zit met gestrekte benen en reik rustig naar je tenen.',r:1},
-{a:'heup',m:'hold',g:'Rekken en enkels',n:'Heup rekken',h:'Rustig vasthouden, halverwege wisselen.',t:'Halve knielzit, schuif je heup rustig naar voren.',r:1},
-{a:'kuitrek',m:'hold',g:'Rekken en enkels',n:'Kuit rekken',h:'Rustig vasthouden, halverwege wisselen.',t:'Handen tegen de muur, één been ver naar achter met de hiel op de grond.',r:1}
+{a:'quad',m:'hold',g:'Rekken en enkels',n:'Bovenbeen rekken',h:'Geen beweging: trek je hiel naar je bil en blijf zo staan.',t:'Pak je enkel en trek je hiel naar je bil.',r:1},
+{a:'ham',m:'hold',g:'Rekken en enkels',n:'Achterkant been rekken',h:'Geen beweging: reik naar je tenen tot je de rek voelt en blijf daar. Niet veren.',t:'Zit met gestrekte benen en reik rustig naar je tenen.',r:1},
+{a:'heup',m:'hold',g:'Rekken en enkels',n:'Heup rekken',h:'Geen beweging: schuif je heup naar voren tot je rek voelt in je achterste been, en blijf zo.',t:'Eén knie op de grond (eventueel op een kussen), andere voet voor je. Rug recht, billen aanspannen.',r:1},
+{a:'kuitrek',m:'hold',g:'Rekken en enkels',n:'Kuit rekken',h:'Geen beweging: achterste hiel op de grond, leun naar de muur en blijf zo.',t:'Handen tegen de muur, één been ver naar achter met de hiel op de grond.',r:1}
 ];
 const WU=EX.filter(e=>e.wu),STR=EX.filter(e=>!e.r&&!e.wu),REK=EX.filter(e=>e.r);
 const LV=[{n:'Rustig',w:30,r:2},{n:'Lekker bezig',w:40,r:2},{n:'Vol gas',w:45,r:3}];
@@ -671,6 +675,8 @@ let bubT=null;
 function say(t){const b=$('bub');if(!b)return;b.textContent=t;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');b.hidden=false;clearTimeout(bubT);bubT=setTimeout(()=>{b.hidden=true},4500)}
 function hush(){clearTimeout(bubT);const b=$('bub');if(b)b.hidden=true}
 const SW=new Set(['lstand','zijplank','balans','quad','heup','kuitrek','v0','brug10','zb0','kw0']);
+const sideN=e=>e.a==='zijplank'||e.a==='zb0'?'kant':'been';
+function chipsOf(e,d){const c=[e.m==='hold'?'<span class="still">Stil vasthouden</span>':e.m==='march'||e.wu?'<span>Rustig bewegen</span>':'<span>Herhalen</span>',`<span>${d} sec</span>`];if(SW.has(e.a))c.push(`<span>${Math.round(d/2)} sec per ${sideN(e)}</span>`);return c.join('')}
 const CHEER=['Nog tien seconden. Je doet het super!','Nog tien seconden. Denk aan de piste!','Nog tien seconden. Het vosje is trots op je!','Nog tien seconden. Volhouden!','Nog tien seconden. Bijna bij de après-ski!'];
 function speakStep(s){const e=s.e;
 if(s.p==='prep')say(`Klaar voor de start? We beginnen met: ${e.n}.`);
@@ -777,7 +783,7 @@ $('bkyes').addEventListener('click',()=>{if(!bkData)return;try{Object.keys(bkKey
 // installeerbaar (werkt op je eigen website, zoals GitHub Pages)
 try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 
-$('strip').addEventListener('click',ev=>{const b=ev.target.closest('button[data-x]');if(!b)return;const on=b.getAttribute('aria-pressed')==='true';$('strip').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));const box=$('exinfo');if(on){box.hidden=true;return}b.setAttribute('aria-pressed','true');const e=EX[b.dataset.x];box.innerHTML=`<b>${e.n}</b><span class="tag ${e.m==='hold'?'hold':''}">${e.m==='hold'?'Vasthouden':'Herhalen'}</span><p class="how">${e.h}</p><p>${e.t}</p>${e.w?`<p class="why">${e.w}</p>`:''}`;box.hidden=false});
+$('strip').addEventListener('click',ev=>{const b=ev.target.closest('button[data-x]');if(!b)return;const on=b.getAttribute('aria-pressed')==='true';$('strip').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));const box=$('exinfo');if(on){box.hidden=true;return}b.setAttribute('aria-pressed','true');const e=EX[b.dataset.x];const dd=e.wu?WUS:e.r?REKS:cfg().w;box.innerHTML=`<b>${e.n}</b><div class="chips ic">${chipsOf(e,dd)}</div><p class="how">${e.h}</p><p>${e.t}</p>${e.w?`<p class="why">${e.w}</p>`:''}`;box.hidden=false});
 // welkom
 let ws=0;
 const WS=[
@@ -814,17 +820,18 @@ let ac=null;
 function beep(f=880,ms=140){try{if(!ac||!sound)return;const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.2,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+ms/1000);o.start();o.stop(ac.currentTime+ms/1000)}catch(e){}}
 
 // player
-let t0=0,S=[],cur=0,end=0,left=0,paused=false,tick=null,lastSec=-1,wake=null;
+let sideNow='',t0=0,S=[],cur=0,end=0,left=0,paused=false,tick=null,lastSec=-1,wake=null;
 const C=326.7,LBL={prep:'Klaar maken',warm:'Warming-up',werk:'Gaan!',rust:'Even rust',rek:'Rekken'};
 function step(i){cur=Math.max(0,Math.min(i,S.length-1));const s=S[cur];left=s.d*1000;end=performance.now()+left;lastSec=-1;
 const pl=$('play');pl.className=s.p==='rust'||s.p==='prep'?'rest':s.p==='rek'?'rek':s.p==='warm'?'warm':'';
 $('phase').textContent=LBL[s.p]+(s.r?` · ronde ${s.r}/${cfg().r}`:'');
-$('pname').textContent=(s.p==='rust'||s.p==='prep'?'Hierna: ':'')+s.e.n;const tg=s.p==='werk'?target(s.e,s.d):0;$('phow').textContent=s.p==='rust'||s.p==='prep'?'':(tg?`Doel: ongeveer ${tg} keer. `:'')+s.e.h;$('ptip').textContent=s.e.t;$('ppic').innerHTML=fig(s.e);
+$('pname').textContent=(s.p==='rust'||s.p==='prep'?'Hierna: ':'')+s.e.n;const tg=s.p==='werk'?target(s.e,s.d):0;$('pchips').innerHTML=(s.p==='rust'||s.p==='prep'?'':chipsOf(s.e,s.d))+'<span class="pside" id="pside" hidden></span>';$('ppic').classList.remove('flip');sideNow='';$('phow').textContent=s.p==='rust'||s.p==='prep'?'':(tg?`Doel: ongeveer ${tg} keer. `:'')+s.e.h;$('ptip').textContent=s.e.t;$('ppic').innerHTML=fig(s.e);
 const nx=S.slice(cur+1).find(x=>x.p==='werk'||x.p==='rek'||x.p==='warm');$('pnext').textContent=s.p==='werk'||s.p==='rek'||s.p==='warm'?(nx?'Daarna: '+nx.e.n:'Laatste oefening!'):'';
 const work=S.filter(x=>x.p==='werk'||x.p==='rek'||x.p==='warm'),wi=work.indexOf(s);$('pcount').textContent=wi>=0?`${wi+1} / ${work.length}`:`0 / ${work.length}`;
 if(s.p==='werk'||s.p==='rek'||s.p==='warm')beep(1040,260);speakStep(s);draw()}
 function draw(){const now=performance.now(),ms=paused?left:Math.max(0,end-now),s=S[cur],sec=Math.ceil(ms/1000);
 $('psec').textContent=sec;$('arc').style.strokeDashoffset=C*(1-ms/(s.d*1000));
+if((s.p==='werk'||s.p==='rek')&&SW.has(s.e.a)){const sd=ms>s.d*500?'links':'rechts';if(sd!==sideNow){sideNow=sd;$('pside').hidden=false;$('pside').textContent=(sd==='links'?'Links':'Rechts')+(sideN(s.e)==='been'?'':' kant');$('ppic').classList.toggle('flip',sd==='rechts')}}
 if(!paused&&sec!==lastSec){const first=lastSec<0;lastSec=sec;if(sec<=3&&sec>0)beep(660,110);if(!first)speakTick(s,sec)}
 if(!paused&&ms<=0){if(cur>=S.length-1)finish();else step(cur+1)}}
 async function start(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}
