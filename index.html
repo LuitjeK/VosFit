@@ -832,7 +832,7 @@ const TT={pl:`Plank-ladder: ${plTarget(c.pl)} sec`,wb:'Muurzit-record',in1:'Inta
 $('ctitle').textContent=TT[mode];$('csub').textContent=SS[mode];
 const ex=EX.find(e=>e.n===(mode==='in1'||mode==='wb'?'Muurzit':'Plank'));$('cpic').innerHTML=fig(ex);$('cpic').hidden=false;$('ctip').textContent=ex.t;$('ctip').hidden=false;$('chal').classList.add('withpic');
 cStart=0;cReady=true;clearInterval(ct);$('cnum').textContent=mode==='pl'?plTarget(c.pl):'0';$('cstop').textContent='Start';$('cclose').textContent='Terug';$('cclose').hidden=false;cbub('Ga in de houding staan en tik op Start.')}
-function chalGo(){cReady=false;$('cclose').hidden=true;$('cstop').textContent='Stop';cbub('Maak je klaar... 3, 2, 1!');lastCs=-1;cPrep=performance.now()+3000;cStart=0;clearInterval(ct);ct=setInterval(chalTick,100);chalTick()}
+function chalGo(){keepAwake(true);cReady=false;$('cclose').hidden=true;$('cstop').textContent='Stop';cbub('Maak je klaar... 3, 2, 1!');lastCs=-1;cPrep=performance.now()+3000;cStart=0;clearInterval(ct);ct=setInterval(chalTick,100);chalTick()}
 let lastCs=-1;
 function chalTick(){const now=performance.now(),c=chOf(act);
 if(!cStart){const r=Math.ceil((cPrep-now)/1000);$('cnum').textContent=r>0?r:'Go!';if(r!==lastCs){lastCs=r;if(r>0)beep(660,110)}if(now>=cPrep){cStart=now;beep(1040,260);cbub(cm==='pl'||cm==='in2'?'Vasthouden! Buik aan, rug recht.':'Zakken en zitten blijven!')}return}
@@ -840,13 +840,13 @@ const el=(now-cStart)/1000;
 if(cm==='pl'){const left=Math.ceil(plTarget(c.pl)-el);$('cnum').textContent=Math.max(0,left);if(left!==lastCs){lastCs=left;if(left<=3&&left>0)beep(660,110);if(left===10)cbub('Nog tien seconden, bijna!');if(left===Math.round(plTarget(c.pl)/2))cbub('Halverwege! Je kan dit.')}
 if(left<=0)chalEnd(true)}
 else{const s=Math.floor(el);$('cnum').textContent=s;if(s!==lastCs){lastCs=s;if(cm!=='wb'){if(s>0&&s%15===0)cbub(['Sterk zo!','Mooi, blijf ademen!','Goed bezig!','Nog even volhouden!'][s/15%4])}else if(c.wb&&s===c.wb)cbub('Zo lang als je record! Nog even...');else if(c.wb&&s===c.wb+1)cbub('Nieuw record! Ga door!');else if(s>0&&s%15===0)cbub(['Sterk zo!','Benen van staal!','Denk aan de piste!','Nog even volhouden!'][s/15%4])}}}
-function chalEnd(ok){clearInterval(ct);const c=chOf(act);$('cstop').hidden=true;$('cclose').hidden=false;
+function chalEnd(ok){clearInterval(ct);keepAwake(false);const c=chOf(act);$('cstop').hidden=true;$('cclose').hidden=false;
 if(cm==='pl'){dareDone('plank',ok?c.pl+1:c.pl);if(ok){c.pl++;c.pd=today();saveCh();famPush(act,{kind:'plank',value:c.pl,cid:'pl'+c.pl});$('cnum').textContent='Gelukt!';$('cnum').style.fontSize='min(18vw,84px)';cbub('Topper! Morgen 5 seconden langer.');beep(880,200);setTimeout(()=>beep(1320,300),220);confetti('cconf')}else{cbub('Bijna! Morgen gewoon opnieuw proberen.')}}
 else if(cm==='in1'||cm==='in2'){const s=cStart?Math.floor((performance.now()-cStart)/1000):0;if(cm==='in1'){inRes[0]=s;if(s>0)famPush(act,{kind:'muurzit',value:s,cid:'wb'+Date.now()});if(s>c.wb){c.wb=s;saveCh()}$('csub').textContent=`${s} seconden. Goed gedaan!`;cbub('Top! Even uitschudden, dan de plank.');$('cclose').textContent='Volgende: plank';inNext='in2'}else{inRes[1]=s;const sc=inRes[0]+inRes[1],st=sc<50?1:sc<100?2:3;c.plan={s:weekStart(),o:st-1};c.free=false;saveCh();$('cnum').textContent=`Week ${st}`;$('cpic').hidden=true;$('ctip').hidden=true;$('chal').classList.remove('withpic');$('cnum').style.fontSize='min(18vw,84px)';$('csub').textContent=`Muurzit ${inRes[0]} sec + plank ${s} sec. Je 8-wekenplan begint in week ${st}.`;cbub(st===1?'Mooi begin! We bouwen het rustig op.':st===2?'Goede basis! Je slaat week 1 over.':'Sterk! Je start in week 3.');confetti('cconf');inNext=null;renderPlan()}}
 else if(cStart){const s=Math.floor((performance.now()-cStart)/1000);if(s>0)famPush(act,{kind:'muurzit',value:s,cid:'wb'+Date.now()});dareDone('muurzit',s);if(s>c.wb){c.wb=s;saveCh();$('csub').textContent=`Nieuw record: ${s} sec!`;cbub('Nieuw record! Proost!');beep(880,200);setTimeout(()=>beep(1320,300),220);confetti('cconf')}else{$('csub').textContent=`${s} sec. Record: ${c.wb} sec.`;cbub('Goed gedaan! Volgende keer pak je het record.')}}
 renderChal()}
 $('plgo').addEventListener('click',()=>chalOpen('pl'));$('wbgo').addEventListener('click',()=>chalOpen('wb'));
-$('cstop').addEventListener('click',()=>{if(cReady){chalGo();return}if(!cStart){clearInterval(ct);$('chal').hidden=true;document.documentElement.style.overflow='';return}chalEnd(false)});
+$('cstop').addEventListener('click',()=>{if(cReady){chalGo();return}if(!cStart){clearInterval(ct);keepAwake(false);$('chal').hidden=true;document.documentElement.style.overflow='';return}chalEnd(false)});
 $('cclose').addEventListener('click',()=>{if(cReady){cReady=false;$('chal').hidden=true;document.documentElement.style.overflow='';return}if(inNext){const n=inNext;inNext=null;chalOpen(n);return}$('chal').hidden=true;document.documentElement.style.overflow=''});
 
 // back-up
@@ -986,6 +986,14 @@ const f=famOf(act);if(f){c.rs=[...new Set([...(c.rs||[]),kind])];saveCh();try{aw
 btn.dataset.sure='';renderChal()}
 $('wbrs').addEventListener('click',e=>resetRec('muurzit',e.currentTarget));$('plrs').addEventListener('click',e=>resetRec('plank',e.currentTarget));
 
+// scherm aan houden (training en uitdagingen)
+let wakeL=null,awakeOn=false,kaVid=null;
+async function keepAwake(on){awakeOn=on;
+if(on){try{if(navigator.wakeLock&&!wakeL){wakeL=await navigator.wakeLock.request('screen');wakeL.addEventListener('release',()=>{wakeL=null})}}catch(e){wakeL=null}
+try{if(!kaVid){kaVid=document.createElement('video');kaVid.setAttribute('playsinline','');kaVid.setAttribute('muted','');kaVid.muted=true;kaVid.loop=true;kaVid.style.cssText='position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;left:0;top:0';kaVid.src='data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAAMvbW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAAAAAD6AAAB9AAAQAAAQAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAll0cmFrAAAAXHRraGQAAAADAAAAAAAAAAAAAAABAAAAAAAAB9AAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAABAAAAAQAAAAAAAkZWR0cwAAABxlbHN0AAAAAAAAAAEAAAfQAAAAAAABAAAAAAHRbWRpYQAAACBtZGhkAAAAAAAAAAAAAAAAAABAAAAAgABVxAAAAAAALWhkbHIAAAAAAAAAAHZpZGUAAAAAAAAAAAAAAABWaWRlb0hhbmRsZXIAAAABfG1pbmYAAAAUdm1oZAAAAAEAAAAAAAAAAAAAACRkaW5mAAAAHGRyZWYAAAAAAAAAAQAAAAx1cmwgAAAAAQAAATxzdGJsAAAAvHN0c2QAAAAAAAAAAQAAAKxhdmMxAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAABAAEABIAAAASAAAAAAAAAABFUxhdmM2MC4zMS4xMDIgbGlieDI2NAAAAAAAAAAAAAAAGP//AAAAMmF2Y0MBZAAK/+EAF2dkAAqs2V7ARAAAAwAEAAADAAg8SJZYAQAEaO+8sP34+AAAAAAQcGFzcAAAAAEAAAABAAAAFGJ0cnQAAAAAAAALdAAAC3QAAAAYc3R0cwAAAAAAAAABAAAAAgAAQAAAAAAUc3RzcwAAAAAAAAABAAAAAQAAABxzdHNjAAAAAAAAAAEAAAABAAAAAgAAAAEAAAAcc3RzegAAAAAAAAAAAAAAAgAAAtEAAAAMAAAAFHN0Y28AAAAAAAAAAQAAA18AAABidWR0YQAAAFptZXRhAAAAAAAAACFoZGxyAAAAAAAAAABtZGlyYXBwbAAAAAAAAAAAAAAAAC1pbHN0AAAAJal0b28AAAAdZGF0YQAAAAEAAAAATGF2ZjYwLjE2LjEwMAAAAAhmcmVlAAAC5W1kYXQAAAK3BgX//7PcRem95tlIt5Ys2CDZI+7veDI2NCAtIGNvcmUgMTY0IHIzMTA4IDMxZTE5ZjkgLSBILjI2NC9NUEVHLTQgQVZDIGNvZGVjIC0gQ29weWxlZnQgMjAwMy0yMDIzIC0gaHR0cDovL3d3dy52aWRlb2xhbi5vcmcveDI2NC5odG1sIC0gb3B0aW9uczogY2FiYWM9MSByZWY9MSBkZWJsb2NrPTE6MDowIGFuYWx5c2U9MHgzOjB4MyBtZT1oZXggc3VibWU9MiBwc3k9MSBwc3lfcmQ9MS4wMDowLjAwIG1peGVkX3JlZj0wIG1lX3JhbmdlPTE2IGNocm9tYV9tZT0xIHRyZWxsaXM9MCA4eDhkY3Q9MSBjcW09MCBkZWFkem9uZT0yMSwxMSBmYXN0X3Bza2lwPTEgY2hyb21hX3FwX29mZnNldD0wIHRocmVhZHM9MSBsb29rYWhlYWRfdGhyZWFkcz0xIHNsaWNlZF90aHJlYWRzPTAgbnI9MCBkZWNpbWF0ZT0xIGludGVybGFjZWQ9MCBibHVyYXlfY29tcGF0PTAgc3RpdGNoYWJsZT0xIGNvbnN0cmFpbmVkX2ludHJhPTAgYmZyYW1lcz0zIGJfcHlyYW1pZD0yIGJfYWRhcHQ9MSBiX2JpYXM9MCBkaXJlY3Q9MSB3ZWlnaHRiPTEgb3Blbl9nb3A9MCB3ZWlnaHRwPTEga2V5aW50PTI1MCBrZXlpbnRfbWluPTEgc2NlbmVjdXQ9NDAgaW50cmFfcmVmcmVzaD0wIHJjX2xvb2thaGVhZD0xMCByYz1jcmYgbWJ0cmVlPTEgY3JmPTIzLjAgcWNvbXA9MC42MCBxcG1pbj0wIHFwbWF4PTY5IHFwc3RlcD00IGlwX3JhdGlvPTEuNDAgYXE9MToxLjAwAIAAAAASZYiEABn/7H/CVX/RApEebX/xAAAACEGaIRiDH/7w';document.body.appendChild(kaVid)}kaVid.play().catch(()=>{})}catch(e){}}
+else{try{wakeL&&wakeL.release()}catch(e){}wakeL=null;try{kaVid&&kaVid.pause()}catch(e){}}}
+document.addEventListener('visibilitychange',()=>{if(awakeOn&&document.visibilityState==='visible')keepAwake(true)});
+
 // tabs
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show(b.dataset.v)});
 function show(v){document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));['thuis','vos','chal','piste'].forEach(k=>$('v-'+k).hidden=v!==k);if(v==='chal')famRefresh();document.querySelector('header').classList.toggle('compact',v!=='thuis');scrollTo({top:0})}
@@ -1010,9 +1018,9 @@ if((s.p==='werk'||s.p==='rek')&&SW.has(s.e.a)){const sd=ms>s.d*500?'links':'rech
 if(!paused&&sec!==lastSec){const first=lastSec<0;lastSec=sec;if(sec<=3&&sec>0)beep(660,110);if(!first)speakTick(s,sec)}
 if(!paused&&ms<=0){if(cur>=S.length-1)finish();else step(cur+1)}}
 async function start(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}
-try{wake=await navigator.wakeLock?.request('screen')}catch(e){}
+keepAwake(true);
 S=plan();paused=false;t0=Date.now();document.documentElement.style.overflow='hidden';$('pause').textContent='Pauze';$('play').hidden=false;step(0);clearInterval(tick);tick=setInterval(draw,200)}
-function close(){clearInterval(tick);document.documentElement.style.overflow='';hush();$('play').hidden=true;try{wake?.release()}catch(e){}wake=null}
+function close(){clearInterval(tick);keepAwake(false);document.documentElement.style.overflow='';hush();$('play').hidden=true;try{wake?.release()}catch(e){}wake=null}
 function finish(){if($('play').hidden)return;close();beep(880,200);setTimeout(()=>beep(1320,300),220);const m=Math.max(1,Math.round((Date.now()-t0)/60000));addLog(m);const nw=ITEMS.find(i=>i.at===mine().length);confetti('dconf');$('donetxt').textContent=`${m} ${m===1?'minuut':'minuten'} getraind (${cfg().n}).`+(nw?` Nieuw voor je vos: ${nw.n}!`:' Je benen worden blij op de piste.');$('done').hidden=false}
 $('start').addEventListener('click',start);
 $('stop').addEventListener('click',close);
