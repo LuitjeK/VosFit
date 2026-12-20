@@ -228,6 +228,7 @@ h2{font-size:28px;margin-bottom:12px}
 .ch p{margin:4px 0 10px;color:var(--soft);font-size:15px}
 .ch .big{font-family:Fredoka,sans-serif;font-size:30px;font-weight:700;color:var(--ink)}
 .ch button{background:var(--fox);color:#fff;font-weight:800;padding:0 16px}
+.ch .linkb{display:block;background:none;color:var(--soft);padding:0;min-height:36px;margin-top:4px}
 .ch button:disabled{background:var(--line);color:var(--soft)}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
@@ -316,9 +317,9 @@ tr.me td{background:light-dark(#fff2e8,#2a2f45)}
   </section>
   <section class="cgrid">
     <div class="ch"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="fig" stroke="#1b2a4a"><line x1="6" y1="90" x2="94" y2="90" stroke-width="3" opacity=".35"/><line x1="27" y1="69" x2="54" y2="75"/><line x1="54" y1="75" x2="84" y2="85"/><line x1="27" y1="69" x2="27" y2="87"/><line x1="27" y1="87" x2="14" y2="87"/></g><circle cx="18" cy="64" r="7" fill="#1b2a4a"/></svg>
-      <div><h3>Plank-ladder</h3><div class="big" id="plt"></div><p id="plp"></p><button id="plgo">Start plank</button></div></div>
+      <div><h3>Plank-ladder</h3><div class="big" id="plt"></div><p id="plp"></p><button id="plgo">Start plank</button><button class="linkb" id="plrs" type="button">Niveau terugzetten</button></div></div>
     <div class="ch"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="fig" stroke="#1b2a4a"><line x1="27" y1="10" x2="27" y2="88"/><line x1="34" y1="38" x2="34" y2="62"/><line x1="34" y1="62" x2="58" y2="62"/><line x1="58" y1="62" x2="58" y2="87"/><line x1="34" y1="44" x2="52" y2="58"/></g><circle cx="34" cy="28" r="7" fill="#1b2a4a"/></svg>
-      <div><h3>Muurzit-record</h3><div class="big" id="wbt"></div><p id="wbp"></p><button id="wbgo">Start muurzit</button></div></div>
+      <div><h3>Muurzit-record</h3><div class="big" id="wbt"></div><p id="wbp"></p><button id="wbgo">Start muurzit</button><button class="linkb" id="wbrs" type="button">Record wissen</button></div></div>
   </section>
   <section class="card" id="localscore">
     <h2>Scorebord op deze telefoon</h2>
@@ -759,7 +760,7 @@ if(cnt(ws)<3)ws-=W;while(cnt(ws)>=3){s++;ws-=W}return s}
 function weekOf(id){const ws=weekStart();return mineOf(id).filter(x=>x.t>=ws).length}
 function renderChal(){const c=chOf(act),s=streakOf(act),w=weekOf(act);$('chwho').textContent=actName();
 const done=c.pd===today();$('plt').textContent=`Niveau ${c.pl+1} · ${plTarget(c.pl)} sec`;$('plp').textContent=done?'Vandaag gelukt! Morgen 5 seconden langer.':'Houd de plank vol tot de tijd op is. Gelukt? Morgen 5 seconden langer.';$('plgo').disabled=done;$('plgo').textContent=done?'Morgen weer':'Start plank';
-$('wbt').textContent=c.wb?`${c.wb} sec`:'Nog geen record';$('wbp').textContent='Zo lang mogelijk in je muurzit. Stop als je niet meer kunt.';
+$('wbt').textContent=c.wb?`${c.wb} sec`:'Nog geen record';$('wbrs').hidden=!c.wb;$('wbrs').textContent='Record wissen';$('plrs').hidden=!c.pl;$('plrs').textContent='Niveau terugzetten';$('wbp').textContent='Zo lang mogelijk in je muurzit. Stop als je niet meer kunt.';
 $('score').innerHTML=PR.map(p=>{const q=chOf(p.id);return `<tr class="${p.id===act?'me':''}"><td>${esc(p.n)}</td><td>${weekOf(p.id)}</td><td>${mineOf(p.id).length}</td><td>${q.pl}</td><td>${q.wb?q.wb+'s':'-'}</td></tr>`}).join('')}
 
 // confetti
@@ -852,7 +853,7 @@ const saveQ=()=>{try{localStorage.setItem('vosfit-q',JSON.stringify(Q.slice(-200
 function famPush(pid,item){if(!famOf(pid))return;Q.push({pid,item});saveQ();flushQ()}
 let flushing=false;
 async function flushQ(){if(flushing||!Q.length)return;flushing=true;try{const by={};Q.forEach(q=>(by[q.pid]=by[q.pid]||[]).push(q.item));
-for(const pid in by){const f=famOf(pid);if(!f){Q=Q.filter(q=>q.pid!==pid);continue}await rpc('post_results',{p_member:f.mid,p_secret:f.sec,p_items:by[pid]});Q=Q.filter(q=>q.pid!==pid);saveQ()}}catch(e){}finally{flushing=false}}
+for(const pid in by){const f=famOf(pid);if(f&&(chOf(pid).rs||[]).length){for(const k of chOf(pid).rs)await rpc('reset_results',{p_member:f.mid,p_secret:f.sec,p_kind:k});chOf(pid).rs=[];saveCh()}if(!f){Q=Q.filter(q=>q.pid!==pid);continue}await rpc('post_results',{p_member:f.mid,p_secret:f.sec,p_items:by[pid]});Q=Q.filter(q=>q.pid!==pid);saveQ()}}catch(e){}finally{flushing=false}}
 function backfill(pid){const c=chOf(pid),items=mineOf(pid).map(x=>({kind:'training',value:Math.min(600,x.min|0),t:x.t,cid:x.id}));
 if(c.pl)items.push({kind:'plank',value:c.pl,cid:'pl'+c.pl});if(c.wb)items.push({kind:'muurzit',value:c.wb,cid:'wb'+c.wb});
 LVS.forEach((L,lv)=>{const all=SKI.filter(d=>d.lv===lv);if(all.length&&all.every(d=>(c.ski||[]).includes(d.n)))items.push({kind:'badge',value:lv,cid:'bd'+lv})});
@@ -896,6 +897,11 @@ if(t.dataset.frm){if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent='Zek
 if(t.id==='fleave'){if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent='Zeker weten? Je scores worden gewist. Tik nog een keer';return}return run(async()=>{await rpc('remove_member',{p_member:f.mid,p_secret:f.sec,p_target:f.mid});delete chOf(act).fam;saveCh();Q=Q.filter(q=>q.pid!==act);saveQ();lastBoard=null;fmsg('Je bent uit de familie en je gegevens zijn gewist.');renderFam()})}
 });
 addEventListener('online',flushQ);
+async function resetRec(kind,btn){if(btn.dataset.sure!=='1'){btn.dataset.sure='1';btn.textContent='Zeker weten? Tik nog een keer';setTimeout(()=>{btn.dataset.sure='';renderChal()},5000);return}
+const c=chOf(act);if(kind==='muurzit')c.wb=0;else{c.pl=0;c.pd=''}Q=Q.filter(q=>!(q.pid===act&&q.item.kind===kind));saveQ();
+const f=famOf(act);if(f){c.rs=[...new Set([...(c.rs||[]),kind])];saveCh();try{await rpc('reset_results',{p_member:f.mid,p_secret:f.sec,p_kind:kind});c.rs=c.rs.filter(k=>k!==kind);saveCh();famRefresh()}catch(e){fmsg('Gewist op deze telefoon. Het familie-scorebord wordt bijgewerkt zodra er internet is.')}}else saveCh();
+btn.dataset.sure='';renderChal()}
+$('wbrs').addEventListener('click',e=>resetRec('muurzit',e.currentTarget));$('plrs').addEventListener('click',e=>resetRec('plank',e.currentTarget));
 
 // tabs
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show(b.dataset.v)});
