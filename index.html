@@ -45,13 +45,16 @@ nav button[aria-selected=true]{background:var(--sel);color:#fff}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="v-base" viewBox="0 0 40 40">
-<path d="M14 36 Q3 34 3 24 Q3 17 8 16 Q6 24 15 29Z" fill="#ee6a1f"/><path d="M8 16 Q3 17 3 24 Q5 20 9 20Z" fill="#fff"/>
-<path d="M13 37 Q11 23 20 18 Q29 23 27 37Z" fill="#ee6a1f"/><path d="M17 37 Q16 27 20 22 Q24 27 23 37Z" fill="#fff"/>
+<path d="M14 36 Q3 34 3 24 Q3 17 8 16 Q6 24 15 29Z" style="fill:var(--fx,#ee6a1f);stroke:var(--fxs,none);stroke-width:.6"/><path d="M8 16 Q3 17 3 24 Q5 20 9 20Z" style="fill:var(--fxw,#fff)"/>
+<path d="M13 37 Q11 23 20 18 Q29 23 27 37Z" style="fill:var(--fx,#ee6a1f);stroke:var(--fxs,none);stroke-width:.6"/><path d="M17 37 Q16 27 20 22 Q24 27 23 37Z" style="fill:var(--fxw,#fff)"/>
 <path d="M15 37 v-3 M25 37 v-3" stroke="#1b2a4a" stroke-width="2" stroke-linecap="round"/>
-<path d="M13 11 L12 3 L18 8Z M27 11 L28 3 L22 8Z" fill="#ee6a1f"/><path d="M13.6 9 L13.2 5 L16 7.6Z M26.4 9 L26.8 5 L24 7.6Z" fill="#1b2a4a"/>
-<path d="M12 11 Q20 5 28 11 L20 22Z" fill="#ee6a1f"/><path d="M14 13.5 Q20 16.5 26 13.5 L20 22Z" fill="#fff"/>
+<path d="M13 11 L12 3 L18 8Z M27 11 L28 3 L22 8Z" style="fill:var(--fx,#ee6a1f);stroke:var(--fxs,none);stroke-width:.6"/><path d="M13.6 9 L13.2 5 L16 7.6Z M26.4 9 L26.8 5 L24 7.6Z" style="fill:var(--fxe,#1b2a4a)"/>
+<path d="M12 11 Q20 5 28 11 L20 22Z" style="fill:var(--fx,#ee6a1f);stroke:var(--fxs,none);stroke-width:.6"/><path d="M14 13.5 Q20 16.5 26 13.5 L20 22Z" style="fill:var(--fxw,#fff)"/>
 <circle cx="20" cy="21.3" r="1.3" fill="#1b2a4a"/><circle cx="17.3" cy="13.6" r=".9" fill="#1b2a4a"/><circle cx="22.7" cy="13.6" r=".9" fill="#1b2a4a"/>
 </symbol>
+<symbol id="v-oren" viewBox="0 0 40 40"><path d="M13.5 11.5 L5 -1 L19 8Z M26.5 11.5 L35 -1 L21 8Z" style="fill:var(--fx,#ee6a1f);stroke:var(--fxs,none);stroke-width:.6"/><path d="M13.6 9.5 L8 1.5 L16.5 7.6Z M26.4 9.5 L32 1.5 L23.5 7.6Z" style="fill:var(--fxe,#1b2a4a)"/></symbol>
+<linearGradient id="vgold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset=".55" stop-color="#e5b33a"/><stop offset="1" stop-color="#c98a12"/></linearGradient>
+<linearGradient id="vrain" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5c5c"/><stop offset=".2" stop-color="#ffa84a"/><stop offset=".4" stop-color="#ffe46b"/><stop offset=".6" stop-color="#6ad98a"/><stop offset=".8" stop-color="#5ab0ff"/><stop offset="1" stop-color="#a77bff"/></linearGradient>
 <symbol id="v-bril" viewBox="0 0 40 40"><rect x="13.2" y="8.6" width="13.6" height="3.6" rx="1.8" fill="#1b2a4a"/><rect x="14.4" y="9.2" width="5" height="2.4" rx="1.2" fill="#8fd3ff"/><rect x="20.6" y="9.2" width="5" height="2.4" rx="1.2" fill="#8fd3ff"/></symbol>
 <symbol id="v-goud" viewBox="0 0 40 40"><rect x="13.2" y="8.6" width="13.6" height="3.6" rx="1.8" fill="#b8860b"/><rect x="14.4" y="9.2" width="5" height="2.4" rx="1.2" fill="#ffd34d"/><rect x="20.6" y="9.2" width="5" height="2.4" rx="1.2" fill="#ffd34d"/><path d="M27.5 6 l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6Z" fill="#fff"/></symbol>
 <symbol id="v-sjaal" viewBox="0 0 40 40"><path d="M14.5 21.5 Q20 25 25.5 21.5 L25 24 Q20 26.5 15 24Z" fill="#d8324f"/><path d="M23 23.5 l2 6 l2.6-1Z" fill="#d8324f"/></symbol>
@@ -251,7 +254,26 @@ tr.me td{background:light-dark(#fff2e8,#2a2f45)}
 .kast button[aria-pressed=true]{border-color:var(--fox);background:light-dark(#fff2e8,#3a2a22)}
 .kast button[aria-pressed=false].got small::after{content:" · uit"}
 </style>
-  <section class="card" id="vossec" style="margin-top:0">
+<style>
+#foxpick .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:4px}
+#foxpick .fgrid button{position:relative;display:grid;justify-items:center;gap:2px;padding:8px 4px;border-radius:16px;background:radial-gradient(ellipse 80% 22% at 50% 92%,#fff 0 70%,transparent 72%),linear-gradient(#d9ecf9,#f4faff);border:3px solid transparent;color:#1b2a4a;font-size:13px;font-weight:800;line-height:1.15;min-height:108px}
+#foxpick .fgrid button svg{width:58px;height:58px}
+#foxpick .fgrid button[aria-pressed=true]{border-color:var(--fox)}
+#foxpick .fgrid button.lock svg{filter:grayscale(1) brightness(.85);opacity:.45}
+#foxpick .fgrid button.lock small{font-weight:700;font-size:11px;color:#5d6379}
+#foxpick .nrow{display:flex;gap:8px;margin-top:14px}
+#foxpick input{flex:1;font:inherit;font-size:17px;min-height:48px;border-radius:12px;border:2px solid var(--line);padding:0 12px;background:var(--bg);color:var(--ink)}
+#foxpick .nrow button{background:var(--fox);color:#fff;font-weight:800;padding:0 18px;border-radius:12px}
+.mfox{width:26px;height:26px;vertical-align:middle;flex:none}
+</style>
+  <section class="card" id="foxpick" style="margin-top:0">
+    <h2>Kies je vos</h2>
+    <div class="fgrid" id="fgrid"></div>
+    <label style="display:block;font-weight:800;font-size:14px;margin-top:14px" for="foxname">Hoe heet je vos?</label>
+    <div class="nrow" style="margin-top:6px"><input id="foxname" maxlength="16" placeholder="Bijvoorbeeld Flits"><button type="button" id="foxsave">Opslaan</button></div>
+    <p class="meta" id="foxmsg" style="text-align:left" aria-live="polite"></p>
+  </section>
+  <section class="card" id="vossec">
     <h2>Jouw vos</h2>
     <div class="vg"><svg class="vos big" viewBox="0 0 40 40" aria-hidden="true"></svg><div><p id="vosnext"></p><div class="bar"><i id="vosbar"></i></div><p class="meta" style="text-align:left;margin-top:10px">Elke training levert iets op. Tik op een verdiend item om het aan of uit te doen.</p></div></div>
     <div class="kast" id="items"></div>
@@ -306,6 +328,14 @@ tr.me td{background:light-dark(#fff2e8,#2a2f45)}
 #fboard td button{min-height:36px;border-radius:10px;background:transparent;border:2px solid var(--line);color:var(--ink);font-weight:800;font-size:13px;padding:0 8px}
 .crown{width:18px;height:12px;vertical-align:0}
 #fboard td:first-child{white-space:nowrap}#fboard td,#fboard th{padding:8px 4px}
+.pod{display:flex;justify-content:center;align-items:flex-end;gap:8px;margin-top:10px}.pc{flex:1;max-width:120px;display:grid;justify-items:center;text-align:center;gap:2px}.pc b{font-size:15px}.pc span{font-size:12px;color:var(--soft);font-weight:700}.pfox{width:58px;height:58px}.pc.p1 .pfox{width:72px;height:72px}
+.blk{width:100%;border-radius:10px 10px 0 0;color:#fff;font:700 24px Fredoka,sans-serif;display:grid;place-items:center;margin-top:4px}.p1 .blk{height:70px;background:linear-gradient(#ffd34d,#e5a100)}.p2 .blk{height:50px;background:linear-gradient(#dfe5ee,#9aa6b8)}.p3 .blk{height:36px;background:linear-gradient(#f0b27a,#c47a3a)}
+.goal .sub{color:var(--soft);font-size:13px;font-weight:700}
+.cup{width:22px;height:22px;vertical-align:middle}.cupline{display:flex;align-items:center;gap:6px;margin-top:6px}.kastf{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-weight:800;font-size:14px}.kastf span{display:inline-flex;align-items:center;gap:3px}
+.duel{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}.duel:last-child{border:0}
+.fi{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.fi:last-child{border:0}.fi .mfox{width:34px;height:34px}.fi small{color:var(--soft);font-weight:700}
+.stk{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.stk button,.stk .st{min-height:34px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:13px;padding:0 10px;display:inline-flex;align-items:center}.stk button[aria-pressed=true]{background:var(--fox);border-color:var(--fox);color:#fff}.stk .st{background:light-dark(#fff2e8,#3a2a22);border-color:var(--fox)}
+.stk button.pop{animation:pop .35s ease-out}
 #fmsg{margin:0;font-weight:700;color:var(--fox2)}
 #qrbox{background:#fff;padding:12px;border-radius:16px;justify-self:center}#qrbox[hidden]{display:none}
 .dpick{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
@@ -695,14 +725,23 @@ $('dots').innerHTML=[0,1,2].map(i=>`<i class="${i<n?'on':''}"></i>`).join('');
 renderWho();renderFox();renderMap();renderChal();renderBadges();renderFam();$('log').innerHTML=M.length?M.slice(0,15).map(x=>{const d=new Date(x.t);return `<li><span><b>${esc(d.toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'}))}</b><br><small>${esc(x.lvl)} · ${esc(x.min)} min</small></span><button aria-label="Verwijderen" data-id="${esc(x.id)}">×</button></li>`}).join(''):'<li><small>Hier verschijnen je trainingen.</small></li>'}
 $('log').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;const id=b.dataset.id;log=log.filter(x=>x.id!==id);saveLocal();renderLog();if(db&&uid)db.doc(`data/users/${uid}/${id}`).delete().catch(()=>{})});
 
-function addLog(min){const x={id:'t'+Date.now(),t:Date.now(),lvl:cfg().n,min,p:act,pn:actName()};log.push(x);saveLocal();renderLog();famPush(act,{kind:'training',value:min,t:x.t,cid:x.id});
+function addLog(min){const x={id:'t'+Date.now(),t:Date.now(),lvl:cfg().n,min,p:act,pn:actName()};log.push(x);saveLocal();renderLog();famPush(act,{kind:'training',value:min,t:x.t,cid:x.id});dareDone('training',1);
 if(db&&uid)db.doc(`data/users/${uid}/${x.id}`).set({t:x.t,lvl:x.lvl,min:x.min,p:x.p,pn:x.pn}).catch(()=>{})}
 
 const ITEMS=[{id:'bril',n:'Skibril',at:1},{id:'sjaal',n:'Rode sjaal',at:3},{id:'muts',n:'Muts met pompon',at:5},{id:'ski',n:"Eigen ski's",at:8},{id:'choco',n:'Warme choco',at:12},{id:'medaille',n:'Medaille',at:16},{id:'goud',n:'Gouden skibril',at:20}];
 let hide=new Set();const hkey=()=>act==='p1'?'vosfit-hide':'vosfit-hide-'+act;function loadHide(){try{hide=new Set(JSON.parse(localStorage.getItem(hkey())||'[]'))}catch(e){hide=new Set()}}loadHide();
 const got=i=>mine().length>=i.at,wear=id=>{const i=ITEMS.find(x=>x.id===id);return got(i)&&!hide.has(id)};
-function foxInner(){const u=id=>`<use href="#v-${id}"/>`;return (wear('ski')?u('ski'):'')+u('base')+(wear('medaille')?u('medaille'):'')+(wear('sjaal')?u('sjaal'):'')+(wear('muts')?u('muts'):'')+(wear('goud')?u('goud'):wear('bril')?u('bril'):'')+(wear('choco')?u('choco'):'')}
-function renderFox(){const h=foxInner();document.querySelectorAll('svg.vos').forEach(s=>s.innerHTML=h);
+const FOXES={rood:{n:'Rode vos',fx:'#ee6a1f',fxw:'#fff'},pool:{n:'Poolvos',fx:'#f4f7fb',fxw:'#ffffff',fxe:'#9fb3cf',fxs:'#b9c8dc'},zilver:{n:'Zilvervos',fx:'#8e9aad',fxw:'#f2f4f7'},woestijn:{n:'Woestijnvos',fx:'#e2b77c',fxw:'#fff7ea',fxe:'#b07a4a',big:1},zwart:{n:'Zwarte vos',fx:'#2f3442',fxw:'#e9edf3',fxe:'#e88a8a'},goud:{n:'Gouden vos',fx:'url(#vgold)',fxw:'#fff6d6',fxe:'#9a6a00',earn:'Verdien met 20 trainingen'},regenboog:{n:'Regenboogvos',fx:'url(#vrain)',fxw:'#fff',earn:'Win een weekbeker of 2 piste-badges'}};
+const normFox=k=>k==='sneeuw'?'pool':FOXES[k]?k:'rood';
+const foxOf=(pid=act)=>{const f=chOf(pid).fox||{};return {k:normFox(f.k),n:(f.n||'').slice(0,16)}};
+const foxVars=k=>{const F=FOXES[normFox(k)];return `--fx:${F.fx};--fxw:${F.fxw};--fxe:${F.fxe||'#1b2a4a'};--fxs:${F.fxs||'none'}`};
+const foxBody=k=>`<g style="${foxVars(k)}">${FOXES[normFox(k)].big?'<use href="#v-oren"/>':''}<use href="#v-base"/></g>`;
+const foxIcon=(k,cls='mfox')=>`<svg class="${cls}" viewBox="0 0 40 40" aria-hidden="true">${foxBody(k)}</svg>`;
+function badgeCount(pid=act){const dn=chOf(pid).ski||[];return LVS.filter((L,lv)=>{const all=SKI.filter(d=>d.lv===lv);return all.length&&all.every(d=>dn.includes(d.n))}).length}
+function cupWon(){const b=lastBoard&&lastBoard.pid===act?lastBoard.b:null;return !!(b&&(b.cups||[]).some(c=>c.mid===b.me))}
+function foxUnlocked(k){if(k==='goud')return mineOf(act).length>=20;if(k==='regenboog')return badgeCount()>=2||cupWon();return true}
+function foxInner(){const u=id=>`<use href="#v-${id}"/>`,fk=foxOf().k;return `<g style="${foxVars(fk)}">`+(wear('ski')?u('ski'):'')+(FOXES[fk].big?u('oren'):'')+u('base')+(wear('medaille')?u('medaille'):'')+(wear('sjaal')?u('sjaal'):'')+(wear('muts')?u('muts'):'')+(wear('goud')?u('goud'):wear('bril')?u('bril'):'')+(wear('choco')?u('choco'):'')+'</g>'}
+function renderFox(){renderFoxPick();const h=foxInner();document.querySelectorAll('svg.vos').forEach(s=>s.innerHTML=h);
 const n=mine().length,nx=ITEMS.find(i=>i.at>n),prev=[...ITEMS].reverse().find(i=>i.at<=n);
 $('vosnext').textContent=nx?`Nog ${nx.at-n} ${nx.at-n===1?'training':'trainingen'} tot: ${nx.n}`:'Alles verdiend! Jij bent een echte VosFit-kampioen.';
 const lo=prev?prev.at:0,hi=nx?nx.at:n||1;$('vosbar').style.width=(nx?Math.round((n-lo)/(hi-lo)*100):100)+'%';
@@ -712,7 +751,7 @@ $('items').addEventListener('click',e=>{const b=e.target.closest('button[data-it
 
 // vos met praatwolkje
 let bubT=null;
-function say(t){const b=$('bub');if(!b)return;b.textContent=t;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');b.hidden=false;clearTimeout(bubT);bubT=setTimeout(()=>{b.hidden=true},4500)}
+function say(t){const b=$('bub');if(!b)return;const fn=foxOf().n;b.innerHTML=fn?`<b>${esc(fn)}:</b> ${esc(t)}`:esc(t);b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');b.hidden=false;clearTimeout(bubT);bubT=setTimeout(()=>{b.hidden=true},4500)}
 function hush(){clearTimeout(bubT);const b=$('bub');if(b)b.hidden=true}
 const SW=new Set(['lstand','zijplank','balans','quad','heup','kuitrek','v0','brug10','zb0','kw0']);
 const sideN=e=>e.a==='zijplank'||e.a==='zb0'?'kant':'been';
@@ -729,7 +768,7 @@ if(SW.has(s.e.a)&&sec===Math.round(s.d/2))say(s.e.a==='balans'?'Wissel van been!
 else if(s.p==='werk'&&s.d>=30&&sec===10)say(CHEER[Math.floor(Math.random()*CHEER.length)])}
 
 // profielenbalk
-function renderWho(){$('who').innerHTML='<b>Wie traint?</b>'+PR.map(p=>`<button type="button" data-p="${esc(p.id)}" aria-pressed="${p.id===act}">${esc(p.n)}</button>`).join('')+'<button type="button" class="add" data-p="+">+ Erbij</button><button type="button" class="add" data-p="~">Wijzig</button>'}
+function renderWho(){$('who').innerHTML='<b>Wie traint?</b>'+PR.map(p=>`<button type="button" data-p="${esc(p.id)}" aria-pressed="${p.id===act}">${foxIcon(foxOf(p.id).k)} ${esc(p.n)}</button>`).join('')+'<button type="button" class="add" data-p="+">+ Erbij</button><button type="button" class="add" data-p="~">Wijzig</button>'}
 let editing=null;
 $('who').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;const v=b.dataset.p;
 if(v==='+'||v==='~'){editing=v==='+'?'new':act;$('pnm').value=v==='+'?'':actName();$('pdel').hidden=v==='+'||PR.length<2;$('pform').hidden=false;$('pnm').focus();return}
@@ -774,7 +813,7 @@ function weekOf(id){const ws=weekStart();return mineOf(id).filter(x=>x.t>=ws).le
 function renderChal(){const c=chOf(act),s=streakOf(act),w=weekOf(act);$('chwho').textContent=actName();
 const done=c.pd===today();$('plt').textContent=`Niveau ${c.pl+1} · ${plTarget(c.pl)} sec`;$('plp').textContent=done?'Vandaag gelukt! Morgen 5 seconden langer.':'Houd de plank vol tot de tijd op is. Gelukt? Morgen 5 seconden langer.';$('plgo').disabled=done;$('plgo').textContent=done?'Morgen weer':'Start plank';
 $('wbt').textContent=c.wb?`${c.wb} sec`:'Nog geen record';$('wbrs').hidden=!c.wb;$('wbrs').textContent='Record wissen';$('plrs').hidden=!c.pl;$('plrs').textContent='Niveau terugzetten';$('wbp').textContent='Zo lang mogelijk in je muurzit. Stop als je niet meer kunt.';
-$('score').innerHTML=PR.map(p=>{const q=chOf(p.id);return `<tr class="${p.id===act?'me':''}"><td>${esc(p.n)}</td><td>${weekOf(p.id)}</td><td>${mineOf(p.id).length}</td><td>${q.pl}</td><td>${q.wb?q.wb+'s':'-'}</td></tr>`}).join('')}
+$('score').innerHTML=PR.map(p=>{const q=chOf(p.id);return `<tr class="${p.id===act?'me':''}"><td>${foxIcon(foxOf(p.id).k)} ${esc(p.n)}</td><td>${weekOf(p.id)}</td><td>${mineOf(p.id).length}</td><td>${q.pl}</td><td>${q.wb?q.wb+'s':'-'}</td></tr>`}).join('')}
 
 // confetti
 function confetti(id){const el=$(id);if(!el||RM)return;const C=['#ee6a1f','#d8324f','#ffd34d','#8fd3ff','#fff','#2f6b5a'];
@@ -800,9 +839,9 @@ if(cm==='pl'){const left=Math.ceil(plTarget(c.pl)-el);$('cnum').textContent=Math
 if(left<=0)chalEnd(true)}
 else{const s=Math.floor(el);$('cnum').textContent=s;if(s!==lastCs){lastCs=s;if(cm!=='wb'){if(s>0&&s%15===0)cbub(['Sterk zo!','Mooi, blijf ademen!','Goed bezig!','Nog even volhouden!'][s/15%4])}else if(c.wb&&s===c.wb)cbub('Zo lang als je record! Nog even...');else if(c.wb&&s===c.wb+1)cbub('Nieuw record! Ga door!');else if(s>0&&s%15===0)cbub(['Sterk zo!','Benen van staal!','Denk aan de piste!','Nog even volhouden!'][s/15%4])}}}
 function chalEnd(ok){clearInterval(ct);const c=chOf(act);$('cstop').hidden=true;$('cclose').hidden=false;
-if(cm==='pl'){if(ok){c.pl++;c.pd=today();saveCh();famPush(act,{kind:'plank',value:c.pl,cid:'pl'+c.pl});$('cnum').textContent='Gelukt!';$('cnum').style.fontSize='min(18vw,84px)';cbub('Topper! Morgen 5 seconden langer.');beep(880,200);setTimeout(()=>beep(1320,300),220);confetti('cconf')}else{cbub('Bijna! Morgen gewoon opnieuw proberen.')}}
+if(cm==='pl'){dareDone('plank',ok?c.pl+1:c.pl);if(ok){c.pl++;c.pd=today();saveCh();famPush(act,{kind:'plank',value:c.pl,cid:'pl'+c.pl});$('cnum').textContent='Gelukt!';$('cnum').style.fontSize='min(18vw,84px)';cbub('Topper! Morgen 5 seconden langer.');beep(880,200);setTimeout(()=>beep(1320,300),220);confetti('cconf')}else{cbub('Bijna! Morgen gewoon opnieuw proberen.')}}
 else if(cm==='in1'||cm==='in2'){const s=cStart?Math.floor((performance.now()-cStart)/1000):0;if(cm==='in1'){inRes[0]=s;if(s>0)famPush(act,{kind:'muurzit',value:s,cid:'wb'+Date.now()});if(s>c.wb){c.wb=s;saveCh()}$('csub').textContent=`${s} seconden. Goed gedaan!`;cbub('Top! Even uitschudden, dan de plank.');$('cclose').textContent='Volgende: plank';inNext='in2'}else{inRes[1]=s;const sc=inRes[0]+inRes[1],st=sc<50?1:sc<100?2:3;c.plan={s:weekStart(),o:st-1};c.free=false;saveCh();$('cnum').textContent=`Week ${st}`;$('cpic').hidden=true;$('ctip').hidden=true;$('chal').classList.remove('withpic');$('cnum').style.fontSize='min(18vw,84px)';$('csub').textContent=`Muurzit ${inRes[0]} sec + plank ${s} sec. Je 8-wekenplan begint in week ${st}.`;cbub(st===1?'Mooi begin! We bouwen het rustig op.':st===2?'Goede basis! Je slaat week 1 over.':'Sterk! Je start in week 3.');confetti('cconf');inNext=null;renderPlan()}}
-else if(cStart){const s=Math.floor((performance.now()-cStart)/1000);if(s>0)famPush(act,{kind:'muurzit',value:s,cid:'wb'+Date.now()});if(s>c.wb){c.wb=s;saveCh();$('csub').textContent=`Nieuw record: ${s} sec!`;cbub('Nieuw record! Proost!');beep(880,200);setTimeout(()=>beep(1320,300),220);confetti('cconf')}else{$('csub').textContent=`${s} sec. Record: ${c.wb} sec.`;cbub('Goed gedaan! Volgende keer pak je het record.')}}
+else if(cStart){const s=Math.floor((performance.now()-cStart)/1000);if(s>0)famPush(act,{kind:'muurzit',value:s,cid:'wb'+Date.now()});dareDone('muurzit',s);if(s>c.wb){c.wb=s;saveCh();$('csub').textContent=`Nieuw record: ${s} sec!`;cbub('Nieuw record! Proost!');beep(880,200);setTimeout(()=>beep(1320,300),220);confetti('cconf')}else{$('csub').textContent=`${s} sec. Record: ${c.wb} sec.`;cbub('Goed gedaan! Volgende keer pak je het record.')}}
 renderChal()}
 $('plgo').addEventListener('click',()=>chalOpen('pl'));$('wbgo').addEventListener('click',()=>chalOpen('wb'));
 $('cstop').addEventListener('click',()=>{if(cReady){chalGo();return}if(!cStart){clearInterval(ct);$('chal').hidden=true;document.documentElement.style.overflow='';return}chalEnd(false)});
@@ -875,41 +914,69 @@ items.forEach(it=>Q.push({pid,item:it}));saveQ();return flushQ()}
 async function famRefresh(){const f=famOf(act);if(!f){renderFam();return}try{await flushQ();const b=await rpc('family_board',{p_member:f.mid,p_secret:f.sec});lastBoard={pid:act,b};try{localStorage.setItem('vosfit-board',JSON.stringify(lastBoard))}catch(e){}fmsg('')}catch(e){if(e.message==='niet_herkend'){delete chOf(act).fam;saveCh()}fmsg(errNl(e))}renderFam()}
 const urlCode=(()=>{try{const c=new URLSearchParams(location.search).get('code');return c?c.toUpperCase().slice(0,8):''}catch(e){return ''}})();
 function vcolPick(){return `<div class="vcol" id="vcol">${Object.entries(VCOL).map(([k,c])=>`<button type="button" data-c="${k}" aria-pressed="${k===famColor}"><span class="vdot" style="background:${c}"></span>${k==='rood'?'Rood':k==='sneeuw'?'Sneeuw':'Zilver'}</button>`).join('')}</div>`}
+const STK=[['top','Top!'],['sterk','Sterk!'],['proost','Proost!'],['vuur','Vuur!']];
+const ago=t=>{const m=Math.round((Date.now()-new Date(t))/60000);return m<2?'net':m<60?`${m} min geleden`:m<1440?`${Math.round(m/60)} uur geleden`:m<2880?'gisteren':`${Math.round(m/1440)} dagen geleden`};
+const feedTxt=e=>e.kind==='training'?`deed een training${e.value?` (${e.value} min)`:''}`:e.kind==='plank'?`haalde plank-niveau ${e.value}`:e.kind==='muurzit'?`hield de muurzit ${e.value} sec vol`:`verdiende de badge ${(LVS[e.value]||['',''])[1]}`;
+const kindNm=k=>k==='plank'?'plank-ladder':k==='muurzit'?'muurzit':'een training';
+function duelTxt(d){const u=d.kind==='muurzit'?' sec':'';if(!d.done)return `${esc(d.from)} daagde ${esc(d.to)} uit voor ${kindNm(d.kind)}. Wacht op ${esc(d.to)}.`;
+if(d.kind==='training')return `${esc(d.to)} nam de uitdaging van ${esc(d.from)} aan en deed een training!`;
+const a=d.from_value||0,b=d.to_value||0,lbl=d.kind==='plank'?'niveau ':'';const res=b>a?`${esc(d.to)} wint!`:b<a?`${esc(d.from)} wint!`:'Gelijkspel!';
+return `${kindNm(d.kind)[0].toUpperCase()+kindNm(d.kind).slice(1)}: ${esc(d.to)} ${lbl}${b}${u} tegen ${esc(d.from)} ${lbl}${a}${u}. <b>${res}</b>`}
+function myFoxNote(){const f=foxOf();return `<div style="display:flex;align-items:center;gap:8px">${foxIcon(f.k,'mfox')}<span>Je vos: <b>${esc(f.n||FOXES[f.k].n)}</b> · wijzig bij Mijn vos</span></div>`}
 function renderFam(){const box=$('famin');if(!box)return;const f=famOf(act);
 $('localscore').hidden=!!f;
-if(!f){if(famView==='make')box.innerHTML=`<p style="margin:0">Je maakt een familie als <b>${esc(actName())}</b>${actName()==='Ik'?' (pas je naam aan bij Thuis, Wie traint?)':''}. Daarna krijg je een code om te delen.</p><label>Naam van de familie<input id="fname" maxlength="40" value="${esc(actName()==='Ik'?'Onze familie':'Familie '+actName())}"></label><b style="font-size:14px">Jouw vos</b>${vcolPick()}<button class="big" id="fmake">Maak familie</button><button class="big ghost" data-fv="start">Terug</button>`;
-else if(famView==='join')box.innerHTML=`<p style="margin:0">Je doet mee als <b>${esc(actName())}</b>${actName()==='Ik'?' (pas je naam aan bij Thuis, Wie traint?)':''}. Vraag de code aan wie de familie heeft gemaakt.</p><label>Familiecode<input id="fcode" maxlength="8" placeholder="VOS-…" autocapitalize="characters" value="${esc(urlCode)}"></label><b style="font-size:14px">Jouw vos</b>${vcolPick()}<button class="big" id="fjoin">Doe mee</button><button class="big ghost" data-fv="start">Terug</button>`;
+if(!f){if(famView==='make')box.innerHTML=`<p style="margin:0">Je maakt een familie als <b>${esc(actName())}</b>${actName()==='Ik'?' (pas je naam aan bij Thuis, Wie traint?)':''}. Daarna krijg je een code om te delen.</p><label>Naam van de familie<input id="fname" maxlength="40" value="${esc(actName()==='Ik'?'Onze familie':'Familie '+actName())}"></label>${myFoxNote()}<button class="big" id="fmake">Maak familie</button><button class="big ghost" data-fv="start">Terug</button>`;
+else if(famView==='join')box.innerHTML=`<p style="margin:0">Je doet mee als <b>${esc(actName())}</b>${actName()==='Ik'?' (pas je naam aan bij Thuis, Wie traint?)':''}. Vraag de code aan wie de familie heeft gemaakt.</p><label>Familiecode<input id="fcode" maxlength="8" placeholder="VOS-…" autocapitalize="characters" value="${esc(urlCode)}"></label>${myFoxNote()}<button class="big" id="fjoin">Doe mee</button><button class="big ghost" data-fv="start">Terug</button>`;
 else box.innerHTML=`<p style="margin:0">Daag opa, oma, ooms, tantes en neven uit. Iedereen traint op zijn eigen telefoon en jullie zien elkaars scores. Geen e-mail of wachtwoord nodig.</p><div class="row2"><button class="big" data-fv="make">Maak een familie</button><button class="big ghost" data-fv="join">Doe mee met code</button></div>`;return}
 const b=lastBoard&&lastBoard.pid===act?lastBoard.b:null;
 if(!b){box.innerHTML=`<div class="famhead"><b style="font-family:Fredoka,sans-serif;font-size:20px">${esc(f.family)}</b><span class="code">${esc(f.code)}</span></div><p style="margin:0;color:var(--soft)">Scores worden geladen…</p>`;return}
-const M=b.members||[],top=Math.max(0,...M.map(m=>m.week)),until=new Date(b.goal_until+'T12:00:00'),days=Math.max(0,Math.ceil((until-new Date())/864e5)),gp=Math.min(100,Math.round(b.goal_done/b.goal_target*100));
-const wk=M.filter(m=>m.week===top&&top>0).map(m=>esc(m.name)).join(' en ');
+const M=b.members||[],byId=Object.fromEntries(M.map(m=>[m.id,m])),until=new Date(b.goal_until+'T12:00:00'),days=Math.max(0,Math.ceil((until-new Date())/864e5)),gp=Math.min(100,Math.round(b.goal_done/b.goal_target*100));
+const rank=[...M].sort((x,y)=>y.week-x.week||y.total-x.total),pod=rank.slice(0,3),cups=b.cups||[],cupN={};cups.forEach(c=>cupN[c.mid]=(cupN[c.mid]||0)+1);
+const nm=m=>esc(m.fox?`${m.name} & ${m.fox}`:m.name),fx=(m,c)=>foxIcon(m.color,c);
+const CUP='<svg class="cup" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v4a6 6 0 0 1-12 0z" fill="#e5b33a"/><path d="M6 5H3a3 3 0 0 0 3 4M18 5h3a3 3 0 0 1-3 4" fill="none" stroke="#e5b33a" stroke-width="2"/><path d="M10 13h4v4h-4zM7 19h10v2H7z" fill="#c98a12"/></svg>';
+const podium=pod.length&&pod[0].week>0?`<div class="pod">${[1,0,2].filter(i=>pod[i]).map(i=>{const m=pod[i];return `<div class="pc p${i+1}">${fx(m,'pfox')}<b>${esc(m.name)}</b><span>${m.week} ${m.week===1?'training':'trainingen'}</span><div class="blk">${i+1}</div></div>`}).join('')}</div>`:`<p style="margin:6px 0 0">Nog niemand heeft deze week getraind. Wie staat straks bovenaan?</p>`;
+const lastCup=cups[0]?cups.filter(c=>c.week===cups[0].week):[];
 box.innerHTML=`<div class="famhead"><b style="font-family:Fredoka,sans-serif;font-size:20px">${esc(b.family)}</b><span class="code" title="Familiecode">${esc(b.code)}</span></div>
 <div class="row2"><button class="big" id="fshare">Deel de code</button><button class="big ghost" id="fqr">QR-code</button></div><div id="qrbox" hidden></div>
-${(b.dares||[]).map(d=>`<div class="dare"><span>${esc(d.from)} daagt je uit: ${d.kind==='plank'?'plank-ladder':d.kind==='muurzit'?'muurzit-record':'een training'}!</span><button data-dare="${d.id}" data-k="${esc(d.kind)}">Doe het nu</button></div>`).join('')}
+${(b.dares||[]).map(d=>`<div class="dare"><span>${esc(d.from)} daagt je uit: ${kindNm(d.kind)}${d.kind==='muurzit'&&d.from_value?`, versla ${d.from_value} sec`:d.kind==='plank'&&d.from_value?`, versla niveau ${d.from_value}`:''}!</span><button data-dare="${d.id}" data-k="${esc(d.kind)}">Doe het nu</button></div>`).join('')}
+<div class="goal"><b>Weekduel</b><span class="sub"> · maandag een nieuwe ronde</span>${podium}</div>
+<div class="goal"><b>Weekbeker</b>${lastCup.length?`<div class="cupline">${CUP}<span>Vorige week: <b>${lastCup.map(c=>esc(c.name)).join(' en ')}</b> met ${lastCup[0].n} trainingen</span></div>`:'<div>De eerste beker wordt maandag uitgereikt aan wie deze week het meest traint.</div>'}${Object.keys(cupN).length?`<div class="kastf">${M.filter(m=>cupN[m.id]).map(m=>`<span>${fx(m,'mfox')} ${esc(m.name)} ${CUP.repeat(Math.min(cupN[m.id],8))}</span>`).join('')}</div>`:''}</div>
 <div class="goal"><b>Samen naar de piste</b><div>${b.goal_done} van ${b.goal_target} trainingen samen${days?` · nog ${days} dagen`:''}</div><div class="gbar"><i style="width:${gp}%"></i></div>${gp>=100?'<div style="margin-top:6px;font-weight:800">Gehaald! Iedereen is een gouden pistevos.</div>':''}</div>
-<div class="goal"><b>Weekduel</b><div>${top?`${wk} ${wk.includes(' en ')?'leiden':'leidt'} met ${top} ${top===1?'training':'trainingen'} deze week.`:'Nog niemand heeft deze week getraind. Wie begint?'} Maandag start een nieuw duel.</div></div>
-<div class="scroll"><table id="fboard"><thead><tr><th>Naam</th><th>Week</th><th>Totaal</th><th>Plank</th><th>Muurzit</th><th></th></tr></thead><tbody>${M.map(m=>`<tr class="${m.id===b.me?'me':''}"><td><span class="vdot" style="background:${VCOL[m.color]||VCOL.rood}"></span> ${esc(m.name)}${m.week===top&&top>0?' <svg class=\"crown\" viewBox=\"0 0 24 16\" aria-label=\"kroon\"><path d=\"M2 14 L4 4 L9 9 L12 2 L15 9 L20 4 L22 14Z\" fill=\"#e5a100\"/></svg>':''}</td><td>${m.week}</td><td>${m.total}</td><td>${m.plank||'-'}</td><td>${m.muurzit?m.muurzit+'s':'-'}</td><td>${m.id===b.me?'':`<button data-dto="${m.id}">Daag uit</button>`}</td></tr>`).join('')}</tbody></table></div>
-<div id="dpick" hidden></div>
+${(b.duels||[]).length?`<div class="goal"><b>Duels</b>${b.duels.slice(0,6).map(d=>`<div class="duel">${duelTxt(d)}</div>`).join('')}</div>`:''}
+<div class="goal"><b>Nieuws</b>${(b.feed||[]).length?(b.feed||[]).slice(0,15).map(e=>`<div class="fi">${foxIcon(e.color,'mfox')}<div><div><b>${esc(e.name)}</b> ${feedTxt(e)} <small>${ago(e.ts)}</small></div>${e.mid===b.me?(Object.keys(e.st||{}).length?`<div class="stk">${STK.filter(([k])=>e.st[k]).map(([k,l])=>`<span class="st">${l} ${e.st[k]}</span>`).join('')}</div>`:''):`<div class="stk">${STK.map(([k,l])=>`<button data-st="${k}" data-r="${e.id}" aria-pressed="${(e.mine||[]).includes(k)}">${l}${e.st&&e.st[k]?` ${e.st[k]}`:''}</button>`).join('')}</div>`}</div></div>`).join(''):'<div>Hier zie je straks wat iedereen doet. Doe een training en jij staat er als eerste!</div>'}</div>
+<details class="goal"><summary style="font-weight:800;cursor:pointer">Alle scores en uitdagen</summary><div class="scroll"><table id="fboard"><thead><tr><th>Naam</th><th>Week</th><th>Totaal</th><th>Plank</th><th>Muurzit</th><th></th></tr></thead><tbody>${M.map(m=>`<tr class="${m.id===b.me?'me':''}"><td>${fx(m,'mfox')} ${esc(m.name)}</td><td>${m.week}</td><td>${m.total}</td><td>${m.plank||'-'}</td><td>${m.muurzit?m.muurzit+'s':'-'}</td><td>${m.id===b.me?'':`<button data-dto="${m.id}">Daag uit</button>`}</td></tr>`).join('')}</tbody></table></div><div id="dpick" hidden></div></details>
 <details><summary style="font-weight:800;cursor:pointer">Beheer</summary><div class="fx" style="margin-top:10px">${b.owner?`<button class="big ghost" id="fnew">Nieuwe code maken</button>${M.filter(m=>m.id!==b.me).map(m=>`<button class="big ghost" data-frm="${m.id}">${esc(m.name)} verwijderen</button>`).join('')}`:''}<button class="big ghost" id="fleave" style="color:var(--berry)">Familie verlaten en mijn gegevens wissen</button></div></details>`}
+let pendDare=null;try{pendDare=JSON.parse(localStorage.getItem('vosfit-pdare')||'null')}catch(e){}
+const savePD=()=>{try{localStorage.setItem('vosfit-pdare',JSON.stringify(pendDare))}catch(e){}};
+async function dareDone(kind,value){if(!pendDare||pendDare.pid!==act||pendDare.kind!==kind)return;const f=famOf(act),d=pendDare;pendDare=null;savePD();if(!f)return;try{await flushQ();await rpc('close_dare',{p_member:f.mid,p_secret:f.sec,p_dare:d.id,p_value:value});famRefresh()}catch(e){}}
+async function syncFox(){const f=famOf(act);if(!f)return;const x=foxOf();try{await rpc('update_member',{p_member:f.mid,p_secret:f.sec,p_color:x.k,p_fox:x.n})}catch(e){}}
 $('famin').addEventListener('click',async e=>{const t=e.target.closest('button');if(!t||famBusy)return;
 if(t.dataset.fv){famView=t.dataset.fv;fmsg('');renderFam();return}
-if(t.dataset.c){famColor=t.dataset.c;document.querySelectorAll('#vcol button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===famColor));return}
 const run=async fn=>{famBusy=true;t.disabled=true;try{await fn()}catch(err){fmsg(errNl(err))}finally{famBusy=false;t.disabled=false}};
-if(t.id==='fmake')return run(async()=>{const r=await rpc('create_family',{p_family:$('fname').value.trim()||'Familie',p_name:actName(),p_color:famColor});chOf(act).fam={code:r.code,family:r.family,mid:r.member_id,sec:r.secret};saveCh();famView='start';fmsg(`Gelukt! Jullie code is ${r.code}.`);await backfill(act);await famRefresh()});
-if(t.id==='fjoin')return run(async()=>{const r=await rpc('join_family',{p_code:$('fcode').value,p_name:actName(),p_color:famColor});chOf(act).fam={code:r.code,family:r.family,mid:r.member_id,sec:r.secret};saveCh();famView='start';fmsg(`Welkom bij ${r.family}!`);await backfill(act);await famRefresh()});
+const fk=foxOf().k,col=['rood','pool','zilver','woestijn','zwart','goud','regenboog'].includes(fk)?fk:'rood';
+if(t.id==='fmake')return run(async()=>{const r=await rpc('create_family',{p_family:$('fname').value.trim()||'Familie',p_name:actName(),p_color:col==='pool'?'sneeuw':col}).catch(async er=>{if(/check|violat/i.test(er.message))return rpc('create_family',{p_family:$('fname').value.trim()||'Familie',p_name:actName(),p_color:'rood'});throw er});chOf(act).fam={code:r.code,family:r.family,mid:r.member_id,sec:r.secret};saveCh();famView='start';fmsg(`Gelukt! Jullie code is ${r.code}.`);await syncFox();await backfill(act);await famRefresh()});
+if(t.id==='fjoin')return run(async()=>{const r=await rpc('join_family',{p_code:$('fcode').value,p_name:actName(),p_color:'rood'});chOf(act).fam={code:r.code,family:r.family,mid:r.member_id,sec:r.secret};saveCh();famView='start';fmsg(`Welkom bij ${r.family}!`);await syncFox();await backfill(act);await famRefresh()});
 const f=famOf(act);if(!f)return;
 if(t.id==='fshare'){const link=`${location.origin}${location.pathname}?code=${encodeURIComponent(f.code)}`,txt=`Doe mee met onze VosFit-familie! Open ${link} of vul code ${f.code} in bij Uitdagingen.`;try{if(navigator.share){await navigator.share({title:'VosFit familie',text:txt});return}}catch(x){}try{await navigator.clipboard.writeText(txt);fmsg('Gekopieerd! Plak het in WhatsApp.')}catch(x){fmsg(`Code: ${f.code}`)}return}
 if(t.id==='fqr'){const q=$('qrbox');if(!q.hidden){q.hidden=true;return}q.hidden=false;q.textContent='QR-code laden…';const link=`${location.origin}${location.pathname}?code=${encodeURIComponent(f.code)}`;
 const go=()=>{q.innerHTML='';new QRCode(q,{text:link,width:200,height:200,colorDark:'#1b2a4a',colorLight:'#ffffff'})};
 if(window.QRCode)go();else{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';s.onload=go;s.onerror=()=>{q.textContent=`Code: ${f.code}`};document.head.appendChild(s)}return}
-if(t.dataset.dare){const id=+t.dataset.dare,k=t.dataset.k;run(()=>rpc('close_dare',{p_member:f.mid,p_secret:f.sec,p_dare:id})).then(famRefresh);if(k==='plank')chalOpen('pl');else if(k==='muurzit')chalOpen('wb');else{show('thuis')}return}
+if(t.dataset.dare){const id=+t.dataset.dare,k=t.dataset.k;pendDare={id,kind:k,pid:act};savePD();if(k==='plank')chalOpen('pl');else if(k==='muurzit')chalOpen('wb');else{show('thuis');fmsg('Doe een training, dan telt hij voor de uitdaging.')}return}
+if(t.dataset.st){const k=t.dataset.st,rid=+t.dataset.r;if(t.getAttribute('aria-pressed')==='true')return;t.setAttribute('aria-pressed','true');t.classList.add('pop');return run(async()=>{await rpc('send_sticker',{p_member:f.mid,p_secret:f.sec,p_result:rid,p_kind:k});famRefresh()})}
 if(t.dataset.dto){const p=$('dpick'),nm=t.closest('tr').querySelector('td').textContent.trim();p.hidden=false;p.innerHTML=`<div class="goal"><b>${esc(nm)} uitdagen voor:</b><div class="dpick">${[['muurzit','Muurzit'],['plank','Plank-ladder'],['training','Een training']].map(([k,l])=>`<button class="big ghost" style="flex:1" data-dk="${k}" data-to="${t.dataset.dto}">${l}</button>`).join('')}</div></div>`;return}
-if(t.dataset.dk)return run(async()=>{await rpc('send_dare',{p_member:f.mid,p_secret:f.sec,p_to:t.dataset.to,p_kind:t.dataset.dk});$('dpick').hidden=true;fmsg('Uitdaging verstuurd! Die ziet het de volgende keer dat de app opent.')});
+if(t.dataset.dk)return run(async()=>{await rpc('send_dare',{p_member:f.mid,p_secret:f.sec,p_to:t.dataset.to,p_kind:t.dataset.dk});$('dpick').hidden=true;fmsg('Uitdaging verstuurd! Die ziet het de volgende keer dat de app opent.');famRefresh()});
 if(t.id==='fnew')return run(async()=>{const c=await rpc('new_code',{p_member:f.mid,p_secret:f.sec});f.code=c;saveCh();fmsg(`Nieuwe code: ${c}. De oude werkt niet meer om mee te doen.`);await famRefresh()});
 if(t.dataset.frm){if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent='Zeker weten? Tik nog een keer';return}return run(async()=>{await rpc('remove_member',{p_member:f.mid,p_secret:f.sec,p_target:t.dataset.frm});await famRefresh()})}
 if(t.id==='fleave'){if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent='Zeker weten? Je scores worden gewist. Tik nog een keer';return}return run(async()=>{await rpc('remove_member',{p_member:f.mid,p_secret:f.sec,p_target:f.mid});delete chOf(act).fam;saveCh();Q=Q.filter(q=>q.pid!==act);saveQ();lastBoard=null;fmsg('Je bent uit de familie en je gegevens zijn gewist.');renderFam()})}
 });
+// vos kiezen
+function renderFoxPick(){if(!$('fgrid'))return;const cur=foxOf();
+$('fgrid').innerHTML=Object.entries(FOXES).map(([k,F])=>{const ok=foxUnlocked(k);return `<button type="button" class="${ok?'':'lock'}" data-fk="${k}" aria-pressed="${k===cur.k}"${ok?'':' aria-disabled="true"'}>${foxIcon(k,'')}${F.n}${ok?'':`<small>${F.earn}</small>`}</button>`}).join('');
+if(document.activeElement!==$('foxname'))$('foxname').value=cur.n;
+$('vossec').querySelector('h2').textContent=cur.n?`${cur.n}, jouw vos`:'Jouw vos'}
+$('fgrid').addEventListener('click',e=>{const b=e.target.closest('button[data-fk]');if(!b)return;const k=b.dataset.fk;if(!foxUnlocked(k)){$('foxmsg').textContent=`${FOXES[k].n}: ${FOXES[k].earn.toLowerCase()}.`;return}const c=chOf(act);c.fox=Object.assign({},c.fox,{k});saveCh();$('foxmsg').textContent=`Je bent nu een ${FOXES[k].n.toLowerCase()}!`;renderLog();syncFox()});
+$('foxsave').addEventListener('click',()=>{const c=chOf(act);c.fox=Object.assign({},c.fox,{n:$('foxname').value.trim().slice(0,16)});saveCh();$('foxmsg').textContent=c.fox.n?`Hoi ${c.fox.n}!`:'Naam gewist.';renderLog();syncFox()});
+$('foxname').addEventListener('keydown',e=>{if(e.key==='Enter')$('foxsave').click()});
 addEventListener('online',flushQ);
 async function resetRec(kind,btn){if(btn.dataset.sure!=='1'){btn.dataset.sure='1';btn.textContent='Zeker weten? Tik nog een keer';setTimeout(()=>{btn.dataset.sure='';renderChal()},5000);return}
 const c=chOf(act);if(kind==='muurzit')c.wb=0;else{c.pl=0;c.pd=''}Q=Q.filter(q=>!(q.pid===act&&q.item.kind===kind));saveQ();
