@@ -288,7 +288,9 @@ tr.me td{background:light-dark(#fff2e8,#2a2f45)}
 #cnum{font-family:Fredoka,sans-serif;font-size:min(30vw,140px);font-weight:700;line-height:1;margin:10px 0}
 #csub{margin:0 0 14px;opacity:.9;font-weight:700}
 #chal .coach{padding:0;justify-content:center}
-#chal .row{display:flex;gap:10px;margin-top:18px}
+#chal .row{position:absolute;left:20px;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+#chal .coach{height:64px;align-self:stretch;justify-content:flex-start}#chal .bub{position:absolute;left:78px;right:16px;bottom:24px;margin:0;width:max-content;max-width:calc(100% - 94px)}
+#chal{padding-bottom:100px}
 #chal .row button{background:#fff;color:var(--night);font-family:Fredoka,sans-serif;font-size:19px;font-weight:600;padding:0 26px}
 #chal .row button.ghost{background:#ffffff2e;color:#fff}
 .confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:5}
@@ -315,7 +317,7 @@ tr.me td{background:light-dark(#fff2e8,#2a2f45)}
 </main>
 
 <style>
-#play{position:fixed;inset:0;z-index:9;background:var(--fox);color:#fff;display:flex;flex-direction:column;transition:background .4s;overflow:auto}
+#play{position:fixed;inset:0;z-index:9;background:var(--fox);color:#fff;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) 64px auto;transition:background .4s;overflow:hidden}
 #play[hidden]{display:none}
 #play.rest{background:var(--night)}
 #play.rek{background:#2f7d6b}
@@ -323,7 +325,7 @@ tr.me td{background:light-dark(#fff2e8,#2a2f45)}
 .ptop,.pmid,.pbot{position:relative;z-index:3}
 .ptop{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;font-weight:800}
 .ptop button{background:#ffffff2e;color:#fff;padding:0 14px}
-.pmid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 20px;gap:6px}
+.pmid{min-height:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 20px;gap:6px}
 .phase{font-family:Fredoka,sans-serif;font-size:18px;letter-spacing:.02em;background:#ffffff2e;border-radius:999px;padding:4px 14px}
 .bigpic{width:min(52vw,30vh,250px);color:#1b2a4a;background:radial-gradient(ellipse 80% 30% at 50% 100%,#fff 0 70%,transparent 72%),linear-gradient(#d9ecf9,#f4faff);border-radius:28px;box-shadow:0 8px 0 #0002}
 #pname{font-size:clamp(30px,8vw,46px);margin-top:6px}
@@ -333,7 +335,8 @@ tr.me td{background:light-dark(#fff2e8,#2a2f45)}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:Fredoka,sans-serif;font-size:clamp(32px,5.5vh,48px)}
 #pnext{opacity:.85;font-size:15px;margin:4px 0 0}
-.coach{position:relative;z-index:3;display:flex;align-items:flex-end;gap:6px;padding:0 16px;min-height:66px}
+.coach{position:relative;z-index:3;display:flex;align-items:flex-end;gap:6px;padding:0 16px;height:64px}
+#play .bub{position:absolute;left:78px;right:16px;bottom:24px;margin:0;max-width:none;width:max-content;max-width:calc(100% - 94px)}
 .cfox{width:62px;flex:none}
 .bub{position:relative;margin:0 0 30px;background:#fff;color:#1b2a4a;font-weight:800;font-size:16px;line-height:1.3;border-radius:18px 18px 18px 4px;padding:9px 14px;box-shadow:0 4px 0 #0002;max-width:calc(100% - 70px)}
 .bub::before{content:"";position:absolute;left:-7px;bottom:6px;border:7px solid transparent;border-right-color:#fff;border-left:0}
@@ -341,8 +344,8 @@ tr.me td{background:light-dark(#fff2e8,#2a2f45)}
 @keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.05)}100%{transform:none;opacity:1}}
 @media(max-height:800px){#ptip{display:none}#pname{font-size:28px;margin-top:2px}#phow{font-size:16px}.pmid{gap:4px}.coach{min-height:52px}.cfox{width:50px}.bub{margin-bottom:22px;font-size:15px}.pbot{padding-top:8px!important}}
 @media(max-height:700px){.bigpic{width:min(46vw,24vh)}.ptop{padding:8px 16px}#phow{font-size:14px}.phase{font-size:15px}.ring{margin-top:2px}}
-.pbot{display:flex;gap:10px;padding:16px}
-.pbot button{flex:1;background:#fff;color:var(--night);font-family:Fredoka,sans-serif;font-size:19px;font-weight:600}
+.pbot{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px 16px calc(16px + env(safe-area-inset-bottom))}
+.pbot button{white-space:nowrap;background:#fff;color:var(--night);font-family:Fredoka,sans-serif;font-size:19px;font-weight:600}
 .pbot button.ghost{background:#ffffff2e;color:#fff}
 </style>
 <div id="play" hidden role="dialog" aria-label="Training">
@@ -357,7 +360,7 @@ tr.me td{background:light-dark(#fff2e8,#2a2f45)}
     <p id="pnext"></p>
   </div>
   <div class="coach"><svg class="vos cfox" viewBox="0 0 40 40" aria-hidden="true"><use href="#fox"/></svg><p class="bub" id="bub" hidden aria-live="polite"></p></div>
-  <div class="pbot"><button class="ghost" id="prev">Terug</button><button id="pause">Pauze</button><button class="ghost" id="skip">Verder</button></div>
+  <div class="pbot"><button class="ghost" id="prev">Terug</button><button id="pause">Pauze</button><button class="ghost" id="skip">Volgende</button></div>
 </div>
 
 <style>
@@ -634,7 +637,7 @@ setTimeout(()=>{el.innerHTML=''},5500)}
 let cm=null,ct=null,cStart=0,cPrep=0;
 function cbub(t){const b=$('cbub');b.textContent=t;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
 function chalOpen(mode){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}
-cm=mode;const c=chOf(act);$('chal').hidden=false;$('cclose').hidden=true;$('cstop').hidden=false;$('cstop').textContent='Stop';
+cm=mode;const c=chOf(act);$('chal').hidden=false;document.documentElement.style.overflow='hidden';$('cclose').hidden=true;$('cstop').hidden=false;$('cstop').textContent='Stop';
 $('ctitle').textContent=mode==='pl'?`Plank-ladder: ${plTarget(c.pl)} sec`:'Muurzit-record';$('csub').textContent=mode==='pl'?'Op je onderarmen, lijf recht.':(c.wb?`Huidig record: ${c.wb} sec`:'Zet je eerste record neer!');
 cbub('Maak je klaar... 3, 2, 1!');cPrep=performance.now()+3000;cStart=0;clearInterval(ct);ct=setInterval(chalTick,100);chalTick()}
 let lastCs=-1;
@@ -649,8 +652,8 @@ if(cm==='pl'){if(ok){c.pl++;c.pd=today();saveCh();$('cnum').textContent='Gelukt!
 else if(cStart){const s=Math.floor((performance.now()-cStart)/1000);if(s>c.wb){c.wb=s;saveCh();$('csub').textContent=`Nieuw record: ${s} sec!`;cbub('Nieuw record! Proost!');beep(880,200);setTimeout(()=>beep(1320,300),220);confetti('cconf')}else{$('csub').textContent=`${s} sec. Record: ${c.wb} sec.`;cbub('Goed gedaan! Volgende keer pak je het record.')}}
 renderChal()}
 $('plgo').addEventListener('click',()=>chalOpen('pl'));$('wbgo').addEventListener('click',()=>chalOpen('wb'));
-$('cstop').addEventListener('click',()=>{if(!cStart){clearInterval(ct);$('chal').hidden=true;return}chalEnd(false)});
-$('cclose').addEventListener('click',()=>{$('chal').hidden=true});
+$('cstop').addEventListener('click',()=>{if(!cStart){clearInterval(ct);$('chal').hidden=true;document.documentElement.style.overflow='';return}chalEnd(false)});
+$('cclose').addEventListener('click',()=>{$('chal').hidden=true;document.documentElement.style.overflow=''});
 
 // back-up
 const bkKeys=()=>{const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^(vosfit|skiklaar)/.test(k))o[k]=localStorage.getItem(k)}}catch(e){}return o};
@@ -693,15 +696,15 @@ if(!paused&&sec!==lastSec){const first=lastSec<0;lastSec=sec;if(sec<=3&&sec>0)be
 if(!paused&&ms<=0){if(cur>=S.length-1)finish();else step(cur+1)}}
 async function start(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}
 try{wake=await navigator.wakeLock?.request('screen')}catch(e){}
-S=plan();paused=false;t0=Date.now();$('pause').textContent='Pauze';$('play').hidden=false;step(0);clearInterval(tick);tick=setInterval(draw,200)}
-function close(){clearInterval(tick);hush();$('play').hidden=true;try{wake?.release()}catch(e){}wake=null}
+S=plan();paused=false;t0=Date.now();document.documentElement.style.overflow='hidden';$('pause').textContent='Pauze';$('play').hidden=false;step(0);clearInterval(tick);tick=setInterval(draw,200)}
+function close(){clearInterval(tick);document.documentElement.style.overflow='';hush();$('play').hidden=true;try{wake?.release()}catch(e){}wake=null}
 function finish(){if($('play').hidden)return;close();beep(880,200);setTimeout(()=>beep(1320,300),220);const m=Math.max(1,Math.round((Date.now()-t0)/60000));addLog(m);const nw=ITEMS.find(i=>i.at===mine().length);confetti('dconf');$('donetxt').textContent=`${m} ${m===1?'minuut':'minuten'} getraind op tempo "${LV[lvl].n}".`+(nw?` Nieuw voor je vos: ${nw.n}!`:' Je benen worden blij op de piste.');$('done').hidden=false}
 $('start').addEventListener('click',start);
 $('stop').addEventListener('click',close);
 $('back').addEventListener('click',()=>{$('done').hidden=true});
 $('skip').addEventListener('click',()=>{if(cur>=S.length-1)finish();else step(cur+1)});
 $('prev').addEventListener('click',()=>{let i=cur-1;while(i>0&&S[i].p==='rust')i--;step(i)});
-$('pause').addEventListener('click',()=>{if(paused){paused=false;end=performance.now()+left;$('pause').textContent='Pauze'}else{left=Math.max(0,end-performance.now());paused=true;$('pause').textContent='Verder gaan';hush()}draw()});
+$('pause').addEventListener('click',()=>{if(paused){paused=false;end=performance.now()+left;$('pause').textContent='Pauze'}else{left=Math.max(0,end-performance.now());paused=true;$('pause').textContent='Hervat';hush()}draw()});
 document.addEventListener('keydown',e=>{if($('play').hidden)return;if(e.key==='ArrowRight')$('skip').click();if(e.key==='ArrowLeft')$('prev').click();if(e.key===' '){e.preventDefault();$('pause').click()}});
 
 function snow(id,n,h){const el=$(id);if(!el||RM)return;el.innerHTML=Array.from({length:n},()=>{const z=2+Math.random()*4;return `<i style="left:${(Math.random()*100).toFixed(1)}%;width:${z.toFixed(1)}px;height:${z.toFixed(1)}px;opacity:${(.5+Math.random()*.5).toFixed(2)};--dx:${(Math.random()*60-30).toFixed(0)}px;--fy:${h}px;animation-duration:${(5+Math.random()*9).toFixed(1)}s;animation-delay:-${(Math.random()*14).toFixed(1)}s"></i>`}).join('')}
