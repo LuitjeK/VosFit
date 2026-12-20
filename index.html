@@ -437,7 +437,8 @@ header.compact{padding:14px 0 64px}header.compact h1{font-size:32px}header.compa
 <script>
 {
 const P={
-march:[[50,14],[50,25],[50,52],[51,69],[51,87],[58,60],[54,74],[58,36],[63,46],[44,38],[40,48]],
+march:[[50,13],[50,24],[50,51],[51,68],[51,87],[63,53],[61,70],[57,36],[64,44],[44,36],[37,44]],
+march2:[[50,13],[50,24],[50,51],[63,53],[61,70],[49,68],[49,87],[44,36],[37,44],[57,36],[64,44]],
 armsUp:[[50,14],[50,25],[50,52],[51,69],[51,87],[49,69],[49,87],[62,16],[70,6],[38,16],[30,6]],
 hip0:[[50,14],[50,25],[50,52],[46,70],[44,87],[54,70],[56,87],[60,40],[55,51],[40,40],[45,51]],
 hipL:[[53,14],[52,25],[44,52],[42,70],[44,87],[51,70],[56,87],[60,40],[49,51],[40,40],[39,51]],
@@ -476,7 +477,7 @@ P.hipR=[0,1,2,5,6,3,4,9,10,7,8].map(i=>[100-P.hipL[i][0],P.hipL[i][1]]);
 P.skater2=[0,1,2,5,6,3,4,9,10,7,8].map(i=>[100-P.skater[i][0],P.skater[i][1]]);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ease=x=>x<.5?2*x*x:1-((-2*x+2)**2)/2;
-function tAt(m,ms){if(m==='hold')return 1;if(RM)return Math.floor(ms/1500)%2;if(m==='both')ms%=4400;
+function tAt(m,ms){if(m==='hold')return 1;if(RM)return Math.floor(ms/1500)%2;if(m==='march'){const x=ms%700;return x<280?ease(x/280):x<420?1:ease(1-(x-420)/280)}if(m==='both')ms%=4400;
 const c=m==='jump'?1600:4400,x=ms%c;
 if(m==='jump')return x<450?ease(x/450):x<800?1:x<1250?1-ease((x-800)/450):0;
 return x<3000?ease(x/3000):x<3300?1:x<4300?1-ease((x-3300)/1000):0}
@@ -486,13 +487,13 @@ if(e.m==='jump'){const up=12*Math.sin(Math.PI*t);p.forEach(q=>q[1]-=up)}
 const ft=e.feet?L(p[4],[p[4][0]+7,88])+L(p[6],[p[6][0]+7,88]):'';
 return `<line x1="6" y1="90" x2="94" y2="90" stroke-width="3" opacity=".35"/>${(t>.5?B[11]:A[11])||''}${L(p[1],p[2])}${L(p[2],p[5])}${L(p[5],p[6])}${L(p[2],p[3])}${L(p[3],p[4])}${L(p[1],p[9])}${L(p[9],p[10])}${L(p[1],p[7])}${L(p[7],p[8])}${ft}<circle cx="${p[0][0].toFixed(1)}" cy="${p[0][1].toFixed(1)}" r="7" fill="currentColor" stroke="none"/>`}
 const fig=e=>`<svg viewBox="0 0 100 100" aria-hidden="true" data-i="${EX.indexOf(e)}"><g class="fig">${body(e,e.m==='hold'?1:0)}</g></svg>`;
-let lastA=0;function anim(ts){if(ts-lastA<33){requestAnimationFrame(anim);return}lastA=ts;document.querySelectorAll('svg[data-i]').forEach(s=>{const e=EX[s.dataset.i];if(!e||e.m==='hold'||!s.getClientRects().length)return;s.firstChild.innerHTML=body(e,tAt(e.m,ts),e.m==='both'&&ts%(RM?6000:8800)>=(RM?3000:4400))});
+let lastA=0;function anim(ts){if(ts-lastA<33){requestAnimationFrame(anim);return}lastA=ts;document.querySelectorAll('svg[data-i]').forEach(s=>{const e=EX[s.dataset.i];if(!e||e.m==='hold'||!s.getClientRects().length)return;s.firstChild.innerHTML=body(e,tAt(e.m,ts),(e.m==='both'&&ts%(RM?6000:8800)>=(RM?3000:4400))||(e.m==='march'&&ts%(RM?6000:1400)>=(RM?3000:700)))});
 document.querySelectorAll('svg[data-s]').forEach(s=>{const d=SKI[s.dataset.s];if(!s.getClientRects().length)return;s.innerHTML=scene(d,RM?800:ts)});requestAnimationFrame(anim)}
 
 const HOLD='Vasthouden: blijf de hele tijd stil in deze houding.';
 const KNIE=' Knie boven je tweede teen, niet naar binnen.';
 const EX=[
-{a:'stand',b:'march',m:'reps',g:'Warming-up',wu:1,n:'Marcheren',h:'Rustig op de plaats lopen, knieën omhoog en armen mee.',t:'Lekker losjes, je lijf wordt warm.'},
+{a:'stand',b:'march',c:'march2',m:'march',g:'Warming-up',wu:1,n:'Marcheren',h:'Rustig op de plaats lopen, knieën omhoog en armen mee.',t:'Lekker losjes, je lijf wordt warm.'},
 {a:'stand',b:'armsUp',m:'reps',g:'Warming-up',wu:1,n:'Armcirkels',h:'Grote rustige cirkels met je armen, eerst naar voren, dan naar achteren.',t:'Maakt je schouders los voor het stokwerk.'},
 {a:'hip0',b:'hipL',c:'hipR',m:'both',g:'Warming-up',wu:1,n:'Heupcirkels',h:'Handen op je heupen, draai rustige rondjes met je heupen.',t:'Halverwege de andere kant op draaien.'},
 {a:'stand',b:'halfsq',m:'reps',g:'Warming-up',wu:1,n:'Lichte squats',h:'Klein beetje door je knieën en weer omhoog, rustig tempo.',t:'Nog niet diep, alleen opwarmen.'},
