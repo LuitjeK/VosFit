@@ -338,7 +338,8 @@ tr.me td{background:light-dark(#fff2e8,#2a2f45)}
 #chal h2{margin-top:8px}
 #csub{margin:0 0 14px;opacity:.9;font-weight:700}
 #chal .coach{padding:0;justify-content:center}
-#chal .row{position:absolute;left:20px;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+#chal .row{position:absolute;left:20px;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}
+#chal .row button[hidden]{display:none}
 #chal .coach{height:64px;align-self:stretch;justify-content:flex-start}#chal .bub{position:absolute;left:78px;right:16px;bottom:24px;margin:0;width:max-content;max-width:calc(100% - 94px)}
 #chal{padding-bottom:calc(112px + env(safe-area-inset-bottom));justify-content:flex-start;padding-top:56px}
 #chal .row button{background:#fff;color:var(--night);font-family:Fredoka,sans-serif;font-size:26px;font-weight:600;padding:0 26px;min-height:76px;border-radius:22px;box-shadow:0 5px 0 #0003}
@@ -366,6 +367,18 @@ tr.me td{background:light-dark(#fff2e8,#2a2f45)}
 header.compact{padding:14px 0 64px}header.compact h1{font-size:32px}header.compact p{display:none}header.compact .range{height:76px}header.compact .hfox{width:54px;bottom:12px}
 </style>
 <div class="confetti" id="pconf" style="position:fixed;z-index:30"></div>
+<style>
+@media (orientation:landscape) and (max-height:540px){
+#play{grid-template-rows:auto minmax(0,1fr) 0 auto}
+#play .coach{display:none}
+.pmid{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"pic phase ring" "pic name ring" "pic chips ring" "pic how ring" "pic next ring";align-content:center;align-items:center;column-gap:20px;row-gap:4px;text-align:left;padding:0 24px}
+.pmid .phase{grid-area:phase;justify-self:start}.bigpic{grid-area:pic;width:min(34vw,58vh)!important}
+#pname{grid-area:name;font-size:clamp(24px,5vh,34px)!important;margin:0}#pchips{grid-area:chips;justify-content:flex-start}#phow{grid-area:how;font-size:15px!important;margin:0}#ptip{display:none}#pnext{grid-area:next;margin:0}
+.ring{grid-area:ring;width:min(36vh,140px)!important;height:min(36vh,140px)!important;margin:0}
+.pbot{padding-top:6px!important}.pbot button{min-height:46px}
+#chal[hidden]{display:none!important}#chal:not([hidden]){display:grid!important;}#chal{grid-template-columns:auto auto;grid-template-areas:"t t" "p n" "p s";justify-content:center;align-content:start;column-gap:28px;padding:16px 24px 90px}#chal h2{grid-area:t;margin:0 0 8px}#chal .cpic{grid-area:p;width:min(42vh,170px);margin:0}#chal #cnum{grid-area:n;align-self:end;margin:0}#chal #csub{grid-area:s;align-self:start;max-width:22em}#chal #ctip,#chal .coach{display:none}#chal.withpic #cnum{font-size:min(22vh,90px)}#chal .row button{min-height:56px}
+}
+</style>
 <div id="welcome" hidden role="dialog" aria-label="Welkom bij VosFit">
   <div class="wslide" id="wslide"></div>
   <div class="wbot"><div class="wdots" id="wdots"></div><button id="wnext">Volgende</button><button class="ghost" id="wskip">Overslaan</button></div>
@@ -379,7 +392,7 @@ header.compact{padding:14px 0 64px}header.compact h1{font-size:32px}header.compa
   <div id="cnum"></div>
   <p id="csub"></p>
   <div class="coach"><svg class="vos cfox" viewBox="0 0 40 40" aria-hidden="true"><use href="#fox"/></svg><p class="bub" id="cbub" aria-live="polite"></p></div>
-  <div class="row"><button id="cstop">Stop</button><button class="ghost" id="cclose" hidden>Klaar</button></div>
+  <div class="row"><button class="ghost" id="cclose" hidden>Klaar</button><button id="cstop">Stop</button></div>
 </div>
 
 <main class="wrap" id="v-piste" hidden>
@@ -769,7 +782,7 @@ el.innerHTML=Array.from({length:90},()=>`<i style="left:${(Math.random()*100).to
 setTimeout(()=>{el.innerHTML=''},5500)}
 
 // uitdaging-scherm
-let cm=null,ct=null,cStart=0,cPrep=0,inRes=[0,0],inNext=null;
+let cReady=false,cm=null,ct=null,cStart=0,cPrep=0,inRes=[0,0],inNext=null;
 function cbub(t){const b=$('cbub');b.textContent=t;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
 function chalOpen(mode){if(mode==='in1')inRes=[0,0];$('cnum').style.fontSize='';try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}
 cm=mode;const c=chOf(act);$('chal').hidden=false;document.documentElement.style.overflow='hidden';$('cclose').hidden=true;$('cstop').hidden=false;$('cstop').textContent='Stop';
@@ -777,7 +790,8 @@ $('cclose').textContent='Klaar';
 const TT={pl:`Plank-ladder: ${plTarget(c.pl)} sec`,wb:'Muurzit-record',in1:'Intake 1 van 2: muurzit',in2:'Intake 2 van 2: plank'},SS={pl:'Op je onderarmen, lijf recht.',wb:c.wb?`Huidig record: ${c.wb} sec`:'Zet je eerste record neer!',in1:'Zo lang als je netjes kunt. Tik op Stop als het niet meer gaat.',in2:'Tik op Stop als het niet meer gaat.'};
 $('ctitle').textContent=TT[mode];$('csub').textContent=SS[mode];
 const ex=EX.find(e=>e.n===(mode==='in1'||mode==='wb'?'Muurzit':'Plank'));$('cpic').innerHTML=fig(ex);$('cpic').hidden=false;$('ctip').textContent=ex.t;$('ctip').hidden=false;$('chal').classList.add('withpic');
-cbub('Maak je klaar... 3, 2, 1!');cPrep=performance.now()+3000;cStart=0;clearInterval(ct);ct=setInterval(chalTick,100);chalTick()}
+cStart=0;cReady=true;clearInterval(ct);$('cnum').textContent=mode==='pl'?plTarget(c.pl):'0';$('cstop').textContent='Start';$('cclose').textContent='Terug';$('cclose').hidden=false;cbub('Ga in de houding staan en tik op Start.')}
+function chalGo(){cReady=false;$('cclose').hidden=true;$('cstop').textContent='Stop';cbub('Maak je klaar... 3, 2, 1!');lastCs=-1;cPrep=performance.now()+3000;cStart=0;clearInterval(ct);ct=setInterval(chalTick,100);chalTick()}
 let lastCs=-1;
 function chalTick(){const now=performance.now(),c=chOf(act);
 if(!cStart){const r=Math.ceil((cPrep-now)/1000);$('cnum').textContent=r>0?r:'Go!';if(r!==lastCs){lastCs=r;if(r>0)beep(660,110)}if(now>=cPrep){cStart=now;beep(1040,260);cbub(cm==='pl'||cm==='in2'?'Vasthouden! Buik aan, rug recht.':'Zakken en zitten blijven!')}return}
@@ -791,8 +805,8 @@ else if(cm==='in1'||cm==='in2'){const s=cStart?Math.floor((performance.now()-cSt
 else if(cStart){const s=Math.floor((performance.now()-cStart)/1000);if(s>0)famPush(act,{kind:'muurzit',value:s,cid:'wb'+Date.now()});if(s>c.wb){c.wb=s;saveCh();$('csub').textContent=`Nieuw record: ${s} sec!`;cbub('Nieuw record! Proost!');beep(880,200);setTimeout(()=>beep(1320,300),220);confetti('cconf')}else{$('csub').textContent=`${s} sec. Record: ${c.wb} sec.`;cbub('Goed gedaan! Volgende keer pak je het record.')}}
 renderChal()}
 $('plgo').addEventListener('click',()=>chalOpen('pl'));$('wbgo').addEventListener('click',()=>chalOpen('wb'));
-$('cstop').addEventListener('click',()=>{if(!cStart){clearInterval(ct);$('chal').hidden=true;document.documentElement.style.overflow='';return}chalEnd(false)});
-$('cclose').addEventListener('click',()=>{if(inNext){const n=inNext;inNext=null;chalOpen(n);return}$('chal').hidden=true;document.documentElement.style.overflow=''});
+$('cstop').addEventListener('click',()=>{if(cReady){chalGo();return}if(!cStart){clearInterval(ct);$('chal').hidden=true;document.documentElement.style.overflow='';return}chalEnd(false)});
+$('cclose').addEventListener('click',()=>{if(cReady){cReady=false;$('chal').hidden=true;document.documentElement.style.overflow='';return}if(inNext){const n=inNext;inNext=null;chalOpen(n);return}$('chal').hidden=true;document.documentElement.style.overflow=''});
 
 // back-up
 const bkKeys=()=>{const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^(vosfit|skiklaar)/.test(k))o[k]=localStorage.getItem(k)}}catch(e){}return o};
