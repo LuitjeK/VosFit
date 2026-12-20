@@ -110,7 +110,7 @@ h2{font-size:28px;margin-bottom:12px}
 .safe{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:light-dark(#fff4d6,#3a321c);color:var(--ink);font-size:14px;font-weight:600}
 .safe::before{content:"Let op: ";font-weight:800}
 #play.warm{background:#d8324f}
-.rest{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px;font-weight:800}
+.restrow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px;font-weight:800}
 #rests{display:flex;gap:6px}#rests button{min-height:40px;min-width:52px;padding:0 10px;border-radius:12px;background:var(--bg);color:var(--ink);border:2px solid var(--line);font-weight:800}#rests button[aria-pressed=true]{background:var(--sel);border-color:var(--sel);color:#fff}
 .strip-h{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px}.strip-h b{font-family:Fredoka,sans-serif;font-size:18px}.strip-h small{color:var(--soft)}
 .strip{display:flex;gap:8px;overflow-x:auto;padding:8px 2px 6px;scroll-snap-type:x proximity}
@@ -150,7 +150,7 @@ h2{font-size:28px;margin-bottom:12px}
     <div id="planbox"></div>
     <div class="levels" id="levels"></div>
     <button type="button" class="linkb" id="freetog" hidden></button>
-    <div class="rest"><span>Rust tussendoor</span><div id="rests"></div></div>
+    <div class="restrow"><span>Rust tussendoor</span><div id="rests"></div></div>
     <button class="go" id="start">Start training</button>
     <p class="meta" id="dur"></p>
     <p class="safe">Scherpe pijn of pijn in een gewricht? Stop die oefening. Spierpijn de dag erna is normaal. Plan tussen twee trainingen een rustdag.</p>
@@ -303,12 +303,18 @@ tr.me td{background:light-dark(#fff2e8,#2a2f45)}
 #chal[hidden]{display:none}
 #chal h2{font-size:30px}
 #cnum{font-family:Fredoka,sans-serif;font-size:min(30vw,140px);font-weight:700;line-height:1;margin:10px 0}
+#chal.withpic #cnum{font-size:min(22vw,13vh,110px);margin:6px 0}
+.cpic{width:min(46vw,24vh,210px);margin-top:10px;color:#1b2a4a;background:radial-gradient(ellipse 80% 30% at 50% 100%,#fff 0 70%,transparent 72%),linear-gradient(#d9ecf9,#f4faff);border-radius:24px;box-shadow:0 8px 0 #0002}
+.cpic[hidden],#ctip[hidden]{display:none}
+#ctip{margin:10px 0 0;max-width:26em;font-weight:700;font-size:16px;line-height:1.35}
+#chal h2{margin-top:8px}
 #csub{margin:0 0 14px;opacity:.9;font-weight:700}
 #chal .coach{padding:0;justify-content:center}
 #chal .row{position:absolute;left:20px;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 #chal .coach{height:64px;align-self:stretch;justify-content:flex-start}#chal .bub{position:absolute;left:78px;right:16px;bottom:24px;margin:0;width:max-content;max-width:calc(100% - 94px)}
-#chal{padding-bottom:100px}
-#chal .row button{background:#fff;color:var(--night);font-family:Fredoka,sans-serif;font-size:19px;font-weight:600;padding:0 26px}
+#chal{padding-bottom:calc(112px + env(safe-area-inset-bottom));justify-content:flex-start;padding-top:56px}
+#chal .row button{background:#fff;color:var(--night);font-family:Fredoka,sans-serif;font-size:26px;font-weight:600;padding:0 26px;min-height:76px;border-radius:22px;box-shadow:0 5px 0 #0003}
+#chal .row button.ghost{background:#fff;color:var(--night)}
 #chal .row button.ghost{background:#ffffff2e;color:#fff}
 .confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:5}
 .confetti i{position:absolute;top:-14px;width:9px;height:14px;border-radius:2px;animation:conf linear forwards}
@@ -340,6 +346,8 @@ header.compact{padding:14px 0 64px}header.compact h1{font-size:32px}header.compa
   <button class="sndb" aria-pressed="true">Geluid aan</button>
   <div class="confetti" id="cconf"></div>
   <h2 id="ctitle"></h2>
+  <div class="cpic" id="cpic" hidden></div>
+  <p id="ctip" hidden></p>
   <div id="cnum"></div>
   <p id="csub"></p>
   <div class="coach"><svg class="vos cfox" viewBox="0 0 40 40" aria-hidden="true"><use href="#fox"/></svg><p class="bub" id="cbub" aria-live="polite"></p></div>
@@ -392,7 +400,7 @@ header.compact{padding:14px 0 64px}header.compact h1{font-size:32px}header.compa
 @media(max-height:800px){#ptip{display:none}#pname{font-size:28px;margin-top:2px}#phow{font-size:16px}.pmid{gap:4px}.coach{min-height:52px}.cfox{width:50px}.bub{margin-bottom:22px;font-size:15px}.pbot{padding-top:8px!important}}
 @media(max-height:700px){.bigpic{width:min(46vw,24vh)}.ptop{padding:8px 16px}#phow{font-size:14px}.phase{font-size:15px}.ring{margin-top:2px}}
 .pbot{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px 16px calc(16px + env(safe-area-inset-bottom))}
-.pbot button{white-space:nowrap;background:#fff;color:var(--night);font-family:Fredoka,sans-serif;font-size:19px;font-weight:600}
+.pbot button{white-space:nowrap;min-height:58px;font-size:20px!important;border-radius:16px;background:#fff;color:var(--night);font-family:Fredoka,sans-serif;font-size:19px;font-weight:600}
 .pbot button.ghost{background:#ffffff2e;color:#fff}
 </style>
 <div id="play" hidden role="dialog" aria-label="Training">
@@ -732,8 +740,9 @@ function cbub(t){const b=$('cbub');b.textContent=t;b.classList.remove('pop');voi
 function chalOpen(mode){if(mode==='in1')inRes=[0,0];$('cnum').style.fontSize='';try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}
 cm=mode;const c=chOf(act);$('chal').hidden=false;document.documentElement.style.overflow='hidden';$('cclose').hidden=true;$('cstop').hidden=false;$('cstop').textContent='Stop';
 $('cclose').textContent='Klaar';
-const TT={pl:`Plank-ladder: ${plTarget(c.pl)} sec`,wb:'Muurzit-record',in1:'Intake 1 van 2: muurzit',in2:'Intake 2 van 2: plank'},SS={pl:'Op je onderarmen, lijf recht.',wb:c.wb?`Huidig record: ${c.wb} sec`:'Zet je eerste record neer!',in1:'Zo lang als je netjes kunt. Tik op Stop als het niet meer gaat.',in2:'Op je onderarmen, lijf recht. Tik op Stop als het niet meer gaat.'};
+const TT={pl:`Plank-ladder: ${plTarget(c.pl)} sec`,wb:'Muurzit-record',in1:'Intake 1 van 2: muurzit',in2:'Intake 2 van 2: plank'},SS={pl:'Op je onderarmen, lijf recht.',wb:c.wb?`Huidig record: ${c.wb} sec`:'Zet je eerste record neer!',in1:'Zo lang als je netjes kunt. Tik op Stop als het niet meer gaat.',in2:'Tik op Stop als het niet meer gaat.'};
 $('ctitle').textContent=TT[mode];$('csub').textContent=SS[mode];
+const ex=EX.find(e=>e.n===(mode==='in1'||mode==='wb'?'Muurzit':'Plank'));$('cpic').innerHTML=fig(ex);$('cpic').hidden=false;$('ctip').textContent=ex.t;$('ctip').hidden=false;$('chal').classList.add('withpic');
 cbub('Maak je klaar... 3, 2, 1!');cPrep=performance.now()+3000;cStart=0;clearInterval(ct);ct=setInterval(chalTick,100);chalTick()}
 let lastCs=-1;
 function chalTick(){const now=performance.now(),c=chOf(act);
@@ -744,7 +753,7 @@ if(left<=0)chalEnd(true)}
 else{const s=Math.floor(el);$('cnum').textContent=s;if(s!==lastCs){lastCs=s;if(cm!=='wb'){if(s>0&&s%15===0)cbub(['Sterk zo!','Mooi, blijf ademen!','Goed bezig!','Nog even volhouden!'][s/15%4])}else if(c.wb&&s===c.wb)cbub('Zo lang als je record! Nog even...');else if(c.wb&&s===c.wb+1)cbub('Nieuw record! Ga door!');else if(s>0&&s%15===0)cbub(['Sterk zo!','Benen van staal!','Denk aan de piste!','Nog even volhouden!'][s/15%4])}}}
 function chalEnd(ok){clearInterval(ct);const c=chOf(act);$('cstop').hidden=true;$('cclose').hidden=false;
 if(cm==='pl'){if(ok){c.pl++;c.pd=today();saveCh();$('cnum').textContent='Gelukt!';$('cnum').style.fontSize='min(18vw,84px)';cbub('Topper! Morgen 5 seconden langer.');beep(880,200);setTimeout(()=>beep(1320,300),220);confetti('cconf')}else{cbub('Bijna! Morgen gewoon opnieuw proberen.')}}
-else if(cm==='in1'||cm==='in2'){const s=cStart?Math.floor((performance.now()-cStart)/1000):0;if(cm==='in1'){inRes[0]=s;if(s>c.wb){c.wb=s;saveCh()}$('csub').textContent=`${s} seconden. Goed gedaan!`;cbub('Top! Even uitschudden, dan de plank.');$('cclose').textContent='Volgende: plank';inNext='in2'}else{inRes[1]=s;const sc=inRes[0]+inRes[1],st=sc<50?1:sc<100?2:3;c.plan={s:weekStart(),o:st-1};c.free=false;saveCh();$('cnum').textContent=`Week ${st}`;$('cnum').style.fontSize='min(18vw,84px)';$('csub').textContent=`Muurzit ${inRes[0]} sec + plank ${s} sec. Je 8-wekenplan begint in week ${st}.`;cbub(st===1?'Mooi begin! We bouwen het rustig op.':st===2?'Goede basis! Je slaat week 1 over.':'Sterk! Je start in week 3.');confetti('cconf');inNext=null;renderPlan()}}
+else if(cm==='in1'||cm==='in2'){const s=cStart?Math.floor((performance.now()-cStart)/1000):0;if(cm==='in1'){inRes[0]=s;if(s>c.wb){c.wb=s;saveCh()}$('csub').textContent=`${s} seconden. Goed gedaan!`;cbub('Top! Even uitschudden, dan de plank.');$('cclose').textContent='Volgende: plank';inNext='in2'}else{inRes[1]=s;const sc=inRes[0]+inRes[1],st=sc<50?1:sc<100?2:3;c.plan={s:weekStart(),o:st-1};c.free=false;saveCh();$('cnum').textContent=`Week ${st}`;$('cpic').hidden=true;$('ctip').hidden=true;$('chal').classList.remove('withpic');$('cnum').style.fontSize='min(18vw,84px)';$('csub').textContent=`Muurzit ${inRes[0]} sec + plank ${s} sec. Je 8-wekenplan begint in week ${st}.`;cbub(st===1?'Mooi begin! We bouwen het rustig op.':st===2?'Goede basis! Je slaat week 1 over.':'Sterk! Je start in week 3.');confetti('cconf');inNext=null;renderPlan()}}
 else if(cStart){const s=Math.floor((performance.now()-cStart)/1000);if(s>c.wb){c.wb=s;saveCh();$('csub').textContent=`Nieuw record: ${s} sec!`;cbub('Nieuw record! Proost!');beep(880,200);setTimeout(()=>beep(1320,300),220);confetti('cconf')}else{$('csub').textContent=`${s} sec. Record: ${c.wb} sec.`;cbub('Goed gedaan! Volgende keer pak je het record.')}}
 renderChal()}
 $('plgo').addEventListener('click',()=>chalOpen('pl'));$('wbgo').addEventListener('click',()=>chalOpen('wb'));
