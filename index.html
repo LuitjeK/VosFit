@@ -288,14 +288,40 @@ tr.me td{background:light-dark(#fff2e8,#2a2f45)}
     <h2>Uitdagingen</h2>
     <p style="margin:0">Kleine wedstrijdjes voor tussendoor. Je doet ze als <b id="chwho"></b>. Wie wordt de sterkste vos van de familie?</p>
   </section>
+<style>
+#famsec .fx{display:grid;gap:10px}
+#famsec .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#famsec button.big{min-height:56px;border-radius:16px;font:600 18px Fredoka,sans-serif;background:var(--fox);color:#fff}
+#famsec button.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
+#famsec input{font:inherit;font-size:17px;min-height:48px;border-radius:12px;border:2px solid var(--line);padding:0 12px;background:var(--bg);color:var(--ink);width:100%}
+#famsec label{font-weight:800;font-size:14px;display:grid;gap:4px}
+.vcol{display:flex;gap:8px}.vcol button{flex:1;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px}.vcol button[aria-pressed=true]{border-color:var(--fox);background:light-dark(#fff2e8,#3a2a22)}
+.vdot{width:16px;height:16px;border-radius:50%;display:inline-block;border:2px solid #1b2a4a33}
+.famhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.code{font:700 22px Fredoka,sans-serif;letter-spacing:.06em;background:var(--bg);border-radius:12px;padding:4px 12px}
+.goal{background:var(--bg);border-radius:16px;padding:12px}.goal b{font-family:Fredoka,sans-serif;font-size:18px}
+.gbar{height:14px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}.gbar i{display:block;height:100%;background:linear-gradient(90deg,#ee6a1f,#d8324f);border-radius:99px}
+.dare{display:flex;align-items:center;gap:10px;background:light-dark(#fff2e8,#3a2a22);border:2px solid var(--fox);border-radius:16px;padding:10px 12px}.dare span{flex:1;font-weight:800}.dare button{min-height:44px;border-radius:12px;background:var(--fox);color:#fff;font-weight:800;padding:0 14px}
+#fboard td button{min-height:36px;border-radius:10px;background:transparent;border:2px solid var(--line);color:var(--ink);font-weight:800;font-size:13px;padding:0 8px}
+.crown{width:18px;height:12px;vertical-align:0}
+#fboard td:first-child{white-space:nowrap}#fboard td,#fboard th{padding:8px 4px}
+#fmsg{margin:0;font-weight:700;color:var(--fox2)}
+#qrbox{background:#fff;padding:12px;border-radius:16px;justify-self:center}#qrbox[hidden]{display:none}
+.dpick{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+</style>
+  <section class="card" id="famsec">
+    <h2>Familie-uitdaging</h2>
+    <div class="fx" id="famin"></div>
+    <p id="fmsg" aria-live="polite"></p>
+  </section>
   <section class="cgrid">
     <div class="ch"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="fig" stroke="#1b2a4a"><line x1="6" y1="90" x2="94" y2="90" stroke-width="3" opacity=".35"/><line x1="27" y1="69" x2="54" y2="75"/><line x1="54" y1="75" x2="84" y2="85"/><line x1="27" y1="69" x2="27" y2="87"/><line x1="27" y1="87" x2="14" y2="87"/></g><circle cx="18" cy="64" r="7" fill="#1b2a4a"/></svg>
       <div><h3>Plank-ladder</h3><div class="big" id="plt"></div><p id="plp"></p><button id="plgo">Start plank</button></div></div>
     <div class="ch"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="fig" stroke="#1b2a4a"><line x1="27" y1="10" x2="27" y2="88"/><line x1="34" y1="38" x2="34" y2="62"/><line x1="34" y1="62" x2="58" y2="62"/><line x1="58" y1="62" x2="58" y2="87"/><line x1="34" y1="44" x2="52" y2="58"/></g><circle cx="34" cy="28" r="7" fill="#1b2a4a"/></svg>
       <div><h3>Muurzit-record</h3><div class="big" id="wbt"></div><p id="wbp"></p><button id="wbgo">Start muurzit</button></div></div>
   </section>
-  <section class="card">
-    <h2>Scorebord familie</h2>
+  <section class="card" id="localscore">
+    <h2>Scorebord op deze telefoon</h2>
     <table><thead><tr><th>Naam</th><th>Deze week</th><th>Totaal</th><th>Plank</th><th>Muurzit</th></tr></thead><tbody id="score"></tbody></table>
   </section>
 </main>
@@ -652,10 +678,10 @@ const sk=streakOf(act),yd=M.some(x=>{const d=new Date(x.t),y=new Date();y.setDat
 $('wk').textContent=(n===0?'Nog geen training. Doel: 3 per week.':n>=3?`${n} trainingen. Doel gehaald!`:`${n} van de 3 trainingen.`)+(td?' Vandaag al getraind, morgen rust!':yd?' Gisteren getraind? Vandaag is een prima rustdag.':'');
 $('wstreak').innerHTML=sk?`<svg class="flame" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 C24 12 32 15 31 25 C30 33 25 37 20 37 C14 37 9 33 9 26 C9 20 13 17 14 11 C17 15 17 18 19 20 C20 14 18 9 20 4Z" fill="#ee6a1f"/><path d="M20 20 C23 24 26 27 25 31 C24 35 22 36 20 36 C17 36 15 34 15 31 C15 28 18 26 18 23 C19 25 20 26 20 27 Z" fill="#ffd34d"/></svg><b>${sk} ${sk===1?'week':'weken'} op rij</b>`:'';renderPlan();
 $('dots').innerHTML=[0,1,2].map(i=>`<i class="${i<n?'on':''}"></i>`).join('');
-renderWho();renderFox();renderMap();renderChal();renderBadges();$('log').innerHTML=M.length?M.slice(0,15).map(x=>{const d=new Date(x.t);return `<li><span><b>${esc(d.toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'}))}</b><br><small>${esc(x.lvl)} · ${esc(x.min)} min</small></span><button aria-label="Verwijderen" data-id="${esc(x.id)}">×</button></li>`}).join(''):'<li><small>Hier verschijnen je trainingen.</small></li>'}
+renderWho();renderFox();renderMap();renderChal();renderBadges();renderFam();$('log').innerHTML=M.length?M.slice(0,15).map(x=>{const d=new Date(x.t);return `<li><span><b>${esc(d.toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'}))}</b><br><small>${esc(x.lvl)} · ${esc(x.min)} min</small></span><button aria-label="Verwijderen" data-id="${esc(x.id)}">×</button></li>`}).join(''):'<li><small>Hier verschijnen je trainingen.</small></li>'}
 $('log').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;const id=b.dataset.id;log=log.filter(x=>x.id!==id);saveLocal();renderLog();if(db&&uid)db.doc(`data/users/${uid}/${id}`).delete().catch(()=>{})});
 
-function addLog(min){const x={id:'t'+Date.now(),t:Date.now(),lvl:cfg().n,min,p:act,pn:actName()};log.push(x);saveLocal();renderLog();
+function addLog(min){const x={id:'t'+Date.now(),t:Date.now(),lvl:cfg().n,min,p:act,pn:actName()};log.push(x);saveLocal();renderLog();famPush(act,{kind:'training',value:min,t:x.t,cid:x.id});
 if(db&&uid)db.doc(`data/users/${uid}/${x.id}`).set({t:x.t,lvl:x.lvl,min:x.min,p:x.p,pn:x.pn}).catch(()=>{})}
 
 const ITEMS=[{id:'bril',n:'Skibril',at:1},{id:'sjaal',n:'Rode sjaal',at:3},{id:'muts',n:'Muts met pompon',at:5},{id:'ski',n:"Eigen ski's",at:8},{id:'choco',n:'Warme choco',at:12},{id:'medaille',n:'Medaille',at:16},{id:'goud',n:'Gouden skibril',at:20}];
@@ -759,9 +785,9 @@ if(cm==='pl'){const left=Math.ceil(plTarget(c.pl)-el);$('cnum').textContent=Math
 if(left<=0)chalEnd(true)}
 else{const s=Math.floor(el);$('cnum').textContent=s;if(s!==lastCs){lastCs=s;if(cm!=='wb'){if(s>0&&s%15===0)cbub(['Sterk zo!','Mooi, blijf ademen!','Goed bezig!','Nog even volhouden!'][s/15%4])}else if(c.wb&&s===c.wb)cbub('Zo lang als je record! Nog even...');else if(c.wb&&s===c.wb+1)cbub('Nieuw record! Ga door!');else if(s>0&&s%15===0)cbub(['Sterk zo!','Benen van staal!','Denk aan de piste!','Nog even volhouden!'][s/15%4])}}}
 function chalEnd(ok){clearInterval(ct);const c=chOf(act);$('cstop').hidden=true;$('cclose').hidden=false;
-if(cm==='pl'){if(ok){c.pl++;c.pd=today();saveCh();$('cnum').textContent='Gelukt!';$('cnum').style.fontSize='min(18vw,84px)';cbub('Topper! Morgen 5 seconden langer.');beep(880,200);setTimeout(()=>beep(1320,300),220);confetti('cconf')}else{cbub('Bijna! Morgen gewoon opnieuw proberen.')}}
-else if(cm==='in1'||cm==='in2'){const s=cStart?Math.floor((performance.now()-cStart)/1000):0;if(cm==='in1'){inRes[0]=s;if(s>c.wb){c.wb=s;saveCh()}$('csub').textContent=`${s} seconden. Goed gedaan!`;cbub('Top! Even uitschudden, dan de plank.');$('cclose').textContent='Volgende: plank';inNext='in2'}else{inRes[1]=s;const sc=inRes[0]+inRes[1],st=sc<50?1:sc<100?2:3;c.plan={s:weekStart(),o:st-1};c.free=false;saveCh();$('cnum').textContent=`Week ${st}`;$('cpic').hidden=true;$('ctip').hidden=true;$('chal').classList.remove('withpic');$('cnum').style.fontSize='min(18vw,84px)';$('csub').textContent=`Muurzit ${inRes[0]} sec + plank ${s} sec. Je 8-wekenplan begint in week ${st}.`;cbub(st===1?'Mooi begin! We bouwen het rustig op.':st===2?'Goede basis! Je slaat week 1 over.':'Sterk! Je start in week 3.');confetti('cconf');inNext=null;renderPlan()}}
-else if(cStart){const s=Math.floor((performance.now()-cStart)/1000);if(s>c.wb){c.wb=s;saveCh();$('csub').textContent=`Nieuw record: ${s} sec!`;cbub('Nieuw record! Proost!');beep(880,200);setTimeout(()=>beep(1320,300),220);confetti('cconf')}else{$('csub').textContent=`${s} sec. Record: ${c.wb} sec.`;cbub('Goed gedaan! Volgende keer pak je het record.')}}
+if(cm==='pl'){if(ok){c.pl++;c.pd=today();saveCh();famPush(act,{kind:'plank',value:c.pl,cid:'pl'+c.pl});$('cnum').textContent='Gelukt!';$('cnum').style.fontSize='min(18vw,84px)';cbub('Topper! Morgen 5 seconden langer.');beep(880,200);setTimeout(()=>beep(1320,300),220);confetti('cconf')}else{cbub('Bijna! Morgen gewoon opnieuw proberen.')}}
+else if(cm==='in1'||cm==='in2'){const s=cStart?Math.floor((performance.now()-cStart)/1000):0;if(cm==='in1'){inRes[0]=s;if(s>0)famPush(act,{kind:'muurzit',value:s,cid:'wb'+Date.now()});if(s>c.wb){c.wb=s;saveCh()}$('csub').textContent=`${s} seconden. Goed gedaan!`;cbub('Top! Even uitschudden, dan de plank.');$('cclose').textContent='Volgende: plank';inNext='in2'}else{inRes[1]=s;const sc=inRes[0]+inRes[1],st=sc<50?1:sc<100?2:3;c.plan={s:weekStart(),o:st-1};c.free=false;saveCh();$('cnum').textContent=`Week ${st}`;$('cpic').hidden=true;$('ctip').hidden=true;$('chal').classList.remove('withpic');$('cnum').style.fontSize='min(18vw,84px)';$('csub').textContent=`Muurzit ${inRes[0]} sec + plank ${s} sec. Je 8-wekenplan begint in week ${st}.`;cbub(st===1?'Mooi begin! We bouwen het rustig op.':st===2?'Goede basis! Je slaat week 1 over.':'Sterk! Je start in week 3.');confetti('cconf');inNext=null;renderPlan()}}
+else if(cStart){const s=Math.floor((performance.now()-cStart)/1000);if(s>0)famPush(act,{kind:'muurzit',value:s,cid:'wb'+Date.now()});if(s>c.wb){c.wb=s;saveCh();$('csub').textContent=`Nieuw record: ${s} sec!`;cbub('Nieuw record! Proost!');beep(880,200);setTimeout(()=>beep(1320,300),220);confetti('cconf')}else{$('csub').textContent=`${s} sec. Record: ${c.wb} sec.`;cbub('Goed gedaan! Volgende keer pak je het record.')}}
 renderChal()}
 $('plgo').addEventListener('click',()=>chalOpen('pl'));$('wbgo').addEventListener('click',()=>chalOpen('wb'));
 $('cstop').addEventListener('click',()=>{if(!cStart){clearInterval(ct);$('chal').hidden=true;document.documentElement.style.overflow='';return}chalEnd(false)});
@@ -809,11 +835,71 @@ document.querySelectorAll('.okb').forEach(b=>{const on=dn.includes(SKI[b.dataset
 $('badges').innerHTML=LVS.map((L,lv)=>{const all=SKI.filter(d=>d.lv===lv),k=all.filter(d=>dn.includes(d.n)).length,got=k===all.length;
 return `<div class="bdg ${got?'got':''}"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="${got?L[2]:'none'}" stroke="${L[2]}" stroke-width="3" ${got?'':'stroke-dasharray="4 4"'}/>${got?'<path d="M12 21l5 5 11-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>':`<text x="20" y="25" text-anchor="middle" font-size="13" font-weight="800" fill="${L[2]}">${k}/${all.length}</text>`}</svg><b>${L[1].replace(' piste','')}</b></div>`}).join('')}
 $('piste').addEventListener('click',e=>{const b=e.target.closest('.okb');if(!b)return;const d=SKI[b.dataset.ok],dn=skiDone(),i=dn.indexOf(d.n);
-if(i>=0)dn.splice(i,1);else{dn.push(d.n);const all=SKI.filter(x=>x.lv===d.lv);if(all.every(x=>dn.includes(x.n))){confetti('pconf');beep(880,200);setTimeout(()=>beep(1320,300),220)}}saveCh();renderBadges()});
+if(i>=0)dn.splice(i,1);else{dn.push(d.n);const all=SKI.filter(x=>x.lv===d.lv);if(all.every(x=>dn.includes(x.n))){famPush(act,{kind:'badge',value:d.lv,cid:'bd'+d.lv});confetti('pconf');beep(880,200);setTimeout(()=>beep(1320,300),220)}}saveCh();renderBadges()});
+
+// familie (online via Supabase)
+const SB='https://zkahlgufegdazeideggw.supabase.co',SBK='sb_publishable_Ev-c8AnkkCz6GPVqG68JtA_rHAu0R7B';
+async function rpc(fn,args){const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),12000);try{const r=await fetch(`${SB}/rest/v1/rpc/${fn}`,{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json'},body:JSON.stringify(args),signal:ctl.signal});const j=await r.json().catch(()=>null);if(!r.ok){const e=new Error((j&&j.message)||'fout');e.http=r.status;throw e}return j}finally{clearTimeout(tm)}}
+const VCOL={rood:'#ee6a1f',sneeuw:'#ffffff',zilver:'#9aa6b8'};
+const famOf=id=>chOf(id).fam||null;
+let famView='start',famColor='rood',famBusy=false,lastBoard=null;
+try{lastBoard=JSON.parse(localStorage.getItem('vosfit-board')||'null')}catch(e){}
+const fmsg=t=>{$('fmsg').textContent=t||''};
+const errNl=e=>({code_onbekend:'Deze code bestaat niet. Controleer de letters.',familie_vol:'Deze familie is vol.',niet_herkend:'Je telefoon wordt niet meer herkend. Doe opnieuw mee met de code.',te_veel:'Even rustig aan, probeer het later nog eens.',geen_beheerder:'Alleen de maker van de familie kan dit.'})[e.message]||(e.name==='AbortError'||e instanceof TypeError?'Geen verbinding met de familie. Probeer het straks opnieuw.':'Er ging iets mis. Probeer het straks opnieuw.');
+// wachtrij
+let Q=[];try{Q=JSON.parse(localStorage.getItem('vosfit-q')||'[]')}catch(e){Q=[]}
+const saveQ=()=>{try{localStorage.setItem('vosfit-q',JSON.stringify(Q.slice(-2000)))}catch(e){}};
+function famPush(pid,item){if(!famOf(pid))return;Q.push({pid,item});saveQ();flushQ()}
+let flushing=false;
+async function flushQ(){if(flushing||!Q.length)return;flushing=true;try{const by={};Q.forEach(q=>(by[q.pid]=by[q.pid]||[]).push(q.item));
+for(const pid in by){const f=famOf(pid);if(!f){Q=Q.filter(q=>q.pid!==pid);continue}await rpc('post_results',{p_member:f.mid,p_secret:f.sec,p_items:by[pid]});Q=Q.filter(q=>q.pid!==pid);saveQ()}}catch(e){}finally{flushing=false}}
+function backfill(pid){const c=chOf(pid),items=mineOf(pid).map(x=>({kind:'training',value:Math.min(600,x.min|0),t:x.t,cid:x.id}));
+if(c.pl)items.push({kind:'plank',value:c.pl,cid:'pl'+c.pl});if(c.wb)items.push({kind:'muurzit',value:c.wb,cid:'wb'+c.wb});
+LVS.forEach((L,lv)=>{const all=SKI.filter(d=>d.lv===lv);if(all.length&&all.every(d=>(c.ski||[]).includes(d.n)))items.push({kind:'badge',value:lv,cid:'bd'+lv})});
+items.forEach(it=>Q.push({pid,item:it}));saveQ();return flushQ()}
+async function famRefresh(){const f=famOf(act);if(!f){renderFam();return}try{await flushQ();const b=await rpc('family_board',{p_member:f.mid,p_secret:f.sec});lastBoard={pid:act,b};try{localStorage.setItem('vosfit-board',JSON.stringify(lastBoard))}catch(e){}fmsg('')}catch(e){if(e.message==='niet_herkend'){delete chOf(act).fam;saveCh()}fmsg(errNl(e))}renderFam()}
+const urlCode=(()=>{try{const c=new URLSearchParams(location.search).get('code');return c?c.toUpperCase().slice(0,8):''}catch(e){return ''}})();
+function vcolPick(){return `<div class="vcol" id="vcol">${Object.entries(VCOL).map(([k,c])=>`<button type="button" data-c="${k}" aria-pressed="${k===famColor}"><span class="vdot" style="background:${c}"></span>${k==='rood'?'Rood':k==='sneeuw'?'Sneeuw':'Zilver'}</button>`).join('')}</div>`}
+function renderFam(){const box=$('famin');if(!box)return;const f=famOf(act);
+$('localscore').hidden=!!f;
+if(!f){if(famView==='make')box.innerHTML=`<p style="margin:0">Je maakt een familie als <b>${esc(actName())}</b>${actName()==='Ik'?' (pas je naam aan bij Thuis, Wie traint?)':''}. Daarna krijg je een code om te delen.</p><label>Naam van de familie<input id="fname" maxlength="40" value="${esc(actName()==='Ik'?'Onze familie':'Familie '+actName())}"></label><b style="font-size:14px">Jouw vos</b>${vcolPick()}<button class="big" id="fmake">Maak familie</button><button class="big ghost" data-fv="start">Terug</button>`;
+else if(famView==='join')box.innerHTML=`<p style="margin:0">Je doet mee als <b>${esc(actName())}</b>${actName()==='Ik'?' (pas je naam aan bij Thuis, Wie traint?)':''}. Vraag de code aan wie de familie heeft gemaakt.</p><label>Familiecode<input id="fcode" maxlength="8" placeholder="VOS-…" autocapitalize="characters" value="${esc(urlCode)}"></label><b style="font-size:14px">Jouw vos</b>${vcolPick()}<button class="big" id="fjoin">Doe mee</button><button class="big ghost" data-fv="start">Terug</button>`;
+else box.innerHTML=`<p style="margin:0">Daag opa, oma, ooms, tantes en neven uit. Iedereen traint op zijn eigen telefoon en jullie zien elkaars scores. Geen e-mail of wachtwoord nodig.</p><div class="row2"><button class="big" data-fv="make">Maak een familie</button><button class="big ghost" data-fv="join">Doe mee met code</button></div>`;return}
+const b=lastBoard&&lastBoard.pid===act?lastBoard.b:null;
+if(!b){box.innerHTML=`<div class="famhead"><b style="font-family:Fredoka,sans-serif;font-size:20px">${esc(f.family)}</b><span class="code">${esc(f.code)}</span></div><p style="margin:0;color:var(--soft)">Scores worden geladen…</p>`;return}
+const M=b.members||[],top=Math.max(0,...M.map(m=>m.week)),until=new Date(b.goal_until+'T12:00:00'),days=Math.max(0,Math.ceil((until-new Date())/864e5)),gp=Math.min(100,Math.round(b.goal_done/b.goal_target*100));
+const wk=M.filter(m=>m.week===top&&top>0).map(m=>esc(m.name)).join(' en ');
+box.innerHTML=`<div class="famhead"><b style="font-family:Fredoka,sans-serif;font-size:20px">${esc(b.family)}</b><span class="code" title="Familiecode">${esc(b.code)}</span></div>
+<div class="row2"><button class="big" id="fshare">Deel de code</button><button class="big ghost" id="fqr">QR-code</button></div><div id="qrbox" hidden></div>
+${(b.dares||[]).map(d=>`<div class="dare"><span>${esc(d.from)} daagt je uit: ${d.kind==='plank'?'plank-ladder':d.kind==='muurzit'?'muurzit-record':'een training'}!</span><button data-dare="${d.id}" data-k="${esc(d.kind)}">Doe het nu</button></div>`).join('')}
+<div class="goal"><b>Samen naar de piste</b><div>${b.goal_done} van ${b.goal_target} trainingen samen${days?` · nog ${days} dagen`:''}</div><div class="gbar"><i style="width:${gp}%"></i></div>${gp>=100?'<div style="margin-top:6px;font-weight:800">Gehaald! Iedereen is een gouden pistevos.</div>':''}</div>
+<div class="goal"><b>Weekduel</b><div>${top?`${wk} ${wk.includes(' en ')?'leiden':'leidt'} met ${top} ${top===1?'training':'trainingen'} deze week.`:'Nog niemand heeft deze week getraind. Wie begint?'} Maandag start een nieuw duel.</div></div>
+<div class="scroll"><table id="fboard"><thead><tr><th>Naam</th><th>Week</th><th>Totaal</th><th>Plank</th><th>Muurzit</th><th></th></tr></thead><tbody>${M.map(m=>`<tr class="${m.id===b.me?'me':''}"><td><span class="vdot" style="background:${VCOL[m.color]||VCOL.rood}"></span> ${esc(m.name)}${m.week===top&&top>0?' <svg class=\"crown\" viewBox=\"0 0 24 16\" aria-label=\"kroon\"><path d=\"M2 14 L4 4 L9 9 L12 2 L15 9 L20 4 L22 14Z\" fill=\"#e5a100\"/></svg>':''}</td><td>${m.week}</td><td>${m.total}</td><td>${m.plank||'-'}</td><td>${m.muurzit?m.muurzit+'s':'-'}</td><td>${m.id===b.me?'':`<button data-dto="${m.id}">Daag uit</button>`}</td></tr>`).join('')}</tbody></table></div>
+<div id="dpick" hidden></div>
+<details><summary style="font-weight:800;cursor:pointer">Beheer</summary><div class="fx" style="margin-top:10px">${b.owner?`<button class="big ghost" id="fnew">Nieuwe code maken</button>${M.filter(m=>m.id!==b.me).map(m=>`<button class="big ghost" data-frm="${m.id}">${esc(m.name)} verwijderen</button>`).join('')}`:''}<button class="big ghost" id="fleave" style="color:var(--berry)">Familie verlaten en mijn gegevens wissen</button></div></details>`}
+$('famin').addEventListener('click',async e=>{const t=e.target.closest('button');if(!t||famBusy)return;
+if(t.dataset.fv){famView=t.dataset.fv;fmsg('');renderFam();return}
+if(t.dataset.c){famColor=t.dataset.c;document.querySelectorAll('#vcol button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===famColor));return}
+const run=async fn=>{famBusy=true;t.disabled=true;try{await fn()}catch(err){fmsg(errNl(err))}finally{famBusy=false;t.disabled=false}};
+if(t.id==='fmake')return run(async()=>{const r=await rpc('create_family',{p_family:$('fname').value.trim()||'Familie',p_name:actName(),p_color:famColor});chOf(act).fam={code:r.code,family:r.family,mid:r.member_id,sec:r.secret};saveCh();famView='start';fmsg(`Gelukt! Jullie code is ${r.code}.`);await backfill(act);await famRefresh()});
+if(t.id==='fjoin')return run(async()=>{const r=await rpc('join_family',{p_code:$('fcode').value,p_name:actName(),p_color:famColor});chOf(act).fam={code:r.code,family:r.family,mid:r.member_id,sec:r.secret};saveCh();famView='start';fmsg(`Welkom bij ${r.family}!`);await backfill(act);await famRefresh()});
+const f=famOf(act);if(!f)return;
+if(t.id==='fshare'){const link=`${location.origin}${location.pathname}?code=${encodeURIComponent(f.code)}`,txt=`Doe mee met onze VosFit-familie! Open ${link} of vul code ${f.code} in bij Uitdagingen.`;try{if(navigator.share){await navigator.share({title:'VosFit familie',text:txt});return}}catch(x){}try{await navigator.clipboard.writeText(txt);fmsg('Gekopieerd! Plak het in WhatsApp.')}catch(x){fmsg(`Code: ${f.code}`)}return}
+if(t.id==='fqr'){const q=$('qrbox');if(!q.hidden){q.hidden=true;return}q.hidden=false;q.textContent='QR-code laden…';const link=`${location.origin}${location.pathname}?code=${encodeURIComponent(f.code)}`;
+const go=()=>{q.innerHTML='';new QRCode(q,{text:link,width:200,height:200,colorDark:'#1b2a4a',colorLight:'#ffffff'})};
+if(window.QRCode)go();else{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';s.onload=go;s.onerror=()=>{q.textContent=`Code: ${f.code}`};document.head.appendChild(s)}return}
+if(t.dataset.dare){const id=+t.dataset.dare,k=t.dataset.k;run(()=>rpc('close_dare',{p_member:f.mid,p_secret:f.sec,p_dare:id})).then(famRefresh);if(k==='plank')chalOpen('pl');else if(k==='muurzit')chalOpen('wb');else{show('thuis')}return}
+if(t.dataset.dto){const p=$('dpick'),nm=t.closest('tr').querySelector('td').textContent.trim();p.hidden=false;p.innerHTML=`<div class="goal"><b>${esc(nm)} uitdagen voor:</b><div class="dpick">${[['muurzit','Muurzit'],['plank','Plank-ladder'],['training','Een training']].map(([k,l])=>`<button class="big ghost" style="flex:1" data-dk="${k}" data-to="${t.dataset.dto}">${l}</button>`).join('')}</div></div>`;return}
+if(t.dataset.dk)return run(async()=>{await rpc('send_dare',{p_member:f.mid,p_secret:f.sec,p_to:t.dataset.to,p_kind:t.dataset.dk});$('dpick').hidden=true;fmsg('Uitdaging verstuurd! Die ziet het de volgende keer dat de app opent.')});
+if(t.id==='fnew')return run(async()=>{const c=await rpc('new_code',{p_member:f.mid,p_secret:f.sec});f.code=c;saveCh();fmsg(`Nieuwe code: ${c}. De oude werkt niet meer om mee te doen.`);await famRefresh()});
+if(t.dataset.frm){if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent='Zeker weten? Tik nog een keer';return}return run(async()=>{await rpc('remove_member',{p_member:f.mid,p_secret:f.sec,p_target:t.dataset.frm});await famRefresh()})}
+if(t.id==='fleave'){if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent='Zeker weten? Je scores worden gewist. Tik nog een keer';return}return run(async()=>{await rpc('remove_member',{p_member:f.mid,p_secret:f.sec,p_target:f.mid});delete chOf(act).fam;saveCh();Q=Q.filter(q=>q.pid!==act);saveQ();lastBoard=null;fmsg('Je bent uit de familie en je gegevens zijn gewist.');renderFam()})}
+});
+addEventListener('online',flushQ);
 
 // tabs
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show(b.dataset.v)});
-function show(v){document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));['thuis','vos','chal','piste'].forEach(k=>$('v-'+k).hidden=v!==k);document.querySelector('header').classList.toggle('compact',v!=='thuis');scrollTo({top:0})}
+function show(v){document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));['thuis','vos','chal','piste'].forEach(k=>$('v-'+k).hidden=v!==k);if(v==='chal')famRefresh();document.querySelector('header').classList.toggle('compact',v!=='thuis');scrollTo({top:0})}
 
 // audio
 let ac=null;
@@ -849,7 +935,7 @@ document.addEventListener('keydown',e=>{if($('play').hidden)return;if(e.key==='A
 
 function snow(id,n,h){const el=$(id);if(!el||RM)return;el.innerHTML=Array.from({length:n},()=>{const z=2+Math.random()*4;return `<i style="left:${(Math.random()*100).toFixed(1)}%;width:${z.toFixed(1)}px;height:${z.toFixed(1)}px;opacity:${(.5+Math.random()*.5).toFixed(2)};--dx:${(Math.random()*60-30).toFixed(0)}px;--fy:${h}px;animation-duration:${(5+Math.random()*9).toFixed(1)}s;animation-delay:-${(Math.random()*14).toFixed(1)}s"></i>`}).join('')}
 snow('flakes',45,340);snow('pflakes',40,1000);snow('dflakes',40,1000);snow('iflakes',25,260);
-renderRests();renderList();renderLog();requestAnimationFrame(anim);
+renderRests();renderList();renderLog();flushQ();if(urlCode){famView='join';show('chal')}requestAnimationFrame(anim);
 
 // db: logboek bewaren per persoon
 (async()=>{try{if(!window.claude?.use)return;const d=await claude.use('db'),u=await claude.use('user');if(!d||!u)return;const id=await u.id();if(!id)return;db=d;uid=id;

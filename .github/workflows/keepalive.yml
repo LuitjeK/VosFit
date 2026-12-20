@@ -1,0 +1,15 @@
+# Houdt de gratis Supabase-database van VosFit wakker (Supabase pauzeert na een week stilte).
+name: Supabase wakker houden
+on:
+  schedule:
+    - cron: "17 7 */3 * *"   # elke 3 dagen
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping VosFit-database
+        run: |
+          curl -sf -X POST "https://zkahlgufegdazeideggw.supabase.co/rest/v1/rpc/keepalive" \
+            -H "apikey: sb_publishable_Ev-c8AnkkCz6GPVqG68JtA_rHAu0R7B" \
+            -H "Content-Type: application/json" -d '{}'
