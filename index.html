@@ -10,6 +10,16 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="VosFit">
 <title>VosFit</title>
+<meta name="description" content="Word fit voor de wintersport met je eigen vosje: korte thuistrainingen en oefeningen voor op de piste. Gratis, zonder account.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VosFit">
+<meta property="og:title" content="VosFit – train mee voor de wintersport">
+<meta property="og:description" content="Korte thuistrainingen en oefeningen voor op de piste, met je eigen vosje. Gratis, zonder account.">
+<meta property="og:url" content="https://luitjek.github.io/VosFit/">
+<meta property="og:image" content="https://luitjek.github.io/VosFit/icon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:locale" content="nl_NL">
 <meta name="claude:search" content="VosFit is een vrolijke trainingsapp om thuis met eigen lichaamsgewicht fit te worden voor de wintersport. Je kiest een tempo, start een training met timer, bewegende poppetjes en uitleg per oefening, en houdt een logboek bij. Een vosje met een praatwolkje moedigt je aan. Installeerbaar als app, met back-up, gezinsprofielen, uitdagingen zoals plank-ladder en muurzit-record, en een pistekaart en verdient bij elke training iets nieuws, zoals een muts of ski's. Warme après-ski-sfeer met een vosje als mascotte, oranje en sneeuwwit. Lijkt op een interval- of HIIT-timer voor skiërs, met ook oefeningen op de piste van gevorderd tot expert.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
@@ -320,6 +330,44 @@ tr.me td{background:light-dark(#fff2e8,#2a2f45)}
 #backup button.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
 #bkmsg{margin:8px 0 0;font-weight:700;color:var(--fox2)}
 </style>
+<style>
+#sharesec .fx{display:grid;gap:10px;margin-top:12px}
+#sharesec .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#sharesec button.big{min-height:56px;border-radius:16px;font:600 18px Fredoka,sans-serif;background:var(--fox);color:#fff;padding:0 12px}
+#sharesec button.big.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+#sharesec button.wa{background:#1f9d55}
+#sharesec .say{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:16px;padding:10px 12px;margin:0}
+#sharesec .say svg{width:44px;height:44px;flex:none}
+#shqr{display:flex;justify-content:center;padding:12px;background:#fff;border-radius:16px}
+#shqr[hidden]{display:none}
+#shmsg{margin:0;font-weight:700;color:var(--fox2)}
+#instsec ol{margin:6px 0 0;padding-left:22px}#instsec li{margin:4px 0}
+#instsec .os{background:var(--bg);border-radius:16px;padding:12px;margin-top:10px}
+#instsec .os h3{font-size:19px}
+#instsec .done{background:var(--bg);border-radius:16px;padding:12px;margin:0;font-weight:700}
+#instgo{min-height:56px;border-radius:16px;font:600 18px Fredoka,sans-serif;background:var(--fox);color:#fff;padding:0 16px;width:100%;margin-top:10px}
+</style>
+  <details class="card fold" id="sharesec">
+    <summary><h2>Deel VosFit</h2></summary>
+    <p class="say"><svg class="vos" viewBox="0 0 40 40" aria-hidden="true"></svg><span id="shsay"></span></p>
+    <p style="margin:10px 0 0;color:var(--soft)">Stuur de app naar vrienden, collega's of je voetbalteam. Ze krijgen hun eigen VosFit, zonder account. Ze zien niets van jouw trainingen of je familie.</p>
+    <div class="fx">
+      <button class="big wa" id="shwa">Deel via WhatsApp</button>
+      <div class="row2"><button class="big ghost" id="shany">Andere app</button><button class="big ghost" id="shqrb" aria-expanded="false">QR-code</button></div>
+      <div id="shqr" hidden></div>
+      <p id="shmsg" aria-live="polite"></p>
+    </div>
+  </details>
+  <details class="card fold" id="instsec">
+    <summary><h2>Zet VosFit op je beginscherm</h2></summary>
+    <p class="done" id="instdone" hidden>Top, je gebruikt VosFit al als app vanaf je beginscherm.</p>
+    <div id="insthow">
+      <p style="margin:0;color:var(--soft)">Dan open je VosFit met één tik, net als een gewone app. Hij werkt dan ook zonder internet.</p>
+      <button id="instgo" hidden>Installeer VosFit nu</button>
+      <div class="os" id="inios"><h3>iPhone of iPad</h3><ol><li>Open deze pagina in <b>Safari</b>.</li><li>Tik op de <b>deelknop</b> (vierkantje met pijltje omhoog). Zie je hem niet? Tik eerst op de <b>drie puntjes</b> (•••).</li><li>Scroll omlaag en tik op <b>Zet op beginscherm</b>.</li><li>Tik rechtsboven op <b>Voeg toe</b>.</li></ol></div>
+      <div class="os" id="inand"><h3>Android</h3><ol><li>Open deze pagina in <b>Chrome</b>.</li><li>Tik rechtsboven op de <b>drie puntjes</b> (⋮).</li><li>Tik op <b>App installeren</b> of <b>Toevoegen aan startscherm</b>.</li><li>Tik op <b>Installeren</b>.</li></ol></div>
+    </div>
+  </details>
   <details class="card fold" id="backup">
     <summary><h2>Back-up</h2></summary>
     <p style="margin:0;color:var(--soft)">Je trainingen, profielen en records staan op dit apparaat. Maak af en toe een back-up: kopieer de code en stuur hem naar jezelf, bijvoorbeeld via WhatsApp of mail. Zo kun je alles terugzetten of overzetten naar een andere telefoon.</p>
@@ -1077,6 +1125,27 @@ let bkData=null;
 $('bkload').addEventListener('click',()=>{const t=$('bktext').value.trim();bkData=null;$('bkyes').hidden=true;
 try{if(!t.startsWith('VOSFIT1:'))throw 0;const o=JSON.parse(decodeURIComponent(escape(atob(t.slice(8)))));if(!o||typeof o.k!=='object')throw 0;bkData=o.k;$('bkyes').hidden=false;bkMsg(`Back-up van ${o.d||'onbekende datum'} gevonden. Dit vervangt alles op dit apparaat.`)}catch(e){bkMsg('Dit lijkt geen VosFit back-up. Plak de hele code.')}});
 $('bkyes').addEventListener('click',()=>{if(!bkData)return;try{Object.keys(bkKeys()).forEach(k=>localStorage.removeItem(k));Object.entries(bkData).forEach(([k,v])=>{if(/^(vosfit|skiklaar)/.test(k)&&typeof v==='string')localStorage.setItem(k,v)});bkMsg('Teruggezet! De app laadt opnieuw.');setTimeout(()=>location.reload(),900)}catch(e){bkMsg('Terugzetten lukte niet op dit apparaat.')}});
+// deel VosFit (zonder gezinscode)
+function qrInto(el,text,fail){const go=()=>{el.innerHTML='';new QRCode(el,{text,width:200,height:200,colorDark:'#1b2a4a',colorLight:'#ffffff'})};
+if(window.QRCode)return go();const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';s.onload=go;s.onerror=()=>{el.textContent=fail};document.head.appendChild(s)}
+const appLink=()=>location.origin+location.pathname.replace(/index\.html$/,'');
+const shareTxt=()=>{const f=foxOf(),nm=f.n||FOXES[f.k].n;return `${nm} zoekt een trainingsmaatje voor de wintersport! 🦊⛷️\n\nTrain mee met VosFit: korte thuistrainingen en oefeningen voor op de piste. Gratis en zonder account.\n${appLink()}\n\nTip: zet hem op je beginscherm.\niPhone: Safari › deelknop › Zet op beginscherm\nAndroid: Chrome › ⋮ › App installeren`};
+const shMsg=t=>{$('shmsg').textContent=t};
+function renderShare(){const f=foxOf(),nm=esc(f.n||FOXES[f.k].n);$('shsay').innerHTML=`<b>${nm}:</b> Wie neem jij mee naar de piste? Hoe meer vossen, hoe meer pret!`;const v=document.querySelector('#sharesec .say svg');if(v)v.innerHTML=foxInner()}
+$('sharesec').addEventListener('toggle',()=>{if($('sharesec').open)renderShare()});
+$('shwa').addEventListener('click',()=>{window.open('https://wa.me/?text='+encodeURIComponent(shareTxt()),'_blank','noopener');shMsg('WhatsApp wordt geopend. Kies wie je het wilt sturen.')});
+$('shany').addEventListener('click',async()=>{const t=shareTxt();try{if(navigator.share){await navigator.share({title:'VosFit',text:t});return}}catch(x){if(x&&x.name==='AbortError')return}
+try{await navigator.clipboard.writeText(t);shMsg('Gekopieerd! Plak het in een berichtje.')}catch(x){shMsg('Kopiëren lukt hier niet. Stuur dit adres: '+appLink())}});
+$('shqrb').addEventListener('click',()=>{const q=$('shqr'),b=$('shqrb');if(!q.hidden){q.hidden=true;b.setAttribute('aria-expanded','false');return}q.hidden=false;b.setAttribute('aria-expanded','true');q.textContent='QR-code laden…';qrInto(q,appLink(),appLink());shMsg('Laat de ander deze code scannen met de camera.')});
+// beginscherm-uitleg
+const isApp=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
+let instEv=null;
+function renderInst(){const app=isApp();$('instdone').hidden=!app;$('insthow').hidden=app;$('instgo').hidden=!instEv;
+const a=$('inios'),b=$('inand');if(/Android/.test(navigator.userAgent||'')&&b.previousElementSibling!==$('instgo'))$('instgo').after(b)}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;renderInst()});
+addEventListener('appinstalled',()=>{instEv=null;renderInst()});
+$('instgo').addEventListener('click',async()=>{if(!instEv)return;instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;renderInst()});
+renderInst();
 // installeerbaar (werkt op je eigen website, zoals GitHub Pages)
 try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 
@@ -1172,7 +1241,7 @@ ${missionHtml(b)}<div class="goal"><b>Samen naar de piste</b><div>${b.goal_done}
 <details class="goal"><summary>Weekbeker</summary>${lastCup.length?`<div class="cupline">${CUP}<span>Vorige week: <b>${lastCup.map(c=>esc(c.name)).join(' en ')}</b> met ${lastCup[0].n} ${b.scoring==='punten'?'punten':'trainingen'}</span></div>`:'<div>De eerste beker wordt maandag uitgereikt aan wie deze week het meest traint.</div>'}${Object.keys(cupN).length?`<div class="kastf">${M.filter(m=>cupN[m.id]).map(m=>`<span>${fx(m,'mfox')} ${esc(m.name)} ${CUP.repeat(Math.min(cupN[m.id],8))}</span>`).join('')}</div>`:''}</details>
 ${(b.duels||[]).length?`<details class="goal"><summary>Duels</summary>${b.duels.slice(0,6).map(d=>`<div class="duel">${duelTxt(d)}</div>`).join('')}</details>`:''}
 
-<details class="goal"><summary>Code delen en beheer</summary><div class="fx" style="margin-top:10px"><div class="row2"><button class="big" id="fshare">Deel de code</button><button class="big ghost" id="fqr">QR-code</button></div><div id="qrbox" hidden></div>${b.owner?`<button class="big ghost" id="fnew">Nieuwe code maken</button>${M.filter(m=>m.id!==b.me).map(m=>`<button class="big ghost" data-frm="${m.id}">${esc(m.name)} verwijderen</button>`).join('')}`:''}<button class="big ghost" id="fleave" style="color:var(--berry)">Familie verlaten en mijn gegevens wissen</button></div></details>`}
+<details class="goal"><summary>Familie uitnodigen en beheer</summary><div class="fx" style="margin-top:10px"><div class="row2"><p style="grid-column:1/-1;margin:0;color:var(--soft);font-size:14px">Alleen voor familie: met deze code komen ze op jullie scorebord. Voor anderen: Mijn vos › Deel VosFit.</p><button class="big" id="fshare">Nodig familie uit</button><button class="big ghost" id="fqr">QR-code</button></div><div id="qrbox" hidden></div>${b.owner?`<button class="big ghost" id="fnew">Nieuwe code maken</button>${M.filter(m=>m.id!==b.me).map(m=>`<button class="big ghost" data-frm="${m.id}">${esc(m.name)} verwijderen</button>`).join('')}`:''}<button class="big ghost" id="fleave" style="color:var(--berry)">Familie verlaten en mijn gegevens wissen</button></div></details>`}
 let pendDare=null;try{pendDare=JSON.parse(localStorage.getItem('vosfit-pdare')||'null')}catch(e){}
 const savePD=()=>{try{localStorage.setItem('vosfit-pdare',JSON.stringify(pendDare))}catch(e){}};
 async function dareDone(kind,value){if(!pendDare||pendDare.pid!==act||pendDare.kind!==kind)return;const f=famOf(act),d=pendDare;pendDare=null;savePD();if(!f)return;try{await flushQ();await rpc('close_dare',{p_member:f.mid,p_secret:f.sec,p_dare:d.id,p_value:value});famRefresh()}catch(e){}}
@@ -1188,8 +1257,7 @@ if(t.id==='fjoin')return run(async()=>{const r=await rpc('join_family',{p_code:$
 const f=famOf(act);if(!f)return;
 if(t.id==='fshare'){const link=`${location.origin}${location.pathname}?code=${encodeURIComponent(f.code)}`,txt=`Doe mee met onze VosFit-familie! Open ${link} of vul code ${f.code} in bij Uitdagingen.`;try{if(navigator.share){await navigator.share({title:'VosFit familie',text:txt});return}}catch(x){}try{await navigator.clipboard.writeText(txt);fmsg('Gekopieerd! Plak het in WhatsApp.')}catch(x){fmsg(`Code: ${f.code}`)}return}
 if(t.id==='fqr'){const q=$('qrbox');if(!q.hidden){q.hidden=true;return}q.hidden=false;q.textContent='QR-code laden…';const link=`${location.origin}${location.pathname}?code=${encodeURIComponent(f.code)}`;
-const go=()=>{q.innerHTML='';new QRCode(q,{text:link,width:200,height:200,colorDark:'#1b2a4a',colorLight:'#ffffff'})};
-if(window.QRCode)go();else{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';s.onload=go;s.onerror=()=>{q.textContent=`Code: ${f.code}`};document.head.appendChild(s)}return}
+qrInto(q,link,`Code: ${f.code}`);return}
 if(t.dataset.dare){$('dares').innerHTML='';$('chdot').hidden=true;const id=+t.dataset.dare,k=t.dataset.k;pendDare={id,kind:k,pid:act};savePD();if(k==='plank')chalOpen('pl');else if(k==='muurzit')chalOpen('wb');else{show('thuis');fmsg('Doe een training, dan telt hij voor de uitdaging.')}return}
 if(t.dataset.st){const k=t.dataset.st,rid=+t.dataset.r;if(t.getAttribute('aria-pressed')==='true')return;t.setAttribute('aria-pressed','true');t.classList.add('pop');return run(async()=>{await rpc('send_sticker',{p_member:f.mid,p_secret:f.sec,p_result:rid,p_kind:k});famRefresh()})}
 if(t.dataset.dto){const p=$('dpick'),nm=t.dataset.nm||'';p.hidden=false;p.innerHTML=`<div class="goal"><b>${esc(nm)} uitdagen voor:</b><div class="dpick">${[['muurzit','Muurzit'],['plank','Plank-ladder'],['training','Een training']].map(([k,l])=>`<button class="big ghost" style="flex:1" data-dk="${k}" data-to="${t.dataset.dto}">${l}</button>`).join('')}</div></div>`;return}
