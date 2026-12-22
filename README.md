@@ -17,4 +17,4 @@ Thuistraining en ski-oefeningen met je eigen vosje.
 Daarna heeft VosFit een eigen icoon en werkt hij ook zonder internet.
 
 ## Let op
-Alles wordt bewaard in de browser van het apparaat. Maak af en toe een back-up via **Mijn vos > Back-up**.
+Alles wordt bewaard in de browser van het apparaat. Maak af en toe een back-up via **Mijn vos > Instellingen > Back-up**.

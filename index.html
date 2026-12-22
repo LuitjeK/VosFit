@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ee6a1f">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -24,10 +24,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--sel:light-dark(#1b2a4a,#ee6a1f);--holdbg:light-dark(#1b2a4a,#5b7cc4);--bg:light-dark(#fbf6ef,#131d33);--card:light-dark(#ffffff,#1c2944);--ink:light-dark(#1b2440,#f3eee7);--soft:light-dark(#5d6379,#aab3c8);--fox:#ee6a1f;--fox2:#c9500f;--night:#1b2a4a;--berry:#d8324f;--line:light-dark(#eadfd2,#2c3b5c)}
+:root{color-scheme:light dark;--sel:light-dark(#1b2a4a,#ee6a1f);--holdbg:light-dark(#1b2a4a,#5b7cc4);--bg:light-dark(#fbf6ef,#131d33);--card:light-dark(#ffffff,#1c2944);--ink:light-dark(#1b2440,#f3eee7);--soft:light-dark(#5d6379,#aab3c8);--fox:#ee6a1f;--fox2:light-dark(#b8470b,#ff9a5c);--btn:#c9500f;--fs:1;--night:#1b2a4a;--berry:#d8324f;--line:light-dark(#eadfd2,#2c3b5c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:calc(16px*var(--fs))/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0}
 button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px}
 button:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
@@ -61,8 +61,8 @@ details.fold>summary h2{margin:0}
 details.fold>summary::after{content:"";width:10px;height:10px;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(45deg);margin:0 6px 4px 0;transition:transform .2s;opacity:.6;flex:none}
 details.fold[open]>summary::after{transform:rotate(-135deg);margin-bottom:-4px}
 details.fold[open]>summary{margin-bottom:12px}
-details.goal>summary{font-weight:800;cursor:pointer;font-family:Fredoka,sans-serif;font-size:18px}
-.morebtn{min-height:40px;margin-top:8px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:800;padding:0 14px}
+details.goal>summary{font-weight:800;cursor:pointer;font-family:Fredoka,sans-serif;font-size:calc(18px*var(--fs))}
+.morebtn{min-height:44px;margin-top:8px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:800;padding:0 14px}
 .stk .rx{border-style:dashed;color:var(--soft)}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -104,50 +104,49 @@ details.goal>summary{font-weight:800;cursor:pointer;font-family:Fredoka,sans-ser
   <svg class="hfox vos" viewBox="0 0 40 40" aria-hidden="true"><use href="#fox"/></svg>
 </header>
 
-<div class="wrap">
-  <nav role="tablist">
-    <button id="tab-thuis" role="tab" aria-selected="true" data-v="thuis">Thuis</button>
-    <button id="tab-piste" role="tab" aria-selected="false" data-v="piste">Piste</button>
-    <button id="tab-chal" role="tab" aria-selected="false" data-v="chal">Uitdagingen<span class="tdot" id="chdot" hidden aria-label="Je bent uitgedaagd"></span></button>
-    <button id="tab-vos" role="tab" aria-selected="false" data-v="vos">Mijn vos</button>
-  </nav>
-</div>
+<nav role="tablist" aria-label="Menu">
+  <span class="navfox" id="navfox" aria-hidden="true"><svg class="vos" viewBox="0 0 40 40"></svg><svg class="nsk" viewBox="0 0 40 40"><path class="paw" d="M27 27 Q33 25 34 18"/><path class="lat" d="M4 38 H33 Q37 38 38 34"/><g class="puf"><circle cx="3" cy="35" r="2"/><circle cx="-2" cy="32" r="1.5"/><circle cx="-4" cy="37" r="1.7"/></g></svg></span>
+  <button id="tab-thuis" role="tab" aria-selected="true" data-v="thuis"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M6 9.5V20h12V9.5"/></svg>Thuis</button>
+  <button id="tab-piste" role="tab" aria-selected="false" data-v="piste"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20 9 7l4 7 3-5 6 11Z"/></svg>Piste</button>
+  <button id="tab-chal" role="tab" aria-selected="false" data-v="chal"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0ZM12 14v4M8 20h8M7 6H4q0 4 3 4M17 6h3q0 4-3 4"/></svg>Duels<span class="tdot" id="chdot" hidden role="img" aria-label="Je bent uitgedaagd"></span></button>
+  <button id="tab-vos" role="tab" aria-selected="false" data-v="vos"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l5 4h6l5-4-1 9-7 8-7-8Z"/></svg>Mijn vos</button>
+</nav>
 
 <style>
 main{padding:22px 0 60px}
 section{margin-top:26px}
-h2{font-size:28px;margin-bottom:12px}
+h2{font-size:calc(22px*var(--fs));margin-bottom:10px}
 .card{background:var(--card);border-radius:20px;padding:18px;box-shadow:0 2px 0 var(--line)}
 .levels[hidden]{display:none!important}
 .levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .levels button{background:var(--bg);color:var(--ink);border:2px solid var(--line);padding:10px 6px;line-height:1.2}
-.levels button b{display:block;font-family:Fredoka,sans-serif;font-size:17px}
-.levels button small{color:var(--soft);font-size:13px}
-.levels button[aria-pressed=true]{border-color:var(--fox);background:var(--fox);color:#fff}
+.levels button b{display:block;font-family:Fredoka,sans-serif;font-size:calc(17px*var(--fs))}
+.levels button small{color:var(--soft);font-size:calc(14px*var(--fs))}
+.levels button[aria-pressed=true]{border-color:var(--fox);background:var(--btn);color:#fff}
 .levels button[aria-pressed=true] small{color:#fff}
 .pl{background:var(--bg);border-radius:16px;padding:14px;display:grid;gap:10px}
-.plh b{display:block;font-family:Fredoka,sans-serif;font-size:24px}.plh span{color:var(--soft);font-weight:700}
+.plh b{display:block;font-family:Fredoka,sans-serif;font-size:calc(24px*var(--fs))}.plh span{color:var(--soft);font-weight:700}
 .pdots{display:flex;gap:6px}.pdots i{flex:1;height:10px;border-radius:99px;background:var(--line)}.pdots i.on{background:var(--fox)}.pdots i.rw{outline:2px dashed var(--soft);outline-offset:1px}
-.prow{display:flex;gap:8px}.prow button,.ghost2{flex:1;min-height:40px;border-radius:12px;background:transparent;border:2px solid var(--line);color:var(--ink);font-weight:800}.prow button:disabled{opacity:.4}
-.intake b{font-family:Fredoka,sans-serif;font-size:21px}.intake span{color:var(--soft)}
-.go2{background:var(--fox);color:#fff;font-weight:800;font-size:17px;border-radius:14px}
-.linkb{background:none;border:0;color:var(--soft);text-decoration:underline;font-weight:700;min-height:36px;padding:0;margin-top:6px}
-.safe{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:light-dark(#fff4d6,#3a321c);color:var(--ink);font-size:14px;font-weight:600}
+.prow{display:flex;gap:8px}.prow button,.ghost2{flex:1;min-height:44px;border-radius:12px;background:transparent;border:2px solid var(--line);color:var(--ink);font-weight:800}.prow button:disabled{opacity:.4}
+.intake b{font-family:Fredoka,sans-serif;font-size:calc(21px*var(--fs))}.intake span{color:var(--soft)}
+.go2{background:var(--btn);color:#fff;font-weight:800;font-size:calc(17px*var(--fs));border-radius:14px}
+.linkb{background:none;border:0;color:var(--soft);text-decoration:underline;font-weight:700;min-height:44px;padding:0;margin-top:6px}
+.safe{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:light-dark(#fff4d6,#3a321c);color:var(--ink);font-size:calc(14px*var(--fs));font-weight:600}
 .safe::before{content:"Let op: ";font-weight:800}
 #play.warm{background:#d8324f}
 .restrow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px;font-weight:800}
-#rests{display:flex;gap:6px}#rests button{min-height:40px;min-width:52px;padding:0 10px;border-radius:12px;background:var(--bg);color:var(--ink);border:2px solid var(--line);font-weight:800}#rests button[aria-pressed=true]{background:var(--sel);border-color:var(--sel);color:#fff}
-.strip-h{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px}.strip-h b{font-family:Fredoka,sans-serif;font-size:18px}.strip-h small{color:var(--soft)}
+#rests{display:flex;gap:6px}#rests button{min-height:44px;min-width:52px;padding:0 10px;border-radius:12px;background:var(--bg);color:var(--ink);border:2px solid var(--line);font-weight:800}#rests button[aria-pressed=true]{background:var(--sel);border-color:var(--sel);color:#fff}
+.strip-h{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px}.strip-h b{font-family:Fredoka,sans-serif;font-size:calc(18px*var(--fs))}.strip-h small{color:var(--soft)}
 .strip{display:flex;gap:8px;overflow-x:auto;padding:8px 2px 6px;scroll-snap-type:x proximity}
-.strip button{flex:none;width:76px;display:grid;justify-items:center;gap:4px;padding:6px 4px;border-radius:14px;background:var(--bg);border:2px solid transparent;color:var(--ink);font-size:12px;font-weight:800;line-height:1.15;scroll-snap-align:start}
+.strip button{flex:none;width:76px;display:grid;justify-items:center;gap:4px;padding:6px 4px;border-radius:14px;background:var(--bg);border:2px solid transparent;color:var(--ink);font-size:calc(14px*var(--fs));font-weight:800;line-height:1.15;scroll-snap-align:start}
 .strip button[aria-pressed=true]{border-color:var(--fox)}
 .strip .pic{width:60px;aspect-ratio:1;overflow:hidden;border-radius:12px;background:radial-gradient(ellipse 80% 30% at 50% 100%,#fff 0 70%,transparent 72%),linear-gradient(#d9ecf9,#f4faff);color:#1b2a4a}
 .chips.ic{justify-content:flex-start;margin:6px 0}.chips.ic span{background:var(--line);color:var(--ink)}.chips.ic span.still{background:var(--holdbg);color:#fff}
 .exinfo{background:var(--bg);border-radius:14px;padding:12px 14px;margin-top:6px}
-.exinfo b{font-family:Fredoka,sans-serif;font-size:18px}.exinfo p{margin:4px 0 0;font-size:15px}.exinfo .how{font-weight:800}
-.go{width:100%;margin-top:14px;background:var(--berry);color:#fff;font-family:Fredoka,sans-serif;font-size:24px;font-weight:600;padding:16px;border-radius:18px;box-shadow:0 5px 0 #9e1f36}
+.exinfo b{font-family:Fredoka,sans-serif;font-size:calc(18px*var(--fs))}.exinfo p{margin:4px 0 0;font-size:calc(15px*var(--fs))}.exinfo .how{font-weight:800}
+.go{width:100%;margin-top:14px;background:var(--berry);color:#fff;font-family:Fredoka,sans-serif;font-size:calc(24px*var(--fs));font-weight:600;padding:16px;border-radius:18px;box-shadow:0 5px 0 #9e1f36}
 .go:active{transform:translateY(3px);box-shadow:0 2px 0 #9e1f36}
-.meta{margin:10px 0 0;text-align:center;color:var(--soft);font-size:14px}
+.meta{margin:10px 0 0;text-align:center;color:var(--soft);font-size:calc(14px*var(--fs))}
 .week{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .wfox{width:58px;flex:none}
 .wstreak{display:flex;align-items:center;gap:4px;margin-top:4px;font-weight:800;color:var(--fox2)}.wstreak .flame{width:24px}:root[data-theme=dark] .wstreak{color:#ff9a5c}
@@ -158,46 +157,43 @@ h2{font-size:28px;margin-bottom:12px}
 <main class="wrap" id="v-thuis">
 <style>
 .who{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 14px}
-.who b{font-family:Fredoka,sans-serif;font-size:17px;margin-right:4px}
-.who button{min-height:40px;padding:4px 14px;border-radius:999px;font-weight:800;background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.who b{font-family:Fredoka,sans-serif;font-size:calc(17px*var(--fs));margin-right:4px}
+.who button{min-height:44px;padding:4px 14px;border-radius:999px;font-weight:800;background:var(--card);color:var(--ink);border:2px solid var(--line)}
 .who button[aria-pressed=true]{background:var(--sel);border-color:var(--sel);color:#fff}
 .who .add{border-style:dashed;color:var(--soft)}
 .who [data-p='~']{border:0;background:none;text-decoration:underline;padding:4px 6px}
 #pform{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 14px}
 #pform[hidden]{display:none}
-#pform input{flex:1 1 160px;font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:2px solid var(--line);padding:0 12px;background:var(--card);color:var(--ink)}
+#pform input{flex:1 1 160px;font:inherit;font-size:calc(16px*var(--fs));min-height:44px;border-radius:12px;border:2px solid var(--line);padding:0 12px;background:var(--card);color:var(--ink)}
 #pform button{padding:0 14px;font-weight:800}
-#psave{background:var(--fox);color:#fff}#pdel{background:transparent;color:var(--berry)}#pcancel{background:transparent;color:var(--soft)}
+#psave{background:var(--btn);color:#fff}#pdel{background:transparent;color:var(--berry)}#pcancel{background:transparent;color:var(--soft)}
 </style>
-  <div class="who" id="who"></div>
+  <div class="who" id="who" role="group" aria-label="Wie traint?"></div>
   <form id="pform" hidden><input id="pnm" maxlength="20" placeholder="Naam" aria-label="Naam"><button id="psave" type="submit">Opslaan</button><button id="pdel" type="button">Verwijder</button><button id="pcancel" type="button">Annuleer</button></form>
   <div class="miss" id="miss" hidden></div>
-  <section class="card" style="margin-top:0">
-    <h2>Jouw training</h2>
-    <div id="goalbox"></div>
-    <div id="planbox"></div>
-    <div class="levels" id="levels"></div>
-    <button type="button" class="linkb" id="freetog" hidden></button>
-    <button type="button" class="welp" id="welptog" aria-pressed="false"></button>
-    <div class="restrow"><span>Rust tussendoor</span><div id="rests"></div></div>
+  <p class="tmsg fmsg" role="status" hidden></p>
+  <section class="card" id="traincard" style="margin-top:0">
+    <div class="thero"><svg class="vos" viewBox="0 0 40 40" aria-hidden="true"><use href="#fox"/></svg><div><h2 id="thi"></h2><p id="dur"></p></div></div>
     <button class="go" id="start">Start training</button>
-    <p class="meta" id="dur"></p>
+    <details class="trow" id="tplan" name="trow"><summary><span>8-wekenplan</span><em id="tplanv"></em></summary><div class="tin"><div id="planbox"></div><button type="button" class="linkb" id="freetog" hidden></button></div></details>
+    <details class="trow" id="ttempo" name="trow"><summary><span>Tempo</span><em id="ttempov"></em></summary><div class="tin"><div class="levels" id="levels"></div></div></details>
+    <details class="trow" id="trust" name="trow"><summary><span>Rust tussendoor</span><em id="trustv"></em></summary><div class="tin"><div id="rests"></div></div></details>
+    <details class="trow" id="tdoel" name="trow"><summary><span>Mijn doel</span><em id="tdoelv"></em></summary><div class="tin"><div id="goalbox"></div></div></details>
+    <button type="button" class="welp" id="welptog" aria-pressed="false"></button>
+    <details class="trow" id="toef" name="trow"><summary><span>Bekijk de oefeningen</span><em id="toefv"></em></summary><div class="tin"><p class="meta" style="text-align:left;margin:0">Tik op een oefening voor uitleg.</p><div class="strip scroll" id="strip"></div><div class="exinfo" id="exinfo" hidden aria-live="polite"></div></div></details>
     <p class="safe">Scherpe pijn of pijn in een gewricht? Stop die oefening. Spierpijn de dag erna is normaal. Plan tussen twee trainingen een rustdag.</p>
-    <div class="strip-h"><b>In deze training</b><small>Tik voor uitleg</small></div>
-    <div class="strip scroll" id="strip"></div>
-    <div class="exinfo" id="exinfo" hidden aria-live="polite"></div>
   </section>
 
   <section class="card week">
     <svg class="wfox vos" viewBox="0 0 40 40" aria-hidden="true"><use href="#fox"/></svg>
-    <div style="flex:1"><h3 style="font-size:22px">Deze week</h3><span id="wk" style="color:var(--soft)"></span><div class="wstreak" id="wstreak"></div></div>
+    <div style="flex:1"><h3 style="font-size:calc(22px*var(--fs))">Deze week</h3><span id="wk" style="color:var(--soft)"></span><div class="wstreak" id="wstreak"></div></div>
     <div class="dots" id="dots" aria-hidden="true"></div>
   </section>
   <section class="card" id="wkx"></section>
 
 
 <style>
-.group h3{font-size:20px;margin:22px 0 10px;color:var(--fox2)}
+.group h3{font-size:calc(20px*var(--fs));margin:22px 0 10px;color:var(--fox2)}
 :root[data-theme=dark] .group h3{color:#ff9a5c}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .group h3{color:#ff9a5c}}
 .ex{background:var(--card);border-radius:18px;margin-bottom:8px;overflow:hidden}
@@ -209,14 +205,14 @@ h2{font-size:28px;margin-bottom:12px}
 .ex .more{padding:0 16px 14px 84px}
 @media(max-width:420px){.ex .more{padding-left:16px}}
 .ex .pic{background:radial-gradient(ellipse 80% 30% at 50% 100%,#fff 0 70%,transparent 72%),linear-gradient(#d9ecf9,#f4faff);border-radius:14px;color:#1b2a4a;aspect-ratio:1}
-.ex b{font-family:Fredoka,sans-serif;font-size:18px;font-weight:600}
-.ex p{margin:2px 0 0;font-size:15px;color:var(--soft)}
-.tag{display:inline-block;margin-left:8px;font-size:12px;font-weight:800;border-radius:999px;padding:1px 9px;background:var(--fox);color:#fff;vertical-align:2px}.tag.hold{background:var(--holdbg)}
-.ex .how{color:var(--soft);font-weight:600;margin-top:2px;font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ex b{font-family:Fredoka,sans-serif;font-size:calc(18px*var(--fs));font-weight:600}
+.ex p{margin:2px 0 0;font-size:calc(15px*var(--fs));color:var(--soft)}
+.tag{display:inline-block;margin-left:8px;font-size:calc(14px*var(--fs));font-weight:800;border-radius:999px;padding:1px 9px;background:var(--btn);color:#fff;vertical-align:2px}.tag.hold{background:var(--holdbg)}
+.ex .how{color:var(--soft);font-weight:600;margin-top:2px;font-size:calc(14px*var(--fs));display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ex[open] .how{display:block;color:var(--ink);font-weight:700}
 .ex .more p{color:var(--ink)}
-.ex .why{color:var(--ink);font-size:14px;margin-top:4px}
-.exinfo .why{font-size:14px}.exinfo .why::before,.ex .why::before{content:"Op de piste: ";font-weight:800;color:var(--berry)}
+.ex .why{color:var(--ink);font-size:calc(14px*var(--fs));margin-top:4px}
+.exinfo .why{font-size:calc(14px*var(--fs))}.exinfo .why::before,.ex .why::before{content:"Op de piste: ";font-weight:800;color:var(--berry)}
 </style>
 
 </main>
@@ -225,46 +221,65 @@ h2{font-size:28px;margin-bottom:12px}
 .pintro{position:relative;overflow:hidden;padding-right:110px;min-height:150px}
 .pintro>*{position:relative;z-index:2}.pintro .flakes{position:absolute;z-index:1}
 .ifox{position:absolute!important;right:12px;bottom:6px;width:92px}
-.badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}.bdg svg{width:52px;height:52px}.bdg b{display:block;font-size:13px}.bdg:not(.got){opacity:.75}
+.badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}.bdg svg{width:52px;height:52px}.bdg b{display:block;font-size:calc(14px*var(--fs))}.bdg:not(.got){opacity:.75}
 .tips ul{margin:0;padding-left:20px}.tips li{margin:6px 0}
-.okb{margin-top:10px;min-height:40px;padding:0 16px;border-radius:12px;background:transparent;border:2px solid var(--line);color:var(--ink);font-weight:800}.okb[aria-pressed=true]{background:#2f6b5a;border-color:#2f6b5a;color:#fff}
-.ski .safe{font-size:13px}
+.okb{margin-top:10px;min-height:44px;padding:0 16px;border-radius:12px;background:transparent;border:2px solid var(--line);color:var(--ink);font-weight:800}.okb[aria-pressed=true]{background:#2f6b5a;border-color:#2f6b5a;color:#fff}
+.ski .safe{font-size:calc(14px*var(--fs))}
 .ski{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;background:var(--card);border-radius:18px;padding:10px 10px 14px;margin-bottom:12px}
 .ski svg{width:100%;max-height:230px;border-radius:14px;display:block}
 .ski>div{padding:0 6px}
-.ski b{font-family:Fredoka,sans-serif;font-size:19px;font-weight:600}
-.ski p{margin:4px 0 0;color:var(--soft);font-size:15px}
+.ski b{font-family:Fredoka,sans-serif;font-size:calc(19px*var(--fs));font-weight:600}
+.ski p{margin:4px 0 0;color:var(--soft);font-size:calc(15px*var(--fs))}
 .ski .how{color:var(--ink);font-weight:700}
 .lvl{display:inline-block;width:16px;height:16px;border-radius:4px;margin-right:8px;vertical-align:-1px;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
-.group h3 small{font-family:Nunito,sans-serif;font-size:14px;color:var(--soft);font-weight:600}
+.group h3 small{font-family:Nunito,sans-serif;font-size:calc(14px*var(--fs));color:var(--soft);font-weight:600}
 @media(min-width:620px){.ski{grid-template-columns:240px minmax(0,1fr);align-items:center}}
 </style>
 <style>
 .cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
 .ch{background:var(--card);border-radius:20px;padding:18px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center}
 .ch svg{width:64px}
-.ch h3{font-size:21px}
-.ch p{margin:4px 0 10px;color:var(--soft);font-size:15px}
-.ch .big{font-family:Fredoka,sans-serif;font-size:30px;font-weight:700;color:var(--ink)}
-.ch button{background:var(--fox);color:#fff;font-weight:800;padding:0 16px}
-.ch .linkb{display:block;background:none;color:var(--soft);padding:0;min-height:36px;margin-top:4px}
+.ch h3{font-size:calc(21px*var(--fs))}
+.ch p{margin:4px 0 10px;color:var(--soft);font-size:calc(15px*var(--fs))}
+.ch .big{font-family:Fredoka,sans-serif;font-size:calc(30px*var(--fs));font-weight:700;color:var(--ink)}
+.ch button{background:var(--btn);color:#fff;font-weight:800;padding:0 16px}
+.ch .linkb{display:block;background:none;color:var(--soft);padding:0;min-height:44px;margin-top:4px}
 .ch button:disabled{background:var(--line);color:var(--soft)}
-table{width:100%;border-collapse:collapse;font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:calc(15px*var(--fs))}
 th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
-th{font-size:13px;color:var(--soft);font-weight:800}
+th{font-size:calc(14px*var(--fs));color:var(--soft);font-weight:800}
 td:first-child{font-weight:800}
 tr.me td{background:light-dark(#fff2e8,#2a2f45)}
 </style>
-<main class="wrap" id="v-vos" hidden>
+<main id="v-vos" hidden>
+  <div id="hol"><div class="holin">
+    <svg class="holbg" viewBox="0 0 390 690" aria-hidden="true"><rect x="-2000" y="-1100" width="4400" height="1800" fill="#a86f42"/><path d="M-2000 -1008H2400" stroke="#8d5932" stroke-width="3"/><path d="M-2000 -952H2400" stroke="#8d5932" stroke-width="3"/><path d="M-2000 -896H2400" stroke="#8d5932" stroke-width="3"/><path d="M-2000 -840H2400" stroke="#8d5932" stroke-width="3"/><path d="M-2000 -784H2400" stroke="#8d5932" stroke-width="3"/><path d="M-2000 -728H2400" stroke="#8d5932" stroke-width="3"/><path d="M-2000 -672H2400" stroke="#8d5932" stroke-width="3"/><path d="M-2000 -616H2400" stroke="#8d5932" stroke-width="3"/><path d="M-2000 -560H2400" stroke="#8d5932" stroke-width="3"/><path d="M-2000 -504H2400" stroke="#8d5932" stroke-width="3"/><path d="M-2000 -448H2400" stroke="#8d5932" stroke-width="3"/><path d="M-2000 -392H2400" stroke="#8d5932" stroke-width="3"/><path d="M-2000 -336H2400" stroke="#8d5932" stroke-width="3"/><path d="M-2000 -280H2400" stroke="#8d5932" stroke-width="3"/><path d="M-2000 -224H2400" stroke="#8d5932" stroke-width="3"/><path d="M-2000 -168H2400" stroke="#8d5932" stroke-width="3"/><path d="M-2000 -112H2400" stroke="#8d5932" stroke-width="3"/><path d="M-2000 -56H2400" stroke="#8d5932" stroke-width="3"/><path d="M-2000 0H2400" stroke="#8d5932" stroke-width="3"/><path d="M-2000 56H2400" stroke="#8d5932" stroke-width="3"/><path d="M-2000 112H2400" stroke="#8d5932" stroke-width="3"/><path d="M-2000 168H2400" stroke="#8d5932" stroke-width="3"/><path d="M-2000 224H2400" stroke="#8d5932" stroke-width="3"/><path d="M-2000 280H2400" stroke="#8d5932" stroke-width="3"/><path d="M-2000 336H2400" stroke="#8d5932" stroke-width="3"/><path d="M-2000 392H2400" stroke="#8d5932" stroke-width="3"/><path d="M-2000 448H2400" stroke="#8d5932" stroke-width="3"/>
+      <rect x="-2000" y="495" width="4400" height="1200" fill="#6f4426"/><path d="M-2000 495H2400" stroke="#52301a" stroke-width="8"/>
+      <ellipse cx="195" cy="582" rx="165" ry="42" fill="#d8324f"/><ellipse cx="195" cy="582" rx="140" ry="32" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="10 8"/>
+      <rect x="18" y="20" width="160" height="150" rx="8" fill="#e5b33a"/><rect x="26" y="28" width="144" height="134" rx="4" fill="#d9ecf9"/><g id="holmap"></g>
+      <rect x="206" y="66" width="168" height="9" rx="4" fill="#52301a"/><rect x="206" y="140" width="168" height="9" rx="4" fill="#52301a"/><g id="holbad"></g>
+      <rect x="22" y="222" width="346" height="12" rx="6" fill="#52301a"/><g id="holkap"></g>
+      <g transform="translate(300 505)"><path d="M4 40h68v40H4Z" fill="#8d5932"/><path d="M0 32h76v10H0Z" fill="#a86f42"/><path d="M4 30 38 34 72 30V12L38 18 4 12Z" fill="#fff" stroke="#1b2a4a" stroke-width="2.5" stroke-linejoin="round"/><path d="M38 18v16M12 19l18 3M12 25l18 3M46 22l18-3M46 28l18-3" stroke="#1b2a4a" stroke-width="2"/></g>
+    </svg>
+    <button type="button" class="hb " data-r="kaart" id="hb-kaart" style="left:4.62%;top:2.90%;width:41.03%;height:24.06%"><span class="sign">Pistekaart</span></button>
+    <button type="button" class="hb " data-r="badges" id="hb-badges" style="left:52.82%;top:2.03%;width:43.08%;height:24.93%"><span class="sign">Badges</span></button>
+    <button type="button" class="hb " data-r="kleding" id="hb-kleding" style="left:4.10%;top:31.30%;width:91.79%;height:14.20%"><span class="sign">Kleding</span></button>
+    <button type="button" class="hb " data-r="verrassing" id="hb-verrassing" style="left:1.03%;top:72.46%;width:25.64%;height:17.68%"><span id="holgift"></span><span class="sign">Verrassing</span></button>
+    <button type="button" class="hb " data-r="logboek" id="hb-logboek" style="left:73.33%;top:72.46%;width:25.64%;height:17.68%"><span class="sign">Logboek</span></button>
+    <button type="button" class="hb " data-r="inst" id="hb-inst" style="left:72.31%;top:48.70%;width:26.67%;height:12.17%"><svg class="gear" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.200v3M2.800 12h3M18.200 12h3M5.500 5.500l2.100 2.100M16.400 16.400l2.100 2.100M18.500 5.500l-2.100 2.100M7.600 16.400l-2.100 2.100"/><circle cx="12" cy="12" r="6.300"/></svg><span class="sign">Instellingen</span></button>
+    <svg class="vos holfox" viewBox="0 0 40 40" aria-hidden="true"></svg>
+    <button type="button" class="hb" id="holaai" aria-label="Aai je vos" style="left:33%;top:50%;width:34%;height:34%"></button>
+    <button type="button" class="hb plate" data-r="vos" id="hb-vos" style="left:24.36%;top:90.72%;width:51.28%;height:7.25%"><span class="sign"></span></button>
+  </div></div>
 <style>
 #vossec .vg{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;align-items:center}
 #vossec .big{width:130px;background:radial-gradient(ellipse 80% 22% at 50% 96%,#fff 0 70%,transparent 72%),linear-gradient(#d9ecf9,#f4faff);border-radius:20px;padding:6px}
-#vosnext{margin:0 0 10px;font-weight:800;font-size:17px}
+#vosnext{margin:0 0 10px;font-weight:800;font-size:calc(17px*var(--fs))}
 .bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--fox);border-radius:99px;transition:width .6s}
 .kast{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px;margin-top:16px}
-.kast button{position:relative;display:grid;justify-items:center;gap:4px;padding:10px 6px 8px;border-radius:16px;background:var(--bg);border:2px solid var(--line);color:var(--ink);font-size:13px;font-weight:800;line-height:1.2;min-height:112px}
+.kast button{position:relative;display:grid;justify-items:center;gap:4px;padding:10px 6px 8px;border-radius:16px;background:var(--bg);border:2px solid var(--line);color:var(--ink);font-size:calc(14px*var(--fs));font-weight:800;line-height:1.2;min-height:112px}
 .kast button svg{width:54px;height:40px}
-.kast button small{font-weight:700;color:var(--soft);font-size:12px}
+.kast button small{font-weight:700;color:var(--soft);font-size:calc(14px*var(--fs))}
 .kast button.lock{cursor:default}.kast button.lock svg{filter:grayscale(1);opacity:.3}
 .kast button.lock::after{content:"";position:absolute;top:8px;right:8px;width:14px;height:16px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 16'%3E%3Cpath d='M3 7V5a4 4 0 0 1 8 0v2' fill='none' stroke='%238a93a6' stroke-width='2'/%3E%3Crect x='1' y='7' width='12' height='9' rx='2' fill='%238a93a6'/%3E%3C/svg%3E")}
 .kast button[aria-pressed=true]{border-color:var(--fox);background:light-dark(#fff2e8,#3a2a22)}
@@ -272,68 +287,40 @@ tr.me td{background:light-dark(#fff2e8,#2a2f45)}
 </style>
 <style>
 #foxpick .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:4px}
-#foxpick .fgrid button{position:relative;display:grid;justify-items:center;gap:2px;padding:8px 4px;border-radius:16px;background:radial-gradient(ellipse 80% 22% at 50% 92%,#fff 0 70%,transparent 72%),linear-gradient(#d9ecf9,#f4faff);border:3px solid transparent;color:#1b2a4a;font-size:13px;font-weight:800;line-height:1.15;min-height:108px}
+#foxpick .fgrid button{position:relative;display:grid;justify-items:center;gap:2px;padding:8px 4px;border-radius:16px;background:radial-gradient(ellipse 80% 22% at 50% 92%,#fff 0 70%,transparent 72%),linear-gradient(#d9ecf9,#f4faff);border:3px solid transparent;color:#1b2a4a;font-size:calc(14px*var(--fs));font-weight:800;line-height:1.15;min-height:108px}
 #foxpick .fgrid button svg{width:58px;height:58px}
 #foxpick .fgrid button[aria-pressed=true]{border-color:var(--fox)}
 #foxpick .fgrid button.lock svg{filter:grayscale(1) brightness(.85);opacity:.45}
-#foxpick .fgrid button.lock small{font-weight:700;font-size:11px;color:#5d6379}
+#foxpick .fgrid button.lock small{font-weight:700;font-size:calc(14px*var(--fs));color:#5d6379}
 #foxpick .nrow{display:flex;gap:8px;margin-top:14px}
-#foxpick input{flex:1;font:inherit;font-size:17px;min-height:48px;border-radius:12px;border:2px solid var(--line);padding:0 12px;background:var(--bg);color:var(--ink)}
-#foxpick .nrow button{background:var(--fox);color:#fff;font-weight:800;padding:0 18px;border-radius:12px}
+#foxpick input{flex:1;font:inherit;font-size:calc(17px*var(--fs));min-height:48px;border-radius:12px;border:2px solid var(--line);padding:0 12px;background:var(--bg);color:var(--ink)}
+#foxpick .nrow button{background:var(--btn);color:#fff;font-weight:800;padding:0 18px;border-radius:12px}
 .mfox{width:26px;height:26px;vertical-align:middle;flex:none}
 </style>
   
-  <section class="card" id="vossec" style="margin-top:0">
-    <h2>Jouw vos</h2>
-    <div class="vg"><svg class="vos big" viewBox="0 0 40 40" aria-hidden="true"></svg><div><p id="vosnext"></p><div class="bar"><i id="vosbar"></i></div><p class="meta" style="text-align:left;margin-top:10px">Elke training levert iets op. Tik op een verdiend item om het aan of uit te doen.</p></div></div>
-    <div class="kast" id="items"></div>
-  </section>
-  <section class="card" id="verz">
-    <h2>Verrassingen en badges</h2>
-    <div id="vbox" hidden></div>
-    <div class="verzg" id="verzg"></div>
-    <div id="verzj"></div>
-  </section>
 <style>
 #mapsec svg{width:100%;display:block;border-radius:16px;margin-top:4px}
 #mapsec text{font:800 12px Nunito,sans-serif;fill:#1b2a4a;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
 #mapnext{margin:0;color:var(--soft)}
 </style>
-  <section class="card" id="mapsec">
-    <h2>Pistekaart</h2>
-    <p id="mapnext"></p>
-    <svg id="map" viewBox="0 0 360 480" role="img" aria-label="Pistekaart met jouw route naar beneden"></svg>
-  </section>
-  <details class="card fold" id="foxpick">
-    <summary><h2>Vos aanpassen</h2></summary>
-    <div class="fgrid" id="fgrid"></div>
-    <label style="display:block;font-weight:800;font-size:14px;margin-top:14px" for="foxname">Hoe heet je vos?</label>
-    <div class="nrow" style="margin-top:6px"><input id="foxname" maxlength="16" placeholder="Bijvoorbeeld Flits"><button type="button" id="foxsave">Opslaan</button></div>
-    <p class="meta" id="foxmsg" style="text-align:left" aria-live="polite"></p>
-  </details>
 <style>
 .log{list-style:none;padding:0;margin:0}
 .log li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
 .log li span{flex:1}
 .log li small{color:var(--soft)}
-.log button{background:transparent;color:var(--soft);width:44px;font-size:22px}
+.log button{background:transparent;color:var(--soft);width:44px;font-size:calc(22px*var(--fs))}
 </style>
-  <section class="card">
-    <h2>Logboek</h2>
-    <ul class="log" id="log"></ul>
-    <button type="button" class="morebtn" id="logmore" hidden></button>
-  </section>
 <style>
-#backup textarea{width:100%;min-height:90px;font:13px/1.4 ui-monospace,monospace;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:10px;margin-top:8px}
+#backup textarea{width:100%;min-height:90px;font:calc(14px*var(--fs))/1.4 ui-monospace,monospace;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:10px;margin-top:8px}
 #backup .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-#backup button{padding:0 16px;font-weight:800;background:var(--fox);color:#fff}
+#backup button{padding:0 16px;font-weight:800;background:var(--btn);color:#fff}
 #backup button.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
 #bkmsg{margin:8px 0 0;font-weight:700;color:var(--fox2)}
 </style>
 <style>
 #sharesec .fx{display:grid;gap:10px;margin-top:12px}
 #sharesec .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#sharesec button.big{min-height:56px;border-radius:16px;font:600 18px Fredoka,sans-serif;background:var(--fox);color:#fff;padding:0 12px}
+#sharesec button.big{min-height:56px;border-radius:16px;font:600 calc(18px*var(--fs)) Fredoka,sans-serif;background:var(--btn);color:#fff;padding:0 12px}
 #sharesec button.big.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
 #sharesec button.wa{background:#1f9d55}
 #sharesec .say{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:16px;padding:10px 12px;margin:0}
@@ -343,10 +330,63 @@ tr.me td{background:light-dark(#fff2e8,#2a2f45)}
 #shmsg{margin:0;font-weight:700;color:var(--fox2)}
 #instsec ol{margin:6px 0 0;padding-left:22px}#instsec li{margin:4px 0}
 #instsec .os{background:var(--bg);border-radius:16px;padding:12px;margin-top:10px}
-#instsec .os h3{font-size:19px}
+#instsec .os h3{font-size:calc(19px*var(--fs))}
 #instsec .done{background:var(--bg);border-radius:16px;padding:12px;margin:0;font-weight:700}
-#instgo{min-height:56px;border-radius:16px;font:600 18px Fredoka,sans-serif;background:var(--fox);color:#fff;padding:0 16px;width:100%;margin-top:10px}
+#instgo{min-height:56px;border-radius:16px;font:600 calc(18px*var(--fs)) Fredoka,sans-serif;background:var(--btn);color:#fff;padding:0 16px;width:100%;margin-top:10px}
 </style>
+  <div class="wrap rbar" id="rbar" hidden><button type="button" id="rback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Terug naar de hut</button></div>
+  <div class="room wrap" data-room="kleding" hidden>
+  <section class="card" id="vossec">
+    <div class="ksc"><svg class="kbg" viewBox="0 0 390 250" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="390" height="250" fill="#bfe0f5"/><path d="M0 170 70 70 130 140 210 40 290 130 340 80 390 140V250H0Z" fill="#8fb0d6"/><path d="M210 40 190 65l12-3 9 8 9-8 14 5ZM70 70 56 90l12-3 6 6 12-5Z" fill="#fff"/><path d="M0 205Q110 160 220 192T390 184V250H0Z" fill="#fff"/><path d="M26 205l16-46 16 46ZM330 198l18-54 18 54Z" fill="#2f6b5a"/></svg><svg class="vos big" viewBox="0 0 40 40" aria-hidden="true"></svg></div>
+    <h2>Jouw vos</h2><p class="meta" style="text-align:left;margin:0">Tik op je kleding om hem aan of uit te doen.</p>
+    <div class="kast" id="items" style="margin-top:10px"></div>
+    <p id="vosnext"></p><div class="bar"><i id="vosbar"></i></div>
+  </section>
+  </div>
+  <div class="room wrap" data-room="badges" hidden>
+  <section class="card" id="verz">
+    <h2>Badges en spelden</h2>
+    <div class="verzg" id="verzg"></div>
+  </section>
+  </div>
+  <div class="room wrap" data-room="verrassing" hidden>
+  <section class="card" id="boxsec">
+    <h2>Verrassing</h2>
+    <svg class="vos bfox" viewBox="0 0 40 40" aria-hidden="true"></svg>
+    <p id="boxwait"></p>
+    <div id="vbox" hidden></div>
+    <div id="verzj"></div>
+  </section>
+  </div>
+  <div class="room wrap" data-room="kaart" hidden>
+  <section class="card" id="mapsec">
+    <h2>Pistekaart</h2>
+    <p id="mapnext"></p>
+    <svg id="map" viewBox="0 0 360 480" role="img" aria-label="Pistekaart met jouw route naar beneden"></svg>
+  </section>
+  </div>
+  <div class="room wrap" data-room="logboek" hidden>
+  <section class="card">
+    <h2>Logboek</h2>
+    <ul class="log" id="log"></ul>
+    <button type="button" class="morebtn" id="logmore" hidden></button>
+  </section>
+  </div>
+  <div class="room wrap" data-room="vos" hidden>
+  <section class="card" id="foxpick">
+    <h2>Kies je vos</h2>
+    <div class="fgrid" id="fgrid"></div>
+    <label style="display:block;font-weight:800;font-size:calc(14px*var(--fs));margin-top:14px" for="foxname">Hoe heet je vos?</label>
+    <div class="nrow" style="margin-top:6px"><input id="foxname" maxlength="16" placeholder="Bijvoorbeeld Flits"><button type="button" id="foxsave">Opslaan</button></div>
+    <p class="meta" id="foxmsg" style="text-align:left" aria-live="polite"></p>
+  </section>
+  </div>
+  <div class="room wrap" data-room="inst" hidden>
+  <section class="card">
+    <h2>Instellingen</h2>
+    <div class="setr"><span>Lettergrootte</span><div class="fsb" id="fsb"><button type="button" data-f="1" aria-label="Normale letters">A</button><button type="button" data-f="1.15" aria-label="Grotere letters">A+</button></div></div>
+    <div class="setr"><span>Geluid</span><button type="button" class="sndb sset" aria-pressed="true">Geluid aan</button></div>
+  </section>
   <details class="card fold" id="sharesec">
     <summary><h2>Deel VosFit</h2></summary>
     <p class="say"><svg class="vos" viewBox="0 0 40 40" aria-hidden="true"></svg><span id="shsay"></span></p>
@@ -376,39 +416,39 @@ tr.me td{background:light-dark(#fff2e8,#2a2f45)}
     <div class="row"><button class="ghost" id="bkload">Zet back-up terug</button><button id="bkyes" hidden>Ja, vervang alles</button></div>
     <p id="bkmsg" aria-live="polite"></p>
   </details>
+  </div>
 </main>
 
-<main class="wrap" id="v-chal" hidden>
-  <section class="card" style="margin-top:0;background:linear-gradient(#ee6a1f,#e0553a);color:#fff">
-    <h2>Uitdagingen</h2>
-    <p style="margin:0">Kleine wedstrijdjes voor tussendoor. Je doet ze als <b id="chwho"></b>. Wie wordt de sterkste vos van de familie?</p>
-  </section>
+<main class="wrap" id="v-chal" data-s="zelf" hidden>
+  <div class="seg" id="seg" role="tablist" aria-label="Duels"><button role="tab" data-s="zelf" aria-selected="true">Zelf doen</button><button role="tab" data-s="fam" aria-selected="false">Familie</button><button role="tab" data-s="nieuws" aria-selected="false">Nieuws</button></div>
+  <p class="zelf" id="zwho">Je doet deze als <b id="chwho"></b>.</p>
+  <p class="zelf fmsg" role="status" hidden></p>
 <style>
 #famsec .fx{display:grid;gap:10px}
 #famsec .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#famsec button.big{min-height:56px;border-radius:16px;font:600 18px Fredoka,sans-serif;background:var(--fox);color:#fff}
+#famsec button.big{min-height:56px;border-radius:16px;font:600 calc(18px*var(--fs)) Fredoka,sans-serif;background:var(--btn);color:#fff}
 #famsec button.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
-#famsec input{font:inherit;font-size:17px;min-height:48px;border-radius:12px;border:2px solid var(--line);padding:0 12px;background:var(--bg);color:var(--ink);width:100%}
-#famsec label{font-weight:800;font-size:14px;display:grid;gap:4px}
+#famsec input{font:inherit;font-size:calc(17px*var(--fs));min-height:48px;border-radius:12px;border:2px solid var(--line);padding:0 12px;background:var(--bg);color:var(--ink);width:100%}
+#famsec label{font-weight:800;font-size:calc(14px*var(--fs));display:grid;gap:4px}
 .vcol{display:flex;gap:8px}.vcol button{flex:1;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px}.vcol button[aria-pressed=true]{border-color:var(--fox);background:light-dark(#fff2e8,#3a2a22)}
 .vdot{width:16px;height:16px;border-radius:50%;display:inline-block;border:2px solid #1b2a4a33}
 .famhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.code{font:700 22px Fredoka,sans-serif;letter-spacing:.06em;background:var(--bg);border-radius:12px;padding:4px 12px}
-.goal{background:var(--bg);border-radius:16px;padding:12px}.goal b{font-family:Fredoka,sans-serif;font-size:18px}
+.code{font:700 calc(22px*var(--fs)) Fredoka,sans-serif;letter-spacing:.06em;background:var(--bg);border-radius:12px;padding:4px 12px}
+.goal{background:var(--bg);border-radius:16px;padding:12px}.goal b{font-family:Fredoka,sans-serif;font-size:calc(18px*var(--fs))}
 .gbar{height:14px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}.gbar i{display:block;height:100%;background:linear-gradient(90deg,#ee6a1f,#d8324f);border-radius:99px}
-.dare{display:flex;align-items:center;gap:10px;background:light-dark(#fff2e8,#3a2a22);border:2px solid var(--fox);border-radius:16px;padding:10px 12px}.dare span{flex:1;font-weight:800}.dare button{min-height:44px;border-radius:12px;background:var(--fox);color:#fff;font-weight:800;padding:0 14px}
-#fboard td button{min-height:36px;border-radius:10px;background:transparent;border:2px solid var(--line);color:var(--ink);font-weight:800;font-size:13px;padding:0 8px}
+.dare{display:flex;align-items:center;gap:10px;background:light-dark(#fff2e8,#3a2a22);border:2px solid var(--fox);border-radius:16px;padding:10px 12px}.dare span{flex:1;font-weight:800}.dare button{min-height:44px;border-radius:12px;background:var(--btn);color:#fff;font-weight:800;padding:0 14px}
+#fboard td button{min-height:44px;border-radius:10px;background:transparent;border:2px solid var(--line);color:var(--ink);font-weight:800;font-size:calc(14px*var(--fs));padding:0 8px}
 .crown{width:18px;height:12px;vertical-align:0}
 #fboard td:first-child{white-space:nowrap}#fboard td,#fboard th{padding:8px 4px}
-.pod{display:flex;justify-content:center;align-items:flex-end;gap:8px;margin-top:10px}.pc{flex:1;max-width:120px;display:grid;justify-items:center;text-align:center;gap:2px}.pc b{font-size:15px}.pc span{font-size:12px;color:var(--soft);font-weight:700}.pfox{width:58px;height:58px}.pc.p1 .pfox{width:72px;height:72px}
-.blk{width:100%;border-radius:10px 10px 0 0;color:#fff;font:700 24px Fredoka,sans-serif;display:grid;place-items:center;margin-top:4px}.p1 .blk{height:70px;background:linear-gradient(#ffd34d,#e5a100)}.p2 .blk{height:50px;background:linear-gradient(#dfe5ee,#9aa6b8)}.p3 .blk{height:36px;background:linear-gradient(#f0b27a,#c47a3a)}
-.pinfo{margin-top:10px}.pinfo summary{cursor:pointer;font-weight:800;color:var(--fox2)}.pinfo ul{margin:8px 0 0;padding-left:20px;font-size:14px}.pinfo li{margin:4px 0}.pinfo p{margin:6px 0 0;font-size:14px;font-weight:700}
-.pc .ptn{font:700 20px Fredoka,sans-serif;color:var(--ink)}
-.goal .sub{color:var(--soft);font-size:13px;font-weight:700}
-.cup{width:22px;height:22px;vertical-align:middle}.cupline{display:flex;align-items:center;gap:6px;margin-top:6px}.kastf{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-weight:800;font-size:14px}.kastf span{display:inline-flex;align-items:center;gap:3px}
-.duel{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}.duel:last-child{border:0}
+.pod{display:flex;justify-content:center;align-items:flex-end;gap:8px;margin-top:10px}.pc{flex:1;max-width:120px;display:grid;justify-items:center;text-align:center;gap:2px}.pc b{font-size:calc(15px*var(--fs))}.pc span{font-size:calc(14px*var(--fs));color:var(--soft);font-weight:700}.pfox{width:58px;height:58px}.pc.p1 .pfox{width:72px;height:72px}
+.blk{width:100%;border-radius:10px 10px 0 0;color:#fff;font:700 calc(24px*var(--fs)) Fredoka,sans-serif;display:grid;place-items:center;margin-top:4px}.p1 .blk{height:70px;background:linear-gradient(#ffd34d,#e5a100)}.p2 .blk{height:50px;background:linear-gradient(#dfe5ee,#9aa6b8)}.p3 .blk{height:36px;background:linear-gradient(#f0b27a,#c47a3a)}
+.pinfo{margin-top:10px}.pinfo summary{cursor:pointer;font-weight:800;color:var(--fox2)}.pinfo ul{margin:8px 0 0;padding-left:20px;font-size:calc(14px*var(--fs))}.pinfo li{margin:4px 0}.pinfo p{margin:6px 0 0;font-size:calc(14px*var(--fs));font-weight:700}
+.pc .ptn{font:700 calc(20px*var(--fs)) Fredoka,sans-serif;color:var(--ink)}
+.goal .sub{color:var(--soft);font-size:calc(14px*var(--fs));font-weight:700}
+.cup{width:22px;height:22px;vertical-align:middle}.cupline{display:flex;align-items:center;gap:6px;margin-top:6px}.kastf{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-weight:800;font-size:calc(14px*var(--fs))}.kastf span{display:inline-flex;align-items:center;gap:3px}
+.duel{padding:8px 0;border-bottom:1px solid var(--line);font-size:calc(15px*var(--fs))}.duel:last-child{border:0}
 .fi{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.fi:last-child{border:0}.fi .mfox{width:34px;height:34px}.fi small{color:var(--soft);font-weight:700}
-.stk{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.stk button,.stk .st{min-height:34px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:13px;padding:0 10px;display:inline-flex;align-items:center}.stk button[aria-pressed=true]{background:var(--fox);border-color:var(--fox);color:#fff}.stk .st{background:light-dark(#fff2e8,#3a2a22);border-color:var(--fox)}
+.stk{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.stk button,.stk .st{min-height:44px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:calc(14px*var(--fs));padding:0 10px;display:inline-flex;align-items:center}.stk button[aria-pressed=true]{background:var(--fox);border-color:var(--fox);color:#fff}.stk .st{background:light-dark(#fff2e8,#3a2a22);border-color:var(--fox)}
 .stk button.pop{animation:pop .35s ease-out}
 #fmsg{margin:0;font-weight:700;color:var(--fox2)}
 #qrbox{background:#fff;padding:12px;border-radius:16px;justify-self:center}#qrbox[hidden]{display:none}
@@ -417,38 +457,34 @@ tr.me td{background:light-dark(#fff2e8,#2a2f45)}
 .sb{display:grid;gap:8px;margin-top:8px}
 .sr{display:flex;align-items:center;gap:8px;background:var(--card);border:2px solid transparent;border-radius:14px;padding:8px 10px}
 .sr.me{border-color:var(--fox)}
-.sr .sn{font:700 16px Fredoka,sans-serif;color:var(--soft);width:16px;text-align:center;flex:none}
+.sr .sn{font:700 calc(16px*var(--fs)) Fredoka,sans-serif;color:var(--soft);width:16px;text-align:center;flex:none}
 .sr .mfox{width:34px;height:34px}
-.si{flex:1;min-width:0;display:grid}.si b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.si small{color:var(--soft);font-weight:700;font-size:12px;line-height:1.3}
-.sp{display:grid;justify-items:end;flex:none;text-align:right}.sp>b{font:700 22px Fredoka,sans-serif;line-height:1}.sp small{font-size:11px;color:var(--soft);font-weight:700}
-.sp button{margin-top:4px;min-height:34px;border-radius:10px;background:var(--fox);color:#fff;font-weight:800;font-size:13px;padding:0 10px}
+.si{flex:1;min-width:0;display:grid}.si b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.si small{color:var(--soft);font-weight:700;font-size:calc(14px*var(--fs));line-height:1.3}
+.sp{display:grid;justify-items:end;flex:none;text-align:right}.sp>b{font:700 calc(22px*var(--fs)) Fredoka,sans-serif;line-height:1}.sp small{font-size:calc(14px*var(--fs));color:var(--soft);font-weight:700}
+.sp button{margin-top:4px;min-height:44px;border-radius:10px;background:var(--btn);color:#fff;font-weight:800;font-size:calc(14px*var(--fs));padding:0 10px}
 .dpick{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .dpick button{flex:1 1 40%}
-.msgp{margin:8px 0;font-style:italic;font-weight:700;font-size:16px}
+.msgp{margin:8px 0;font-style:italic;font-weight:700;font-size:calc(16px*var(--fs))}
 .dare i{font-weight:700}.dare .sub{display:block;font-weight:700}
 .dare.vd{border-style:dashed}.dare.vd .mfox{width:40px;height:40px;flex:none}.dare.ok{border-color:var(--line);background:var(--bg)}
 #vosdare{display:grid;gap:10px;margin-top:16px}#vosdare:empty{display:none}
-.duel button{margin-left:6px;min-height:34px;border-radius:10px;background:var(--fox);color:#fff;font-weight:800;font-size:13px;padding:0 10px}
-.tduel{display:flex;align-items:center;justify-content:center;gap:14px;margin:10px 0 4px;text-align:center}.tduel div{display:grid}.tduel span{font:700 30px Fredoka,sans-serif}.tduel small{color:var(--soft);font-weight:700;font-size:12px}.tduel .vs{font:700 18px Fredoka,sans-serif;color:var(--soft)}
+.duel button{margin-left:6px;min-height:44px;border-radius:10px;background:var(--btn);color:#fff;font-weight:800;font-size:calc(14px*var(--fs));padding:0 10px}
+.tduel{display:flex;align-items:center;justify-content:center;gap:14px;margin:10px 0 4px;text-align:center}.tduel div{display:grid}.tduel span{font:700 calc(30px*var(--fs)) Fredoka,sans-serif}.tduel small{color:var(--soft);font-weight:700;font-size:calc(14px*var(--fs))}.tduel .vs{font:700 calc(18px*var(--fs)) Fredoka,sans-serif;color:var(--soft)}
 .ch .recl{margin:-4px 0 8px;font-weight:800;color:var(--ink)}
 .ch span>svg{width:64px}
 </style>
   <div id="dares"></div>
   <div id="vosdare"></div>
   <section class="cgrid">
-    <div class="ch"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="fig" stroke="#1b2a4a"><line x1="6" y1="90" x2="94" y2="90" stroke-width="3" opacity=".35"/><line x1="27" y1="69" x2="54" y2="75"/><line x1="54" y1="75" x2="84" y2="85"/><line x1="27" y1="69" x2="27" y2="87"/><line x1="27" y1="87" x2="14" y2="87"/></g><circle cx="18" cy="64" r="7" fill="#1b2a4a"/></svg>
-      <div><h3>Plank-ladder</h3><div class="big" id="plt"></div><p id="plp"></p><p class="recl" id="prt"></p><button id="plgo">Start plank</button><button class="linkb" id="plrs" type="button">Niveau terugzetten</button><button class="linkb" id="prrs" type="button">Plank-record wissen</button></div></div>
-    <div class="ch"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="fig" stroke="#1b2a4a"><line x1="27" y1="10" x2="27" y2="88"/><line x1="34" y1="38" x2="34" y2="62"/><line x1="34" y1="62" x2="58" y2="62"/><line x1="58" y1="62" x2="58" y2="87"/><line x1="34" y1="44" x2="52" y2="58"/></g><circle cx="34" cy="28" r="7" fill="#1b2a4a"/></svg>
-      <div><h3>Muurzit-record</h3><div class="big" id="wbt"></div><p id="wbp"></p><button id="wbgo">Start muurzit</button><button class="linkb" id="wbrs" type="button">Record wissen</button></div></div>
-    <div class="ch"><span id="zpi"></span>
-      <div><h3>Zijplank-record</h3><div class="big" id="zpt"></div><p>Eerst links, dan rechts. Je score is je zwakste kant.</p><button id="zpgo">Start zijplank</button><button class="linkb" id="zprs" type="button">Record wissen</button></div></div>
-    <div class="ch"><span id="ebi"></span>
-      <div><h3>Op één been</h3><div class="big" id="ebt"></div><p>Ogen dicht! Eerst links, dan rechts. Je score is je zwakste been.</p><button id="ebgo">Start</button><button class="linkb" id="ebrs" type="button">Record wissen</button></div></div>
+    <div class="ch"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="fig" stroke="#1b2a4a"><line x1="6" y1="90" x2="94" y2="90" stroke-width="3" opacity=".35"/><line x1="27" y1="69" x2="54" y2="75"/><line x1="54" y1="75" x2="84" y2="85"/><line x1="27" y1="69" x2="27" y2="87"/><line x1="27" y1="87" x2="14" y2="87"/></g><circle cx="18" cy="64" r="7" fill="#1b2a4a"/></svg><div class="chn"><h3>Plank-ladder</h3><div class="big" id="plt"></div><p class="recl" id="prt"></p></div><button class="chgo" id="plgo" aria-label="Start Plank-ladder">Start</button><details class="chm"><summary>Uitleg en wissen</summary><p id="plp"></p><button class="linkb" id="plrs" type="button">Niveau terugzetten</button><button class="linkb" id="prrs" type="button">Plank-record wissen</button></details></div>
+    <div class="ch"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="fig" stroke="#1b2a4a"><line x1="27" y1="10" x2="27" y2="88"/><line x1="34" y1="38" x2="34" y2="62"/><line x1="34" y1="62" x2="58" y2="62"/><line x1="58" y1="62" x2="58" y2="87"/><line x1="34" y1="44" x2="52" y2="58"/></g><circle cx="34" cy="28" r="7" fill="#1b2a4a"/></svg><div class="chn"><h3>Muurzit-record</h3><div class="big" id="wbt"></div></div><button class="chgo" id="wbgo" aria-label="Start Muurzit-record">Start</button><details class="chm"><summary>Uitleg en wissen</summary><p id="wbp"></p><button class="linkb" id="wbrs" type="button">Record wissen</button></details></div>
+    <div class="ch"><span id="zpi"></span><div class="chn"><h3>Zijplank-record</h3><div class="big" id="zpt"></div></div><button class="chgo" id="zpgo" aria-label="Start Zijplank-record">Start</button><details class="chm"><summary>Uitleg en wissen</summary><p>Eerst links, dan rechts. Je score is je zwakste kant.</p><button class="linkb" id="zprs" type="button">Record wissen</button></details></div>
+    <div class="ch"><span id="ebi"></span><div class="chn"><h3>Op één been</h3><div class="big" id="ebt"></div></div><button class="chgo" id="ebgo" aria-label="Start Op één been">Start</button><details class="chm"><summary>Uitleg en wissen</summary><p>Ogen dicht! Eerst links, dan rechts. Je score is je zwakste been.</p><button class="linkb" id="ebrs" type="button">Record wissen</button></details></div>
   </section>
   <section class="card" id="famsec">
-    <h2>Familie-uitdaging</h2>
+    <h2 id="famh">Familie</h2>
     <div class="fx" id="famin"></div>
-    <p id="fmsg" aria-live="polite"></p>
+    <p id="fmsg" class="fmsg" aria-live="polite" hidden></p>
   </section>
   <section class="card" id="localscore">
     <h2>Scorebord op deze telefoon</h2>
@@ -463,7 +499,7 @@ tr.me td{background:light-dark(#fff2e8,#2a2f45)}
 #chal.withpic #cnum{font-size:min(22vw,13vh,110px);margin:6px 0}
 .cpic{width:min(46vw,24vh,210px);margin-top:10px;color:#1b2a4a;background:radial-gradient(ellipse 80% 30% at 50% 100%,#fff 0 70%,transparent 72%),linear-gradient(#d9ecf9,#f4faff);border-radius:24px;box-shadow:0 8px 0 #0002}
 .cpic[hidden],#ctip[hidden]{display:none}
-#ctip{margin:10px 0 0;max-width:26em;font-weight:700;font-size:16px;line-height:1.35}
+#ctip{margin:10px 0 0;max-width:26em;font-weight:700;font-size:calc(16px*var(--fs));line-height:1.35}
 #chal h2{margin-top:8px}
 #csub{margin:0 0 14px;opacity:.9;font-weight:700}
 #chal .coach{padding:0;justify-content:center}
@@ -493,7 +529,7 @@ tr.me td{background:light-dark(#fff2e8,#2a2f45)}
 #welcome .wdots{display:flex;gap:8px;justify-content:center}#welcome .wdots i{width:10px;height:10px;border-radius:50%;background:#ffffff66}#welcome .wdots i.on{background:#fff}
 .sndb{position:absolute;top:14px;right:16px;z-index:6;background:#ffffff2e;color:#fff;border-radius:14px;padding:0 14px;font-weight:800}
 .sndb[aria-pressed=false]{text-decoration:line-through;opacity:.75}
-header.compact{padding:14px 0 64px}header.compact h1{font-size:32px}header.compact p{display:none}header.compact .range{height:76px}header.compact .hfox{width:54px;bottom:12px}
+header.compact{padding:14px 0 64px}header.compact h1{font-size:calc(32px*var(--fs))}header.compact p{display:none}header.compact .range{height:76px}header.compact .hfox{width:54px;bottom:12px}
 </style>
 <div class="confetti" id="pconf" style="position:fixed;z-index:30"></div>
 <style>
@@ -535,15 +571,15 @@ header.compact{padding:14px 0 64px}header.compact h1{font-size:32px}header.compa
   <section id="piste"></section>
   <details class="card tips fold">
     <summary><h2>Tips voor op de piste</h2></summary>
-    <h2 style="font-size:22px">Voor de eerste afdaling</h2>
+    <h2 style="font-size:calc(22px*var(--fs))">Voor de eerste afdaling</h2>
     <ul><li><b>Knieën heffen:</b> 10 keer per been, ski's nog uit of in de lift-rij.</li><li><b>Heupcirkels:</b> 5 rondjes per kant, handen op je heupen.</li><li><b>Armen zwaaien:</b> grote cirkels, voor en achter.</li><li><b>5 squats</b> leunend op je stokken.</li><li><b>Eerste afdaling rustig:</b> een blauwe of makkelijke rode piste om in te komen.</li></ul>
-    <h2 style="margin-top:18px;font-size:22px">Na de lunch en de laatste afdaling</h2>
+    <h2 style="margin-top:18px;font-size:calc(22px*var(--fs))">Na de lunch en de laatste afdaling</h2>
     <ul><li>Na de lunch eerst een rustige afdaling, je spieren moeten weer opwarmen.</li><li>De meeste ongelukken gebeuren laat op de middag, als je moe bent. Twijfel je of je nog een rondje kan? Dan is het tijd voor de après-ski.</li><li>Drink genoeg water, ook als het koud is.</li></ul>
   </details>
 </main>
 
 <style>
-#play{position:fixed;inset:0;z-index:9;background:var(--fox);color:#fff;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 60px minmax(0,1fr) auto auto;transition:background .4s;overflow:hidden}
+#play{position:fixed;inset:0;z-index:9;background:var(--btn);color:#fff;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 60px minmax(0,1fr) auto auto;transition:background .4s;overflow:hidden}
 #play[hidden]{display:none}
 #play.rest{background:var(--night)}
 #play.rek{background:#2f7d6b}
@@ -599,38 +635,38 @@ header.compact{padding:14px 0 64px}header.compact h1{font-size:32px}header.compa
 #done button{background:#fff;color:var(--berry);font-family:Fredoka,sans-serif;font-size:20px;font-weight:600;padding:0 28px;margin-top:18px}
 </style>
 <style>
-.goalrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-4px 0 12px;font-size:15px}
+.goalrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-4px 0 12px;font-size:calc(15px*var(--fs))}
 .goalrow .linkb{margin:0;padding:0 4px}
 .goalpick{background:var(--bg);border-radius:16px;padding:12px;margin:-4px 0 14px}
 .goalpick>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
-.goalpick button{min-height:52px;border-radius:14px;background:var(--card);color:var(--ink);border:2px solid var(--line);font-weight:800;font-size:14px;line-height:1.2;padding:6px 8px}
+.goalpick button{min-height:52px;border-radius:14px;background:var(--card);color:var(--ink);border:2px solid var(--line);font-weight:800;font-size:calc(14px*var(--fs));line-height:1.2;padding:6px 8px}
 .goalpick button[aria-pressed=true]{border-color:var(--fox);background:light-dark(#fff2e8,#3a2a22)}
 .welp{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--bg);color:var(--ink);border-radius:16px;padding:10px 12px;margin:10px 0 4px;min-height:56px}
-.welp b{display:block;font-family:Fredoka,sans-serif;font-size:17px;font-weight:600}.welp small{color:var(--soft);font-weight:700;font-size:13px}
+.welp b{display:block;font-family:Fredoka,sans-serif;font-size:calc(17px*var(--fs));font-weight:600}.welp small{color:var(--soft);font-weight:700;font-size:calc(14px*var(--fs))}
 .welp .sw{flex:none;width:46px;height:28px;border-radius:99px;background:var(--line);position:relative;transition:background .2s}
 .welp .sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:left .2s}
 .welp[aria-pressed=true] .sw{background:var(--fox)}.welp[aria-pressed=true] .sw::after{left:21px}
-#wkx .wkn{font-family:Fredoka,sans-serif;font-size:20px;font-weight:600;margin:0;color:var(--fox2)}
+#wkx .wkn{font-family:Fredoka,sans-serif;font-size:calc(20px*var(--fs));font-weight:600;margin:0;color:var(--fox2)}
 #today .go2{min-height:48px;padding:0 18px}
 .miss{display:flex;align-items:center;gap:8px;margin:0 0 12px;position:relative}
 .miss[hidden]{display:none}
 .miss .big2{width:56px;height:56px}
 .miss .bub{margin:0;max-width:none;flex:1;padding-right:34px}
-.miss .bub small{display:block;color:#5d6379;font-weight:700;font-size:13px;margin-top:2px}
-.miss button{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;background:transparent;color:#5d6379;font-size:22px;border-radius:50%}
+.miss .bub small{display:block;color:#5d6379;font-weight:700;font-size:calc(14px*var(--fs));margin-top:2px}
+.miss button{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;background:transparent;color:#5d6379;font-size:calc(22px*var(--fs));border-radius:50%}
 .verzg{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px;margin-top:6px}
-.vz{display:grid;justify-items:center;text-align:center;gap:2px;padding:8px 4px;border-radius:14px;background:var(--bg);font-size:12px;line-height:1.2}
-.vz svg{width:46px;height:46px}.vz b{font-size:12.5px}.vz small{color:var(--soft);font-weight:700;font-size:11px}
+.vz{display:grid;justify-items:center;text-align:center;gap:2px;padding:8px 4px;border-radius:14px;background:var(--bg);font-size:calc(14px*var(--fs));line-height:1.2}
+.vz svg{width:46px;height:46px}.vz b{font-size:calc(14px*var(--fs))}.vz small{color:var(--soft);font-weight:700;font-size:calc(14px*var(--fs))}
 .vz.off svg{opacity:.55}
-#verzj details{margin-top:12px}#verzj summary{font-weight:800;cursor:pointer;min-height:40px;display:flex;align-items:center}#verzj li{margin:6px 0}
+#verzj details{margin-top:12px}#verzj summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:center}#verzj li{margin:6px 0}
 #vbox,#dbox{margin:4px 0 12px}#vbox[hidden],#dbox[hidden]{display:none}
 .boxbtn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:linear-gradient(#fff2e8,#ffe2cc);color:#1b2a4a;border-radius:18px;padding:10px 14px;border:2px dashed #ee6a1f;min-height:72px}
-.boxbtn b{display:block;font-family:Fredoka,sans-serif;font-size:19px;font-weight:600}.boxbtn small{font-weight:700;color:#5d6379}
+.boxbtn b{display:block;font-family:Fredoka,sans-serif;font-size:calc(19px*var(--fs));font-weight:600}.boxbtn small{font-weight:700;color:#5d6379}
 .gift{width:52px;height:52px;flex:none}
 .shake .gift{animation:shake .8s ease-in-out}
 @keyframes shake{0%,100%{transform:none}20%{transform:rotate(-12deg) scale(1.05)}40%{transform:rotate(12deg) scale(1.1)}60%{transform:rotate(-8deg) scale(1.15)}80%{transform:rotate(6deg) scale(1.2)}}
 .boxres{display:grid;justify-items:center;text-align:center;gap:4px;background:#fff;color:#1b2a4a;border-radius:18px;padding:12px;animation:pop .4s ease-out}
-.boxres svg{width:64px;height:64px}.boxres b{font-family:Fredoka,sans-serif;font-size:19px;font-weight:600}
+.boxres svg{width:64px;height:64px}.boxres b{font-family:Fredoka,sans-serif;font-size:calc(19px*var(--fs));font-weight:600}
 .boxres[hidden]{display:none}#done #dbox{max-width:340px;margin:14px auto 0}#done #dbox .boxbtn{margin:0;background:linear-gradient(#fff2e8,#ffe2cc);color:#1b2a4a;font-family:Nunito,sans-serif;padding:10px 14px}#done #dbox .linkb{background:none;color:#fff;font-family:Nunito,sans-serif;font-size:16px;margin-top:8px;padding:0}#done #dbox .boxres{margin-top:0}
 .dance{animation:vdance .65s ease-in-out 4;transform-origin:50% 90%}
 @keyframes vdance{0%,100%{transform:none}25%{transform:translateY(-10%) rotate(-10deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-10%) rotate(10deg)}}
@@ -638,13 +674,13 @@ header.compact{padding:14px 0 64px}header.compact h1{font-size:32px}header.compa
 .lvc summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 16px;cursor:pointer;min-height:72px}
 .lvc summary::-webkit-details-marker{display:none}
 .lvc .lvb svg{width:48px;height:48px;display:block}
-.lvt{flex:1}.lvt b{display:block;font-family:Fredoka,sans-serif;font-size:21px;font-weight:600}.lvt small{color:var(--soft);font-weight:700;font-size:14px}
+.lvt{flex:1}.lvt b{display:block;font-family:Fredoka,sans-serif;font-size:calc(21px*var(--fs));font-weight:600}.lvt small{color:var(--soft);font-weight:700;font-size:calc(14px*var(--fs))}
 .chev{width:14px;height:14px;border-right:3px solid var(--soft);border-bottom:3px solid var(--soft);transform:rotate(45deg);margin:-6px 6px 0 0;transition:transform .2s;flex:none}
 details[open]>summary .chev{transform:rotate(-135deg);margin-top:6px}
 .lvin{padding:0 8px 4px}.lvin .ski{background:var(--bg)}
-.tday{display:flex;align-items:center;gap:12px;margin:4px 0 12px}.tday .lvb svg{width:48px;height:48px;display:block}.tday b{font-family:Fredoka,sans-serif;font-size:20px;font-weight:600}
+.tday{display:flex;align-items:center;gap:12px;margin:4px 0 12px}.tday .lvb svg{width:48px;height:48px;display:block}.tday b{font-family:Fredoka,sans-serif;font-size:calc(20px*var(--fs));font-weight:600}
 .mist{font-weight:800;margin:4px 0 2px}
-.mper{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px;font-size:14px}.mper span{display:flex;align-items:center;gap:4px}
+.mper{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px;font-size:calc(14px*var(--fs))}.mper span{display:flex;align-items:center;gap:4px}
 @media (prefers-reduced-motion:reduce){.dance,.shake .gift{animation:none}}
 </style>
 <div id="done" hidden role="dialog" aria-label="Training klaar">
@@ -657,6 +693,114 @@ details[open]>summary .chev{transform:rotate(-135deg);margin-top:6px}
   </div>
 </div>
 
+<style>
+/* ===== vaste balk, lage kop, vossenhol ===== */
+:root{--nav:calc(72px + env(safe-area-inset-bottom))}
+html{scroll-padding-top:12px}
+.wrap{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+header,header.compact{padding:calc(10px + env(safe-area-inset-top)) 0 34px}
+header[hidden]{display:none}
+header h1{font-size:26px}header p{display:none}
+header .range{height:44px}header .hfox{width:42px;bottom:6px}
+main.wrap{padding-top:14px;padding-bottom:calc(var(--nav) + 34px)}
+section{margin-top:18px}
+nav{--p:max(8px,calc(50% - 372px));position:fixed;left:0;right:0;bottom:0;margin:0;z-index:8;gap:0;border-radius:20px 20px 0 0;padding:6px var(--p) calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px #0003}
+nav button{position:relative;flex:1 1 0;display:grid;justify-items:center;align-content:center;gap:2px;min-height:60px;padding:0;font-size:calc(14px*var(--fs));color:var(--soft);overflow:visible}
+nav button[aria-selected=true]{background:light-dark(#fff2e8,#3a2a22);color:var(--fox2)}
+.ni{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-selected=true] .ni,nav button[aria-selected=true] .tdot{visibility:hidden}
+nav .tdot{position:absolute;top:7px;left:calc(50% + 9px);width:13px;height:13px;margin:0}
+.navfox{position:absolute;z-index:1;pointer-events:none;width:48px;height:48px;top:-13px;margin-left:-24px;left:calc(var(--p) + (100% - 2*var(--p))*(var(--i,0) + .5)/4);transition:left .55s cubic-bezier(.45,.05,.3,1)}
+.navfox svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.nsk *{fill:none;stroke-linecap:round}.nsk .lat{stroke:var(--berry);stroke-width:2.2;opacity:0}.nsk .puf circle{fill:#9fc6e6;opacity:0}
+.nsk .paw{stroke:var(--fx,#ee6a1f);stroke-width:4;opacity:0;transform-origin:27px 27px}
+.navfox.gaat{animation:ski .6s ease-in-out}.navfox.gaat .lat,.navfox.gaat .puf circle{opacity:1}
+.navfox.links{animation-name:skil}
+@keyframes ski{30%{transform:rotate(9deg) translateY(-3px)}70%{transform:rotate(-4deg)}}
+@keyframes skil{0%{transform:scaleX(-1)}30%{transform:scaleX(-1) rotate(9deg) translateY(-3px)}99%{transform:scaleX(-1)}}
+nav:has(#chdot:not([hidden])) .paw{opacity:1;animation:zwaai .5s ease-in-out infinite alternate}
+@keyframes zwaai{from{transform:rotate(-14deg)}to{transform:rotate(22deg)}}
+.fmsg{margin:0 0 12px;font-weight:800;color:var(--fox2)}.fmsg[hidden]{display:none}
+/* thuis */
+.who{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px 12px;padding:0 16px;position:relative}.who::-webkit-scrollbar{display:none}
+.who button{flex:none}
+.thero{display:flex;align-items:center;gap:14px}.thero .vos{width:72px;flex:none}.thero h2{margin:0;line-height:1.15}
+#dur{margin:4px 0 0;color:var(--soft);font-weight:700}
+#traincard .go{margin:14px 0 18px}
+.trow{border-top:1px solid var(--line)}.trow[hidden]{display:none}
+.trow>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:52px;font-weight:800}
+.trow>summary::-webkit-details-marker{display:none}
+.trow>summary span{flex:1}.trow>summary em{font-style:normal;color:var(--soft);font-weight:700;text-align:right}
+.trow>summary::after{content:"";flex:none;width:9px;height:9px;border-right:2.5px solid var(--soft);border-bottom:2.5px solid var(--soft);transform:rotate(45deg) translate(-2px,-2px);margin:0 4px}
+.trow[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+.trow summary:focus-visible,.chm summary:focus-visible{outline:3px solid var(--berry);outline-offset:-2px;border-radius:10px}
+.tin{padding:2px 0 14px}.tin .goalpick{margin:0;padding:0;background:none}.tin .goalpick>div{margin:0}
+#rests button{flex:1}
+#traincard .welp{background:none;border-top:1px solid var(--line);border-radius:0;margin:0;padding:10px 0;flex-direction:row-reverse}#traincard .welp>span:last-child{flex:1}
+#traincard .welp b{font:800 calc(16px*var(--fs)) Nunito,sans-serif}
+#traincard .safe{margin-top:14px}
+.strip button{width:calc(96px*var(--fs))}
+/* duels */
+.seg{display:flex;background:var(--line);border-radius:14px;padding:4px;gap:4px;margin-bottom:12px}
+.seg button{flex:1;background:none;color:var(--ink);font:600 calc(16px*var(--fs)) Fredoka,sans-serif;border-radius:11px;padding:0 4px}
+.seg button[aria-selected=true]{background:var(--sel);color:#fff}:root .seg button[aria-selected=true]{background:light-dark(#1b2a4a,#c9500f)}
+#zwho{margin:0 0 12px;color:var(--soft)}
+#dares,#vosdare{margin-top:0;margin-bottom:14px}
+#v-chal:not([data-s=zelf]) :is(.zelf,#dares,#vosdare,.cgrid),#v-chal[data-s=zelf] :is(#famsec,#localscore),#v-chal[data-s=nieuws] #localscore,#v-chal[data-s=nieuws] #famin>:not(.nw),#v-chal[data-s=fam] #famin>.nw{display:none}
+#v-chal #famsec{margin-top:0}
+.cgrid{margin-top:0;gap:10px}
+.ch{grid-template-columns:52px minmax(0,1fr) auto;gap:4px 12px;padding:12px 14px 4px;border-radius:18px}
+.ch>svg,.ch span>svg{width:52px;display:block}
+.ch h3{font-size:calc(18px*var(--fs))}.ch .big{font:700 calc(16px*var(--fs)) Nunito,sans-serif;color:var(--soft)}
+.ch .recl{margin:0;color:var(--soft);font-weight:700;font-size:calc(14px*var(--fs))}
+.ch .chgo{min-height:48px}
+.chm{grid-column:1/-1}.chm summary{cursor:pointer;color:var(--soft);font-weight:700;font-size:calc(14px*var(--fs));min-height:44px;display:flex;align-items:center;list-style:none;text-decoration:underline}.chm summary::-webkit-details-marker{display:none}
+.chm[open]{padding-bottom:10px}.chm p{margin:0 0 4px}
+.pinfo summary,details.goal>summary{min-height:44px;display:flex;align-items:center}
+.miss button{width:44px;height:44px}
+.dare{flex-wrap:wrap}.dare span{flex:1 1 150px}
+#vosnext{margin:18px 0 8px}
+/* mijn vos */
+#v-vos{padding:0 0 var(--nav)}
+.thero .vos,.bfox,header .hfox,.holfox{overflow:visible}
+#v-vos .rbar+.room,.room{margin-top:0}
+#hol{display:flex;justify-content:center;align-items:flex-end;min-height:calc(100dvh - var(--nav) + 20px);margin-bottom:-20px;padding-top:env(safe-area-inset-top);overflow:hidden;background:#a86f42}
+#hol[hidden]{display:none}
+.holin{position:relative;flex:none;width:min(100vw,max(340px,calc((100dvh - var(--nav))*.5652)));aspect-ratio:390/690;margin-bottom:20px}
+.holbg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.holfox{position:absolute;left:19%;top:49.300%;width:64.100%;pointer-events:none;animation:adem 3.4s ease-in-out infinite;transform-origin:50% 100%}
+.holfox.dance{animation:vdance .65s ease-in-out 4}
+@keyframes adem{50%{transform:scaleY(1.015)}}
+.hb{position:absolute;background:none;color:#1b2a4a;padding:0;min-height:0;border-radius:16px;-webkit-tap-highlight-color:transparent}
+.hb:focus-visible{outline-color:#ffd34d}
+.hb .sign{position:absolute;left:50%;bottom:0;transform:translateX(-50%);white-space:nowrap;background:#fff;border:2px solid #1b2a4a;border-radius:10px;padding:1px 10px;font:600 calc(15px*var(--fs))/1.5 Fredoka,sans-serif;transition:transform .15s}
+.hb:active .sign{transform:translateX(-50%) scale(1.08);background:#ffe9b0}
+.hb.plate{z-index:2}.hb.plate .sign{background:#1b2a4a;color:#fff;border-color:#ffd34d;bottom:4px;font-size:calc(18px*var(--fs));padding:3px 18px}
+#hb-verrassing,#hb-logboek,#hb-inst{z-index:1}
+#holaai{z-index:1}
+#holgift{position:absolute;left:14%;top:4%;width:72%;opacity:.75}#holgift svg{width:100%;height:auto;display:block}
+#holgift.pend{opacity:1;animation:shake 1.6s ease-in-out infinite}
+.gear{position:absolute;left:50%;top:4%;width:46%;transform:translateX(-50%);background:#fff;border:2px solid #1b2a4a;border-radius:50%;padding:5px;fill:none;stroke:#1b2a4a;stroke-width:2;stroke-linecap:round}
+.rbar{padding-top:calc(10px + env(safe-area-inset-top));position:sticky;top:0;z-index:5;background:var(--bg);padding-bottom:8px}.rbar[hidden],.room[hidden]{display:none}
+#rback{display:inline-flex;align-items:center;gap:6px;background:var(--card);color:var(--ink);border:2px solid var(--line);font:600 calc(17px*var(--fs)) Fredoka,sans-serif;padding:0 16px 0 10px;min-height:48px}
+#rback svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.room{padding-bottom:26px}.room>:first-child{margin-top:6px}.room details.fold{margin-top:12px}
+.ksc{position:relative;height:200px;margin:-18px -18px 14px;border-radius:20px 20px 0 0;overflow:hidden}.kbg{position:absolute;inset:0;width:100%;height:100%}
+#vossec .ksc .big{position:absolute;left:50%;bottom:6px;width:180px;margin-left:-90px;background:none;padding:0;overflow:visible}
+.kast{grid-template-columns:repeat(auto-fill,minmax(calc(92px*var(--fs)),1fr))}
+.verzg{grid-template-columns:repeat(auto-fill,minmax(calc(100px*var(--fs)),1fr))}
+#foxpick .fgrid{grid-template-columns:repeat(auto-fill,minmax(calc(98px*var(--fs)),1fr))}
+.bfox{width:130px;display:block;margin:0 auto}#boxwait{text-align:center;font-weight:800;margin:8px 0}#boxwait:empty{display:none}
+.setr{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;border-top:1px solid var(--line);font-weight:800}
+.sndb.sset{position:static;background:var(--bg);color:var(--ink);border:2px solid var(--line);text-decoration:none}
+.fsb{display:flex;gap:6px}.fsb button{min-width:60px;background:var(--bg);color:var(--ink);border:2px solid var(--line);font:600 18px Fredoka,sans-serif}.fsb button+button{font-size:23px}.fsb button[aria-pressed=true]{border-color:var(--fox);background:light-dark(#fff2e8,#3a2a22)}
+@media(orientation:landscape) and (max-height:500px){:root{--nav:calc(56px + env(safe-area-inset-bottom))}nav button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px}.navfox{width:42px;height:42px;top:-24px;margin-left:-21px}nav button[aria-selected=true] .ni{visibility:visible}nav .tdot{left:calc(50% - 30px);top:4px}header,header.compact{padding:6px 0 22px}}
+@media(prefers-reduced-motion:reduce){.navfox,.paw,.holfox,#holgift{animation:none!important;transition:none!important}}
+#hb-inst .sign,#hb-logboek .sign{left:auto;right:0;transform:none}#hb-verrassing .sign{left:0;transform:none}
+#hb-inst:active .sign,#hb-logboek:active .sign,#hb-verrassing:active .sign{transform:scale(1.05)}
+.hb.plate{min-height:46px}
+:root{--sel:light-dark(#1b2a4a,#c9500f)}
+</style>
 <script>
 {
 const P={
@@ -851,16 +995,19 @@ function usePlan(){return !!planOf(act)&&!chOf(act).free}
 function cfg(){if(usePlan()){const n=weekNo(act),x=n>8?PLAN[6]:PLAN[n-1];return {n:n>8?'Onderhoud':`Week ${n}`,w:x[0],r:x[1]}}return LV[lvl]}
 function renderPlan(){const box=$('planbox'),c=chOf(act),p=planOf(act),pu=usePlan();
 if(pu){const n=weekNo(act),x=cfg();box.innerHTML=`<div class="pl"><div class="plh"><b>${n>8?'Plan klaar: onderhoud':`Week ${n} van 8`}</b><span>${x.w} sec per oefening · ${x.r} rondes${n===8?' · rustweek voor de vakantie':''}</span></div><div class="pdots">${PLAN.map((_,i)=>`<i class="${i<n?'on':''} ${i===7?'rw':''}"></i>`).join('')}</div><div class="prow"><button type="button" class="ghost" data-sh="-1"${n<=1?' disabled':''}>Te zwaar</button><button type="button" class="ghost" data-sh="1"${n>=8?' disabled':''}>Te makkelijk</button></div></div>`}
-else if(!p){box.innerHTML=`<div class="pl intake"><b>Start je 8-wekenplan</b><span>Doe eerst de intake: twee korte testjes (muurzit en plank). Dan weet VosFit in welke week je begint.</span><button type="button" class="go2" id="intgo">Doe de intake</button></div><p class="meta" style="text-align:left;margin:12px 0 6px">Of kies zelf een tempo:</p>`}
+else if(!p){box.innerHTML=`<div class="pl intake"><b>Start je 8-wekenplan</b><span>Doe eerst de intake: twee korte testjes (muurzit en plank). Dan weet VosFit in welke week je begint.</span><button type="button" class="go2" id="intgo">Doe de intake</button></div>`}
 else box.innerHTML='';
-$('levels').hidden=pu;$('freetog').hidden=!p;$('freetog').textContent=pu?'Liever zelf een tempo kiezen':'Terug naar mijn 8-wekenplan';renderLevels()}
+$('ttempo').hidden=pu;$('freetog').hidden=!p;$('freetog').textContent=pu?'Liever zelf een tempo kiezen':'Terug naar mijn 8-wekenplan';renderLevels()}
 $('planbox').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='intgo'){chalOpen('in1');return}const sh=+b.dataset.sh;if(!sh)return;const p=planOf(act);p.o+=sh;saveCh();renderPlan()});
 $('freetog').addEventListener('click',()=>{const c=chOf(act);c.free=!c.free;saveCh();renderPlan()});
-$('goalbox').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;if(b.dataset.g==='~'){goalEdit=true;renderGoal();return}const c=chOf(act);c.goal=b.dataset.g;goalEdit=false;saveCh();renderGoal();renderToday()});
+$('goalbox').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const c=chOf(act);c.goal=b.dataset.g;$('tdoel').open=false;saveCh();renderGoal();renderToday()});
 $('welptog').addEventListener('click',()=>{const c=chOf(act);c.welp=!c.welp;saveCh();renderWelp();renderStrip();renderLevels()});
 $('wkx').addEventListener('click',e=>{if(!e.target.closest('#wkxok'))return;const c=chOf(act);c.wkx=wkDone()?0:weekStart();saveCh();renderWkx();renderToday()});
 function renderLevels(){$('levels').innerHTML=LV.map((l,i)=>`<button aria-pressed="${i===lvl}" data-l="${i}"><b>${l.n}</b><small>${l.w} sec · ${l.r} rondes</small></button>`).join('');
-$('dur').textContent=isWelp()?`Vossenwelp: ongeveer ${mins()} minuten · warming-up, ${WELP.size} oefeningen en rekken`:`Ongeveer ${mins()} minuten · warming-up, ${STR.length} oefeningen en rekken`}
+$('dur').textContent=`${isWelp()?'Vossenwelp · ':usePlan()?cfg().n+' · ':''}${mins()} min · ${isWelp()?WELP.size:STR.length} oefeningen`;renderRows()}
+function renderRows(){const p=planOf(act),n=weekNo(act),nm=actName()==='Ik'?'':', '+actName(),td=mine().some(x=>new Date(x.t).toDateString()===new Date().toDateString()),g=goalOf();
+$('thi').textContent=td?`Lekker getraind${nm}!`:`Klaar voor vandaag${nm}?`;
+$('tplanv').textContent=!p?'Doe de intake':!usePlan()?'Staat uit':n>8?'Klaar':`Week ${n} van 8`;$('ttempov').textContent=LV[lvl].n;$('trustv').textContent=REST+' sec';$('tdoelv').textContent=g?g.n:'Kies je doel'}
 $('levels').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lvl=+b.dataset.l;try{localStorage.setItem('skiklaar-lvl',lvl)}catch(x){}renderLevels()});
 
 function renderStrip(){const wp=isWelp();$('strip').innerHTML=EX.filter(e=>!wp||e.wu||e.r||WELP.has(e.n)).map(e=>`<button type="button" data-x="${EX.indexOf(e)}" aria-pressed="false"><div class="pic">${fig(e)}</div>${e.n}</button>`).join('')}
@@ -870,6 +1017,8 @@ SKI.forEach((d,i)=>{if(d.lv!==lv)return;ph+=`<div class="ski" id="ski${i}"><svg 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 function weekStart(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime()}
 let logAll=false;
+// menu: huidige tab, kamer in het vossenhol en scrollplek per tab
+const NI={thuis:0,piste:1,chal:2,vos:3},tabY={};let curV='thuis',curR='',navT=0;
 function renderLog(){log.sort((a,b)=>b.t-a.t);syncProfiles();const M=mine(),ws=weekStart(),n=M.filter(x=>x.t>=ws).length;
 const sk=streakOf(act),yd=M.some(x=>{const d=new Date(x.t),y=new Date();y.setDate(y.getDate()-1);return d.toDateString()===y.toDateString()}),td=M.some(x=>new Date(x.t).toDateString()===new Date().toDateString());
 $('wk').textContent=(n===0?'Nog geen training. Doel: 3 per week.':n>=3?`${n} trainingen. Doel gehaald!`:`${n} van de 3 trainingen.`)+(td?' Vandaag al getraind, morgen rust!':yd?' Gisteren getraind? Vandaag is een prima rustdag.':'');
@@ -900,6 +1049,8 @@ const n=mine().length,nx=ITEMS.find(i=>i.at>n),prev=[...ITEMS].reverse().find(i=
 $('vosnext').textContent=nx?`Nog ${nx.at-n} ${nx.at-n===1?'training':'trainingen'} tot: ${nx.n}`:'Alles verdiend! Jij bent een echte VosFit-kampioen.';
 const lo=prev?prev.at:0,hi=nx?nx.at:n||1;$('vosbar').style.width=(nx?Math.round((n-lo)/(hi-lo)*100):100)+'%';
 const VB={bril:'11 5 18 10',sjaal:'12 19 17 12',muts:'10 -1.5 20 13',ski:'27 5 14 34',choco:'3.5 24.5 12 13.5',medaille:'14 21 12 12',goud:'11 4 18 10'};
+$('holkap').innerHTML=ITEMS.map((i,x)=>`<path d="M${48+x*49} 234v10" stroke="#e5b33a" stroke-width="4" stroke-linecap="round"/><svg x="${24+x*49}" y="245" width="48" height="38" viewBox="${VB[i.id]}" opacity="${got(i)?1:.28}"><use href="#v-${i.id}" width="40" height="40"/></svg>`).join('');
+const fo=foxOf();$('hb-vos').querySelector('.sign').textContent=fo.n||FOXES[fo.k].n;$('navfox').style.cssText=foxVars(fo.k)+';--i:'+(NI[curV]||0);
 $('items').innerHTML=ITEMS.map(i=>{const g=got(i),ic=`<svg viewBox="${VB[i.id]}" aria-hidden="true"><use href="#v-${i.id}" width="40" height="40"/></svg>`;return g?`<button class="got" data-it="${i.id}" aria-pressed="${!hide.has(i.id)}">${ic}${i.n}<small>verdiend</small></button>`:`<button class="lock" disabled>${ic}${i.n}<small>na ${i.at} trainingen</small></button>`}).join('')}
 $('items').addEventListener('click',e=>{const b=e.target.closest('button[data-it]');if(!b)return;const id=b.dataset.it;hide.has(id)?hide.delete(id):hide.add(id);try{localStorage.setItem(hkey(),JSON.stringify([...hide]))}catch(x){}renderFox()});
 
@@ -956,10 +1107,8 @@ function foxDance(sel){if(RM)return;document.querySelectorAll(sel).forEach(el=>{
 // ===== doel =====
 const GOALS=[{k:'blauw',n:'Lekker leren skiën',lv:0},{k:'rood',n:'Rode piste zonder stoppen',lv:1},{k:'zwart',n:'Mijn eerste zwarte piste',lv:3},{k:'bult',n:'Bulten overleven',lv:3}];
 const goalOf=(pid=act)=>GOALS.find(g=>g.k===chOf(pid).goal)||null;
-let goalEdit=false;
 function renderGoal(){const el=$('goalbox');if(!el)return;const g=goalOf();
-if(g&&!goalEdit){el.innerHTML=`<div class="goalrow"><span>Mijn doel: <b>${esc(g.n)}</b></span><button type="button" class="linkb" data-g="~">Wijzig</button></div>`;return}
-el.innerHTML=`<div class="goalpick"><b>Wat is jouw doel op de piste?</b><div>${GOALS.map(x=>`<button type="button" data-g="${x.k}" aria-pressed="${!!g&&g.k===x.k}">${x.n}</button>`).join('')}</div></div>`}
+el.innerHTML=`<div class="goalpick"><div>${GOALS.map(x=>`<button type="button" data-g="${x.k}" aria-pressed="${!!g&&g.k===x.k}">${x.n}</button>`).join('')}</div></div>`;renderRows()}
 
 // ===== vossenwelp =====
 const WELP=new Set(['Squat','Muurzit','Uitvalspas','Zijwaartse uitvalspas','Vliegtuigje','Plank','Zijplank','Op één been']);
@@ -1016,8 +1165,11 @@ saveCh();return res}
 const GIFT='<svg class="gift" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="26" width="48" height="32" rx="4" fill="#ee6a1f"/><rect x="5" y="18" width="54" height="11" rx="3" fill="#d8324f"/><rect x="28" y="18" width="8" height="40" fill="#ffd34d"/><path d="M32 18c-6-10-16-8-13-2 2 3 8 2 13 2zM32 18c6-10 16-8 13-2-2 3-8 2-13 2z" fill="#ffd34d"/></svg>';
 function boxUI(el){const n=boxPending();if(n<=0){el.innerHTML='';el.hidden=true;return}el.hidden=false;
 el.innerHTML=`<button type="button" class="boxbtn">${GIFT}<span><b>${n>1?`${n} verrassingen!`:'Verrassing!'}</b><small>Tik om open te maken</small></span></button><div class="boxres" hidden></div>`;
-el.querySelector('.boxbtn').addEventListener('click',e=>{const bt=e.currentTarget;bt.disabled=true;bt.classList.add('shake');setTimeout(()=>{const r=openBox();const rs=el.querySelector('.boxres');if(r){rs.innerHTML=r.html;rs.hidden=false;confetti(el.closest('#done')?'dconf':'pconf');beep(880,160);setTimeout(()=>beep(1320,260),180);foxDance('#done .vos,#vossec .vos')}bt.remove();renderVerz();if(boxPending()>0){const more=document.createElement('button');more.type='button';more.className='linkb';more.textContent='Nog een verrassing openen';more.addEventListener('click',()=>boxUI(el));el.appendChild(more)}},800)})}
-function renderVerz(){const el=$('verz');if(!el)return;const b=boxOf(),sg=sbGot().map(x=>x.id);boxUI($('vbox'));
+el.querySelector('.boxbtn').addEventListener('click',e=>{const bt=e.currentTarget;bt.disabled=true;bt.classList.add('shake');setTimeout(()=>{const r=openBox();const rs=el.querySelector('.boxres');if(r){rs.innerHTML=r.html;rs.hidden=false;confetti(el.closest('#done')?'dconf':'pconf');beep(880,160);setTimeout(()=>beep(1320,260),180);foxDance('#done .vos,#boxsec .vos')}bt.remove();renderVerz(el.id==='vbox');if(boxPending()>0){const more=document.createElement('button');more.type='button';more.className='linkb';more.textContent='Nog een verrassing openen';more.addEventListener('click',()=>boxUI(el));el.appendChild(more)}},800)})}
+function renderVerz(keep){const el=$('verz');if(!el)return;const b=boxOf(),sg=sbGot().map(x=>x.id),pn=boxPending(),nx=5-mine().length%5;if(!keep)boxUI($('vbox'));
+const sh=[...SBG.map(x=>[sg.includes(x.id),sbIcon(x,sg.includes(x.id))]),...PINS.map(p=>[b.pins.includes(p.id),pinIcon(p,b.pins.includes(p.id))])].sort((x,y)=>y[0]-x[0]).slice(0,6);
+$('holbad').innerHTML=sh.map(([on,ic],i)=>ic.replace('<svg ',`<svg x="${212+i%3*54}" y="${i<3?22:96}" width="44" height="44" opacity="${on?1:.6}" `)).join('');
+$('holgift').innerHTML=GIFT;$('holgift').className=pn>0?'pend':'';$('boxwait').textContent=pn>0?'':`Nog ${nx} ${nx===1?'training':'trainingen'} tot je volgende verrassing.`;
 $('verzg').innerHTML=SBG.map(x=>{const on=sg.includes(x.id);return `<div class="vz ${on?'':'off'}">${sbIcon(x,on)}<b>${x.n}</b><small>${on?'verdiend':x.d}</small></div>`}).join('')+PINS.map(p=>{const on=b.pins.includes(p.id);return `<div class="vz ${on?'':'off'}">${pinIcon(p,on)}<b>${on?p.n:'Speld'}</b><small>${on?'uit een verrassing':'nog geheim'}</small></div>`}).join('');
 $('verzj').innerHTML=b.jk.length?`<details><summary>Grappenboek (${b.jk.length}) · tik om te lezen</summary><ul>${b.jk.map(i=>`<li>${esc(JOKES[i])}</li>`).join('')}</ul></details>`:'<p class="meta" style="text-align:left;margin:8px 0 0">Na elke 5 trainingen krijg je een verrassing: een speld of een vossengrap.</p>'}
 
@@ -1047,7 +1199,8 @@ if(SW.has(s.e.a)&&sec===Math.round(s.d/2))say(s.e.a==='balans'?'Wissel van been!
 else if(s.p==='werk'&&s.d>=30&&sec===10)say(pickLn('cheer'))}
 
 // profielenbalk
-function renderWho(){$('who').innerHTML='<b>Wie traint?</b>'+PR.map(p=>`<button type="button" data-p="${esc(p.id)}" aria-pressed="${p.id===act}">${foxIcon(foxOf(p.id).k)} ${esc(p.n)}</button>`).join('')+'<button type="button" class="add" data-p="+">+ Erbij</button><button type="button" class="add" data-p="~">Wijzig</button>'}
+function renderWho(){const wsl=$('who').scrollLeft;$('who').innerHTML=PR.map(p=>`<button type="button" data-p="${esc(p.id)}" aria-pressed="${p.id===act}">${foxIcon(foxOf(p.id).k)} ${esc(p.n)}</button>`).join('')+'<button type="button" class="add" data-p="+">+ Erbij</button><button type="button" class="add" data-p="~">Wijzig</button>';$('who').scrollLeft=wsl;if(whoAct!==act){whoAct=act;const a=$('who').querySelector('[aria-pressed=true]');if(a)$('who').scrollLeft=a.offsetLeft-16}}
+let whoAct='';
 let editing=null;
 $('who').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;const v=b.dataset.p;
 if(v==='+'||v==='~'){editing=v==='+'?'new':act;$('pnm').value=v==='+'?'':actName();$('pdel').hidden=v==='+'||PR.length<2;$('pform').hidden=false;$('pnm').focus();return}
@@ -1079,7 +1232,7 @@ MP.forEach((p,i)=>{const lm=i in LM,done=i<=pos;o+=`<circle cx="${f(p[0])}" cy="
 if(lm){const r=p[0]>180||i===STOPS;o+=`<text x="${f(p[0]+(r?-12:12))}" y="${f(p[1]+4)}" text-anchor="${r?'end':'start'}">${LM[i]}</text>`}});
 o+=`<path d="M180 34 v-20 l13 5 l-13 5" fill="#d8324f" stroke="#1b2a4a" stroke-width="1.4"/>`;
 const c=MP[pos],lr=!(c[0]>180||pos===STOPS);o+=`<svg class="vos" x="${f(lr?c[0]-46:c[0]-2)}" y="${f(c[1]-42)}" width="48" height="48" viewBox="0 0 40 40">${foxInner()}</svg>`;
-$('map').innerHTML=o}
+$('map').innerHTML=o;$('holmap').innerHTML=`<svg x="26" y="28" width="144" height="134" viewBox="0 60 360 335" preserveAspectRatio="xMidYMid slice">${o.replaceAll('msky','msky2').replace(/<text.*?<\/text>/g,'')}</svg>`}
 
 // uitdagingen
 let CH={};try{CH=JSON.parse(localStorage.getItem('vosfit-ch')||'{}')}catch(e){CH={}}
@@ -1101,7 +1254,7 @@ function renderVosDare(){const el=$('vosdare');if(!el)return;const fam=famOf(act
 if(fam.length){el.innerHTML='';return}const c=chOf(act),v=vosDare(),f=foxOf(),nm=esc(f.n||FOXES[f.k].n);
 el.innerHTML=c.vd&&c.vd.d===today()?`<div class="dare ok">${foxIcon(f.k,'mfox')}<span>Vos-uitdaging van vandaag gedaan. ${nm} is trots. Een beetje.</span></div>`:`<div class="dare vd">${foxIcon(f.k,'mfox')}<span>${nm} daagt je uit: ${v[1]}! <i>"${esc(vosMsg())}"</i><small class="sub">${v[0]==='training'?'Doe vandaag een training.':chOf(act)[v[2]]?`Versla je eigen record van ${chOf(act)[v[2]]} sec.`:'Zet je eerste record neer.'}</small></span><button data-vd="1">Doe het nu</button></div>`}
 function renderChal(){const c=chOf(act),s=streakOf(act),w=weekOf(act);$('chwho').textContent=actName();
-const done=c.pd===today();$('plt').textContent=`Niveau ${c.pl+1} · ${plTarget(c.pl)} sec`;$('plp').textContent=done?'Ladder vandaag gelukt! Morgen 5 seconden langer. Nu nog je plank-record verbeteren?':'Houd de plank vol tot de tijd op is en ga dan door voor je record.';$('plgo').disabled=false;$('plgo').textContent=done?'Ga voor je plank-record':'Start plank';
+const done=c.pd===today();$('plt').textContent=`Niveau ${c.pl+1} · ${plTarget(c.pl)} sec`;$('plp').textContent=done?'Ladder vandaag gelukt! Morgen 5 seconden langer. Nu nog je plank-record verbeteren?':'Houd de plank vol tot de tijd op is en ga dan door voor je record.';$('plgo').disabled=false;$('plgo').textContent=done?'Record':'Start';$('plgo').setAttribute('aria-label',done?'Ga voor je plank-record':'Start Plank-ladder');
 $('prt').textContent=c.pr?`Plank-record: ${c.pr} sec`:'Nog geen plank-record';$('prrs').hidden=!c.pr;$('prrs').textContent='Plank-record wissen';
 $('wbt').textContent=c.wb?`${c.wb} sec`:'Nog geen record';$('wbrs').hidden=!c.wb;$('wbrs').textContent='Record wissen';$('plrs').hidden=!c.pl;$('plrs').textContent='Niveau terugzetten';$('wbp').textContent='Zo lang mogelijk in je muurzit. Stop als je niet meer kunt.';
 ['zp','eb'].forEach(m=>{$(m+'t').textContent=c[m]?`${c[m]} sec`:'Nog geen record';$(m+'rs').hidden=!c[m];$(m+'rs').textContent='Record wissen'});
@@ -1194,7 +1347,7 @@ let ws=0;
 const WS=[
 ()=>`<svg class="wf vos" viewBox="0 0 40 40" aria-hidden="true">${foxInner()}</svg><h2>Hoi, ik ben je vos!</h2><p>Met VosFit word je thuis sterk voor de wintersport. Met korte trainingen, zonder spullen. En op de piste heb ik leuke oefeningen voor je.</p>`,
 ()=>`<svg class="wf" viewBox="0 0 100 100" aria-hidden="true" style="background:#fff;border-radius:24px;color:#1b2a4a"><g class="fig">${body(EX.find(e=>e.n==='Squat'),.6)}</g></svg><h2>Zo werkt een training</h2><ul><li>Eerst 2,5 minuut opwarmen</li><li>Dan de oefeningen met een timer, ik vertel wat je moet doen</li><li>Tot slot rustig rekken</li><li>Pijn in een gewricht? Stop die oefening</li></ul>`,
-()=>`<svg class="wf vos" viewBox="0 0 40 40" aria-hidden="true">${foxInner()}</svg><h2>Wie gaat er trainen?</h2><p>Vul je naam in. Gezinsleden voeg je later toe bij "Wie traint?".</p><input id="wname" maxlength="20" placeholder="Je naam" aria-label="Je naam" value="${esc(actName()==='Ik'?'':actName())}">`
+()=>`<svg class="wf vos" viewBox="0 0 40 40" aria-hidden="true">${foxInner()}</svg><h2>Wie gaat er trainen?</h2><p>Vul je naam in. Gezinsleden voeg je later toe op Thuis, met + Erbij.</p><input id="wname" maxlength="20" placeholder="Je naam" aria-label="Je naam" value="${esc(actName()==='Ik'?'':actName())}">`
 ];
 function wRender(){$('wslide').innerHTML=WS[ws]();$('wdots').innerHTML=WS.map((_,i)=>`<i class="${i===ws?'on':''}"></i>`).join('');$('wnext').textContent=ws<WS.length-1?'Volgende':'Start mijn intake';$('wskip').textContent=ws<WS.length-1?'Overslaan':'Later, eerst rondkijken'}
 function wDone(intake){const i=$('wname');if(i&&i.value.trim()){const p=PR.find(q=>q.id===act);if(p){p.n=i.value.trim().slice(0,20);saveProf()}}try{localStorage.setItem('vosfit-welcome','1')}catch(e){}$('welcome').hidden=true;document.documentElement.style.overflow='';renderLog();if(intake&&!planOf(act))chalOpen('in1')}
@@ -1227,7 +1380,7 @@ const VCOL={rood:'#ee6a1f',sneeuw:'#ffffff',zilver:'#9aa6b8'};
 const famOf=id=>chOf(id).fam||null;
 let famView='start',famColor='rood',famBusy=false,lastBoard=null;
 try{lastBoard=JSON.parse(localStorage.getItem('vosfit-board')||'null')}catch(e){}
-const fmsg=t=>{$('fmsg').textContent=t||''};
+const fmsg=t=>{document.querySelectorAll('.fmsg').forEach(e=>{e.textContent=t||'';e.hidden=!t})};
 const errNl=e=>({code_onbekend:'Deze code bestaat niet. Controleer de letters.',familie_vol:'Deze familie is vol.',niet_herkend:'Je telefoon wordt niet meer herkend. Doe opnieuw mee met de code.',te_veel:'Even rustig aan, probeer het later nog eens.',geen_beheerder:'Alleen de maker van de familie kan dit.',niet_toegestaan:'Dat kan helaas niet.'})[e.message]||(e.name==='AbortError'||e instanceof TypeError?'Geen verbinding met de familie. Probeer het straks opnieuw.':'Er ging iets mis. Probeer het straks opnieuw.');
 // wachtrij
 let Q=[];try{Q=JSON.parse(localStorage.getItem('vosfit-q')||'[]')}catch(e){Q=[]}
@@ -1260,9 +1413,9 @@ async function pushDisable(){pushOn=false;pushHide=true;savePush();for(const p o
 const night=()=>{const h=new Date().getHours();return h>=20||h<8};
 function pushCard(){if(pushActive()||pushHide)return '';if(!pushCan())return isApple()&&!isApp()?`<div class="goal"><b>Meldingen op je iPhone</b><p style="margin:6px 0 0">Wil je een seintje als iemand je uitdaagt? Zet VosFit eerst op je beginscherm: tik in Safari op de deelknop en kies <b style="font:inherit;font-weight:800">Zet op beginscherm</b>. Open VosFit daarna met het icoon.</p><button class="linkb" data-push="hide">Niet nu</button></div>`:'';
 return `<div class="goal"><b>Mis geen uitdaging</b><p style="margin:6px 0 8px">Krijg een melding als iemand je uitdaagt of jouw uitdaging heeft gedaan. Tussen 20.00 en 8.00 uur blijft het stil.</p><button class="big" style="width:100%" data-push="on">Zet meldingen aan</button><button class="linkb" data-push="hide">Niet nu</button></div>`}
-function pushRow(){if(!pushCan())return isApple()&&!isApp()?'<p style="margin:0;color:var(--soft);font-size:14px">Meldingen werken op iPhone en iPad alleen als VosFit op je beginscherm staat.</p>':'';return pushActive()?'<button class="big ghost" data-push="off">Meldingen uitzetten op dit toestel</button>':'<button class="big ghost" data-push="on">Meldingen aanzetten op dit toestel</button>'}
+function pushRow(){if(!pushCan())return isApple()&&!isApp()?'<p style="margin:0;color:var(--soft);font-size:calc(14px*var(--fs))">Meldingen werken op iPhone en iPad alleen als VosFit op je beginscherm staat.</p>':'';return pushActive()?'<button class="big ghost" data-push="off">Meldingen uitzetten op dit toestel</button>':'<button class="big ghost" data-push="on">Meldingen aanzetten op dit toestel</button>'}
 // tik op een melding: naar het juiste profiel en de uitdagingen
-function openFor(mid){if(!$('play').hidden||!$('chal').hidden)return;const p=PR.find(q=>famOf(q.id)&&famOf(q.id).mid===mid);if(!p)return;if(p.id!==act){act=p.id;saveProf();loadHide();renderLog()}show('chal')}
+function openFor(mid){if(!$('play').hidden||!$('chal').hidden)return;const p=PR.find(q=>famOf(q.id)&&famOf(q.id).mid===mid);if(!p)return;if(p.id!==act){act=p.id;saveProf();loadHide();renderLog()}duelTab('zelf');show('chal',true)}
 try{navigator.serviceWorker&&navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.vosfit==='open')openFor(e.data.mid)})}catch(e){}
 const hashMid=()=>{const m=/^#voor=([0-9a-f-]{36})$/.exec(location.hash);if(!m)return '';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}return m[1]};
 addEventListener('hashchange',()=>{const m=hashMid();if(m)openFor(m)});
@@ -1299,32 +1452,32 @@ function missionHtml(b){const m=b.mission;if(!m||!m.goal)return '';const T={trai
 if(ok){const k='vosfit-mis-'+weekStart()+'-'+b.me;try{if(!localStorage.getItem(k)){localStorage.setItem(k,'1');setTimeout(()=>confetti('pconf'),200)}}catch(e){}}
 return `<div class="goal mis"><b>Familie-missie van de week</b><div class="mist">${T[m.kind]||''}</div><div class="gbar"><i style="width:${pc}%"></i></div><div class="sub" style="margin-top:4px">${m.kind==='iedereen'?`${m.done} van ${m.goal} klaar`:`${m.done} van ${m.goal}${U[m.kind]}`}</div>${ok?'<div style="margin-top:6px;font-weight:800">Missie gelukt! Samen zijn jullie een sterke roedel.</div>':''}<div class="mper">${(m.per||[]).map(x=>`<span>${foxIcon(x.color,'mfox')} ${esc(x.name)} <b>${x.n}${U[m.kind]}</b></span>`).join('')}</div></div>`}
 function myFoxNote(){const f=foxOf();return `<div style="display:flex;align-items:center;gap:8px">${foxIcon(f.k,'mfox')}<span>Je vos: <b>${esc(f.n||FOXES[f.k].n)}</b> · wijzig bij Mijn vos</span></div>`}
-let famMore=false,famRx=null;
+let famMore=false,famRx=null;const FNW='<div class="goal nw"><b>Nog geen nieuws</b><p style="margin:6px 0 0">Doe mee met een familie bij het tabje Familie. Dan zie je hier wat iedereen doet.</p></div>';
 function renderFam(){const box=$('famin');if(!box)return;const f=famOf(act);if(!f||!(lastBoard&&lastBoard.pid===act)){$('dares').innerHTML='';$('chdot').hidden=true}
 $('localscore').hidden=!!f;
-if(!f){if(famView==='make')box.innerHTML=`<p style="margin:0">Je maakt een familie als <b>${esc(actName())}</b>${actName()==='Ik'?' (pas je naam aan bij Thuis, Wie traint?)':''}. Daarna krijg je een code om te delen.</p><label>Naam van de familie<input id="fname" maxlength="40" value="${esc(actName()==='Ik'?'Onze familie':'Familie '+actName())}"></label>${myFoxNote()}<button class="big" id="fmake">Maak familie</button><button class="big ghost" data-fv="start">Terug</button>`;
-else if(famView==='join')box.innerHTML=`<p style="margin:0">Je doet mee als <b>${esc(actName())}</b>${actName()==='Ik'?' (pas je naam aan bij Thuis, Wie traint?)':''}. Vraag de code aan wie de familie heeft gemaakt.</p><label>Familiecode<input id="fcode" maxlength="8" placeholder="VOS-…" autocapitalize="characters" value="${esc(urlCode)}"></label>${myFoxNote()}<button class="big" id="fjoin">Doe mee</button><button class="big ghost" data-fv="start">Terug</button>`;
-else box.innerHTML=`<p style="margin:0">Daag opa, oma, ooms, tantes en neven uit. Iedereen traint op zijn eigen telefoon en jullie zien elkaars scores. Geen e-mail of wachtwoord nodig.</p><div class="row2"><button class="big" data-fv="make">Maak een familie</button><button class="big ghost" data-fv="join">Doe mee met code</button></div>`;return}
+if(!f){if(famView==='make')box.innerHTML=`<p style="margin:0">Je maakt een familie als <b>${esc(actName())}</b>${actName()==='Ik'?' (pas je naam aan bij Thuis, onder Wijzig)':''}. Daarna krijg je een code om te delen.</p><label>Naam van de familie<input id="fname" maxlength="40" value="${esc(actName()==='Ik'?'Onze familie':'Familie '+actName())}"></label>${myFoxNote()}<button class="big" id="fmake">Maak familie</button><button class="big ghost" data-fv="start">Terug</button>`;
+else if(famView==='join')box.innerHTML=`<p style="margin:0">Je doet mee als <b>${esc(actName())}</b>${actName()==='Ik'?' (pas je naam aan bij Thuis, onder Wijzig)':''}. Vraag de code aan wie de familie heeft gemaakt.</p><label>Familiecode<input id="fcode" maxlength="8" placeholder="VOS-…" autocapitalize="characters" value="${esc(urlCode)}"></label>${myFoxNote()}<button class="big" id="fjoin">Doe mee</button><button class="big ghost" data-fv="start">Terug</button>`;
+else box.innerHTML=`<p style="margin:0">Daag opa, oma, ooms, tantes en neven uit. Iedereen traint op zijn eigen telefoon en jullie zien elkaars scores. Geen e-mail of wachtwoord nodig.</p><div class="row2"><button class="big" data-fv="make">Maak een familie</button><button class="big ghost" data-fv="join">Doe mee met code</button></div>`;box.insertAdjacentHTML('beforeend',FNW);return}
 const b=lastBoard&&lastBoard.pid===act?lastBoard.b:null;
-if(!b){box.innerHTML=`<div class="famhead"><b style="font-family:Fredoka,sans-serif;font-size:20px">${esc(f.family)}</b><span class="code">${esc(f.code)}</span></div><p style="margin:0;color:var(--soft)">Scores worden geladen…</p>`;return}
+if(!b){box.innerHTML=`<div class="famhead"><b style="font-family:Fredoka,sans-serif;font-size:calc(20px*var(--fs))">${esc(f.family)}</b><span class="code">${esc(f.code)}</span></div><p style="margin:0;color:var(--soft)">Scores worden geladen…</p><p class="nw" style="margin:0;color:var(--soft)">Nieuws wordt geladen…</p>`;return}
 const M=b.members||[],byId=Object.fromEntries(M.map(m=>[m.id,m])),until=new Date(b.goal_until+'T12:00:00'),days=Math.max(0,Math.ceil((until-new Date())/864e5)),gp=Math.min(100,Math.round(b.goal_done/b.goal_target*100));
 const P=m=>m.pts??m.week,rank=[...M].sort((x,y)=>P(y)-P(x)||y.week-x.week||y.total-x.total),pod=rank.slice(0,3),cups=b.cups||[],cupN={};cups.forEach(c=>cupN[c.mid]=(cupN[c.mid]||0)+1);
 const nm=m=>esc(m.fox?`${m.name} & ${m.fox}`:m.name),fx=(m,c)=>foxIcon(m.color,c);
 const CUP='<svg class="cup" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v4a6 6 0 0 1-12 0z" fill="#e5b33a"/><path d="M6 5H3a3 3 0 0 0 3 4M18 5h3a3 3 0 0 1-3 4" fill="none" stroke="#e5b33a" stroke-width="2"/><path d="M10 13h4v4h-4zM7 19h10v2H7z" fill="#c98a12"/></svg>';
 const podium=pod.length&&P(pod[0])>0?`<div class="pod">${[1,0,2].filter(i=>pod[i]).map(i=>{const m=pod[i];return `<div class="pc p${i+1}">${fx(m,'pfox')}<b>${esc(m.name)}</b><span><b class="ptn">${P(m)}</b> punten</span>${m.pts!=null?`<span>${m.week} ${m.week===1?'training':'trainingen'}</span>`:''}<div class="blk">${i+1}</div></div>`}).join('')}</div>`:`<p style="margin:6px 0 0">Nog niemand heeft deze week getraind. Wie staat straks bovenaan?</p>`;
 const lastCup=cups[0]?cups.filter(c=>c.week===cups[0].week):[];
-box.innerHTML=`<div class="famhead"><b style="font-family:Fredoka,sans-serif;font-size:20px">${esc(b.family)}</b><span class="code" title="Familiecode">${esc(b.code)}</span></div>
+box.innerHTML=`<div class="famhead"><b style="font-family:Fredoka,sans-serif;font-size:calc(20px*var(--fs))">${esc(b.family)}</b><span class="code" title="Familiecode">${esc(b.code)}</span></div>
 ${(()=>{$('dares').innerHTML=(b.dares||[]).map(d=>{const h=Math.max(1,Math.ceil((new Date(d.at).getTime()+48*36e5-Date.now())/36e5));return `<div class="dare"><span>${esc(d.from)} daagt je uit: ${kindNm(d.kind)}! ${msgOf(d.msg)}<small class="sub">${dareGoal(d)} Nog ${h} uur.</small></span><button data-dare="${d.id}" data-k="${esc(d.kind)}">Doe het nu</button></div>`}).join('');$('chdot').hidden=!(b.dares||[]).length;renderVosDare();return ''})()}
 ${pushCard()}<div class="goal"><b>Weekduel</b><span class="sub"> · maandag een nieuwe ronde</span>${podium}<details class="pinfo"><summary>Hoe werken de punten?</summary><ul><li><b>Training: 10 punten.</b> 2 dagen achter elkaar: 12, 3 of meer dagen: 15. Maximaal 2 trainingen per dag.</li><li><b>Records</b> (muurzit, plank, zijplank, op één been): 1 punt per 5 sec beter dan je eigen record. De eerste keer: 2 punten.</li><li><b>Plank-ladder:</b> 2 punten per niveau hoger. <b>Piste-badge:</b> 5 punten.</li><li>Records, ladder en badges samen: <b>maximaal 5 punten per dag</b>.</li><li><b>Uitdagingen geven geen punten.</b> Die zijn om elkaar op te jutten. Je punten haal je helemaal zelf.</li></ul><p>Je strijdt dus tegen je eigen record: zo kan iedereen winnen, groot of klein.</p></details></div>
 
 <div class="goal"><b>Scorebord</b>${(()=>{const mi=rank.findIndex(m=>m.id===b.me),me=rank[mi],up=mi>0?rank[mi-1]:null,gap=up?P(up)-P(me):0;return me?`<div class="sgap">${mi===0?(P(me)>0?'Jij staat bovenaan!':'Doe een training en kom bovenaan.'):gap>0?`Nog <b>${gap}</b> ${gap===1?'punt':'punten'} tot ${esc(up.name)}`:`Gelijk met ${esc(up.name)}. Eén training en je staat voor!`}</div>`:''})()}<div class="sb">${rank.map((m,i)=>`<div class="sr${m.id===b.me?' me':''}"><span class="sn">${i+1}</span>${fx(m,'mfox')}<div class="si"><b>${esc(m.name)}</b><small>${m.week} deze week · ${m.total} totaal${m.plankrec?` · plank ${m.plankrec}s`:''}${m.muurzit?` · muurzit ${m.muurzit}s`:''}${m.zijplank?` · zijplank ${m.zijplank}s`:''}${m.eenbeen?` · één been ${m.eenbeen}s`:''}</small></div><div class="sp"><b>${P(m)}</b><small>punten</small>${m.id===b.me?'':`<button data-dto="${m.id}" data-nm="${esc(m.name)}">Daag uit</button>`}</div></div>`).join('')}</div>${M.length>1?'<button class="big ghost" style="width:100%;margin-top:8px" data-dto="all" data-nm="de hele familie">Daag de hele familie uit</button>':''}<div id="dpick" hidden></div></div>
 ${missionHtml(b)}${teamHtml(b)}<div class="goal"><b>Samen naar de piste</b><div>${b.goal_done} van ${b.goal_target} trainingen samen${days?` · nog ${days} dagen`:''}</div><div class="gbar"><i style="width:${gp}%"></i></div>${gp>=100?'<div style="margin-top:6px;font-weight:800">Gehaald! Iedereen is een gouden pistevos.</div>':''}</div>
 
-<div class="goal"><b>Nieuws</b>${(b.feed||[]).length?(b.feed||[]).slice(0,famMore?15:3).map(e=>{const got=STK.filter(([k])=>e.st&&e.st[k]).map(([k,l])=>`<span class="st">${l} ${e.st[k]}</span>`).join('');return `<div class="fi">${foxIcon(e.color,'mfox')}<div><div><b>${esc(e.name)}</b> ${feedTxt(e)} <small>${ago(e.ts)}</small></div>${e.mid===b.me?(got?`<div class="stk">${got}</div>`:''):famRx===e.id?`<div class="stk">${STK.map(([k,l])=>`<button data-st="${k}" data-r="${e.id}" aria-pressed="${(e.mine||[]).includes(k)}">${l}${e.st&&e.st[k]?` ${e.st[k]}`:''}</button>`).join('')}</div>`:`<div class="stk">${got}<button class="rx" data-rx="${e.id}">Reageer</button></div>`}</div></div>`}).join('')+((b.feed||[]).length>3?`<button class="morebtn" data-more="1">${famMore?'Toon minder':'Toon meer'}</button>`:''):'<div>Hier zie je straks wat iedereen doet. Doe een training en jij staat er als eerste!</div>'}</div>
+<div class="goal nw"><b>Wat iedereen deed</b>${(b.feed||[]).length?(b.feed||[]).slice(0,famMore?15:3).map(e=>{const got=STK.filter(([k])=>e.st&&e.st[k]).map(([k,l])=>`<span class="st">${l} ${e.st[k]}</span>`).join('');return `<div class="fi">${foxIcon(e.color,'mfox')}<div><div><b>${esc(e.name)}</b> ${feedTxt(e)} <small>${ago(e.ts)}</small></div>${e.mid===b.me?(got?`<div class="stk">${got}</div>`:''):famRx===e.id?`<div class="stk">${STK.map(([k,l])=>`<button data-st="${k}" data-r="${e.id}" aria-pressed="${(e.mine||[]).includes(k)}">${l}${e.st&&e.st[k]?` ${e.st[k]}`:''}</button>`).join('')}</div>`:`<div class="stk">${got}<button class="rx" data-rx="${e.id}">Reageer</button></div>`}</div></div>`}).join('')+((b.feed||[]).length>3?`<button class="morebtn" data-more="1">${famMore?'Toon minder':'Toon meer'}</button>`:''):'<div>Hier zie je straks wat iedereen doet. Doe een training en jij staat er als eerste!</div>'}</div>
 <details class="goal"><summary>Weekbeker</summary>${lastCup.length?`<div class="cupline">${CUP}<span>Vorige week: <b>${lastCup.map(c=>esc(c.name)).join(' en ')}</b> met ${lastCup[0].n} ${b.scoring==='punten'?'punten':'trainingen'}</span></div>`:'<div>De eerste beker wordt maandag uitgereikt aan wie deze week het meest traint.</div>'}${Object.keys(cupN).length?`<div class="kastf">${M.filter(m=>cupN[m.id]).map(m=>`<span>${fx(m,'mfox')} ${esc(m.name)} ${CUP.repeat(Math.min(cupN[m.id],8))}</span>`).join('')}</div>`:''}</details>
-${(b.duels||[]).length?`<details class="goal"><summary>Uitdagingen</summary>${b.duels.slice(0,6).map(d=>`<div class="duel">${duelTxt(d,b.me)}</div>`).join('')}</details>`:''}
+${(b.duels||[]).length?`<details class="goal nw" open><summary>Laatste duels</summary>${b.duels.slice(0,6).map(d=>`<div class="duel">${duelTxt(d,b.me)}</div>`).join('')}</details>`:''}
 
-<details class="goal"><summary>Familie uitnodigen en beheer</summary><div class="fx" style="margin-top:10px"><div class="row2"><p style="grid-column:1/-1;margin:0;color:var(--soft);font-size:14px">Alleen voor familie: met deze code komen ze op jullie scorebord. Voor anderen: Mijn vos › Deel VosFit.</p><button class="big" id="fshare">Nodig familie uit</button><button class="big ghost" id="fqr">QR-code</button></div><div id="qrbox" hidden></div>${pushRow()}${b.owner?`<button class="big ghost" id="fnew">Nieuwe code maken</button>${M.filter(m=>m.id!==b.me).map(m=>`<button class="big ghost" data-frm="${m.id}">${esc(m.name)} verwijderen</button>`).join('')}`:''}<button class="big ghost" id="fleave" style="color:var(--berry)">Familie verlaten en mijn gegevens wissen</button></div></details>`}
+<details class="goal"><summary>Familie uitnodigen en beheer</summary><div class="fx" style="margin-top:10px"><div class="row2"><p style="grid-column:1/-1;margin:0;color:var(--soft);font-size:calc(14px*var(--fs))">Alleen voor familie: met deze code komen ze op jullie scorebord. Voor anderen: Mijn vos › Instellingen › Deel VosFit.</p><button class="big" id="fshare">Nodig familie uit</button><button class="big ghost" id="fqr">QR-code</button></div><div id="qrbox" hidden></div>${pushRow()}${b.owner?`<button class="big ghost" id="fnew">Nieuwe code maken</button>${M.filter(m=>m.id!==b.me).map(m=>`<button class="big ghost" data-frm="${m.id}">${esc(m.name)} verwijderen</button>`).join('')}`:''}<button class="big ghost" id="fleave" style="color:var(--berry)">Familie verlaten en mijn gegevens wissen</button></div></details>`}
 let pendDare=null;try{pendDare=JSON.parse(localStorage.getItem('vosfit-pdare')||'null')}catch(e){}
 const savePD=()=>{try{localStorage.setItem('vosfit-pdare',JSON.stringify(pendDare))}catch(e){}};
 async function dareDone(kind,value){if(!pendDare||pendDare.pid!==act||pendDare.kind!==kind)return;const f=famOf(act),d=pendDare;pendDare=null;savePD();if(!f)return;try{await flushQ();await rpc('close_dare',{p_member:f.mid,p_secret:f.sec,p_dare:d.id,p_value:value});famRefresh()}catch(e){}}
@@ -1339,7 +1492,7 @@ if(t.id==='fmake')return run(async()=>{const r=await rpc('create_family',{p_fami
 if(t.id==='fjoin')return run(async()=>{const r=await rpc('join_family',{p_code:$('fcode').value,p_name:actName(),p_color:'rood'});chOf(act).fam={code:r.code,family:r.family,mid:r.member_id,sec:r.secret};saveCh();famView='start';fmsg(`Welkom bij ${r.family}!`);await syncFox();await backfill(act);await famRefresh()});
 const f=famOf(act);if(!f)return;
 if(t.dataset.push){if(t.dataset.push==='hide'){pushHide=true;savePush();fmsg('Je kunt meldingen later aanzetten bij Familie uitnodigen en beheer.');renderFam();return}return run(t.dataset.push==='on'?pushEnable:pushDisable)}
-if(t.id==='fshare'){const link=`${location.origin}${location.pathname}?code=${encodeURIComponent(f.code)}`,txt=`Doe mee met onze VosFit-familie! Open ${link} of vul code ${f.code} in bij Uitdagingen.`;try{if(navigator.share){await navigator.share({title:'VosFit familie',text:txt});return}}catch(x){}try{await navigator.clipboard.writeText(txt);fmsg('Gekopieerd! Plak het in WhatsApp.')}catch(x){fmsg(`Code: ${f.code}`)}return}
+if(t.id==='fshare'){const link=`${location.origin}${location.pathname}?code=${encodeURIComponent(f.code)}`,txt=`Doe mee met onze VosFit-familie! Open ${link} of vul code ${f.code} in bij Duels, onder Familie.`;try{if(navigator.share){await navigator.share({title:'VosFit familie',text:txt});return}}catch(x){}try{await navigator.clipboard.writeText(txt);fmsg('Gekopieerd! Plak het in WhatsApp.')}catch(x){fmsg(`Code: ${f.code}`)}return}
 if(t.id==='fqr'){const q=$('qrbox');if(!q.hidden){q.hidden=true;return}q.hidden=false;q.textContent='QR-code laden…';const link=`${location.origin}${location.pathname}?code=${encodeURIComponent(f.code)}`;
 qrInto(q,link,`Code: ${f.code}`);return}
 if(t.dataset.dare){openDare(+t.dataset.dare,t.dataset.k);return}
@@ -1382,8 +1535,22 @@ else{try{wakeL&&wakeL.release()}catch(e){}wakeL=null;try{kaVid&&kaVid.pause()}ca
 document.addEventListener('visibilitychange',()=>{if(awakeOn&&document.visibilityState==='visible')keepAwake(true)});
 
 // tabs
-document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show(b.dataset.v)});
-function show(v){document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));['thuis','vos','chal','piste'].forEach(k=>$('v-'+k).hidden=v!==k);if(v==='chal')famRefresh();document.querySelector('header').classList.toggle('compact',v!=='thuis');scrollTo({top:0})}
+const calm=()=>RM?'auto':'smooth';
+document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;if(v!==curV){show(v);return}if(v==='vos'&&curR)room('');else scrollTo({top:0,behavior:calm()})});
+function show(v,top){const old=curV;if(old!==v){tabY[old]=scrollY;curV=v}if(top)tabY[v]=0;
+document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));['thuis','vos','chal','piste'].forEach(k=>$('v-'+k).hidden=v!==k);document.querySelector('header').hidden=v==='vos';
+const nf=$('navfox');nf.style.setProperty('--i',NI[v]);if(old!==v&&!RM){nf.classList.remove('gaat','links');void nf.offsetWidth;nf.classList.add('gaat');nf.classList.toggle('links',NI[v]<NI[old]);clearTimeout(navT);navT=setTimeout(()=>nf.classList.remove('gaat','links'),650)}
+if(v==='chal')famRefresh();scrollTo({top:tabY[v]||0,behavior:'instant'})}
+function duelTab(k){$('v-chal').dataset.s=k;$('seg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.s===k));$('famh').textContent=k==='nieuws'?'Nieuws':'Familie'}
+$('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){fmsg('');duelTab(b.dataset.s);scrollTo({top:0,behavior:'instant'})}});
+// vossenhol: elk voorwerp opent een kamer
+function room(k){const was=curR;curR=k;$('hol').hidden=!!k;$('rbar').hidden=!k;document.querySelectorAll('.room').forEach(x=>x.hidden=x.dataset.room!==k);if(was==='verrassing'&&k!==was)renderVerz();if(k){if(k==='inst')renderFs();$('rback').focus({preventScroll:true})}else if(was)$('hb-'+was).focus({preventScroll:true});scrollTo({top:0,behavior:'instant'})}
+$('hol').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='holaai'){if(RM)room('vos');else{foxDance('.holfox');beep(880,120)}return}room(b.dataset.r)});
+$('rback').addEventListener('click',()=>room(''));
+// lettergrootte per telefoon
+function renderFs(){const f=document.documentElement.style.getPropertyValue('--fs')||'1';$('fsb').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f))}
+$('fsb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.documentElement.style.setProperty('--fs',b.dataset.f);try{localStorage.setItem('vosfit-fs',b.dataset.f)}catch(x){}renderFs()});
+try{if(localStorage.getItem('vosfit-fs')==='1.15')document.documentElement.style.setProperty('--fs','1.15')}catch(e){}
 
 // audio
 let ac=null;
@@ -1420,7 +1587,7 @@ document.addEventListener('keydown',e=>{if($('play').hidden)return;if(e.key==='A
 
 function snow(id,n,h){const el=$(id);if(!el||RM)return;el.innerHTML=Array.from({length:n},()=>{const z=2+Math.random()*4;return `<i style="left:${(Math.random()*100).toFixed(1)}%;width:${z.toFixed(1)}px;height:${z.toFixed(1)}px;opacity:${(.5+Math.random()*.5).toFixed(2)};--dx:${(Math.random()*60-30).toFixed(0)}px;--fy:${h}px;animation-duration:${(5+Math.random()*9).toFixed(1)}s;animation-delay:-${(Math.random()*14).toFixed(1)}s"></i>`}).join('')}
 snow('flakes',45,340);snow('pflakes',40,1000);snow('dflakes',40,1000);snow('iflakes',25,260);
-renderRests();renderList();renderLog();flushQ();{const hm=hashMid();if(urlCode){famView='join';show('chal')}else if(hm)openFor(hm);else if(famOf(act))famRefresh()}requestAnimationFrame(anim);
+renderRests();renderList();renderLog();flushQ();{const hm=hashMid();if(urlCode){famView='join';duelTab('fam');show('chal')}else if(hm)openFor(hm);else if(famOf(act))famRefresh()}requestAnimationFrame(anim);
 
 // db: logboek bewaren per persoon
 (async()=>{try{if(!window.claude?.use)return;const d=await claude.use('db'),u=await claude.use('user');if(!d||!u)return;const id=await u.id();if(!id)return;db=d;uid=id;
