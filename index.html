@@ -255,11 +255,11 @@ tr.me td{background:light-dark(#fff2e8,#2a2f45)}
   <div id="hol"><div class="holin">
     <svg class="holbg" viewBox="0 0 390 690" aria-hidden="true"><rect x="-2000" y="-1100" width="4400" height="1800" fill="#a86f42"/><path d="M-2000 -1008H2400" stroke="#8d5932" stroke-width="3"/><path d="M-2000 -952H2400" stroke="#8d5932" stroke-width="3"/><path d="M-2000 -896H2400" stroke="#8d5932" stroke-width="3"/><path d="M-2000 -840H2400" stroke="#8d5932" stroke-width="3"/><path d="M-2000 -784H2400" stroke="#8d5932" stroke-width="3"/><path d="M-2000 -728H2400" stroke="#8d5932" stroke-width="3"/><path d="M-2000 -672H2400" stroke="#8d5932" stroke-width="3"/><path d="M-2000 -616H2400" stroke="#8d5932" stroke-width="3"/><path d="M-2000 -560H2400" stroke="#8d5932" stroke-width="3"/><path d="M-2000 -504H2400" stroke="#8d5932" stroke-width="3"/><path d="M-2000 -448H2400" stroke="#8d5932" stroke-width="3"/><path d="M-2000 -392H2400" stroke="#8d5932" stroke-width="3"/><path d="M-2000 -336H2400" stroke="#8d5932" stroke-width="3"/><path d="M-2000 -280H2400" stroke="#8d5932" stroke-width="3"/><path d="M-2000 -224H2400" stroke="#8d5932" stroke-width="3"/><path d="M-2000 -168H2400" stroke="#8d5932" stroke-width="3"/><path d="M-2000 -112H2400" stroke="#8d5932" stroke-width="3"/><path d="M-2000 -56H2400" stroke="#8d5932" stroke-width="3"/><path d="M-2000 0H2400" stroke="#8d5932" stroke-width="3"/><path d="M-2000 56H2400" stroke="#8d5932" stroke-width="3"/><path d="M-2000 112H2400" stroke="#8d5932" stroke-width="3"/><path d="M-2000 168H2400" stroke="#8d5932" stroke-width="3"/><path d="M-2000 224H2400" stroke="#8d5932" stroke-width="3"/><path d="M-2000 280H2400" stroke="#8d5932" stroke-width="3"/><path d="M-2000 336H2400" stroke="#8d5932" stroke-width="3"/><path d="M-2000 392H2400" stroke="#8d5932" stroke-width="3"/><path d="M-2000 448H2400" stroke="#8d5932" stroke-width="3"/>
       <rect x="-2000" y="495" width="4400" height="1200" fill="#6f4426"/><path d="M-2000 495H2400" stroke="#52301a" stroke-width="8"/>
-      <ellipse cx="195" cy="582" rx="165" ry="42" fill="#d8324f"/><ellipse cx="195" cy="582" rx="140" ry="32" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="10 8"/>
-      <rect x="18" y="20" width="160" height="150" rx="8" fill="#e5b33a"/><rect x="26" y="28" width="144" height="134" rx="4" fill="#d9ecf9"/><g id="holmap"></g>
-      <rect x="206" y="66" width="168" height="9" rx="4" fill="#52301a"/><rect x="206" y="140" width="168" height="9" rx="4" fill="#52301a"/><g id="holbad"></g>
-      <rect x="22" y="222" width="346" height="12" rx="6" fill="#52301a"/><g id="holkap"></g>
-      <g transform="translate(300 505)"><path d="M4 40h68v40H4Z" fill="#8d5932"/><path d="M0 32h76v10H0Z" fill="#a86f42"/><path d="M4 30 38 34 72 30V12L38 18 4 12Z" fill="#fff" stroke="#1b2a4a" stroke-width="2.5" stroke-linejoin="round"/><path d="M38 18v16M12 19l18 3M12 25l18 3M46 22l18-3M46 28l18-3" stroke="#1b2a4a" stroke-width="2"/></g>
+      <g class="gr"><ellipse cx="195" cy="582" rx="165" ry="42" fill="#d8324f"/><ellipse cx="195" cy="582" rx="140" ry="32" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="10 8"/></g>
+      <g class="gm"><rect x="18" y="20" width="160" height="150" rx="8" fill="#e5b33a"/><rect x="26" y="28" width="144" height="134" rx="4" fill="#d9ecf9"/><g id="holmap"></g></g>
+      <g class="gb"><rect x="206" y="66" width="168" height="9" rx="4" fill="#52301a"/><rect x="206" y="140" width="168" height="9" rx="4" fill="#52301a"/><g id="holbad"></g></g>
+      <g class="gk"><rect x="22" y="222" width="346" height="12" rx="6" fill="#52301a"/><g id="holkap"></g></g>
+      <g class="gl"><g transform="translate(300 505)"><path d="M4 40h68v40H4Z" fill="#8d5932"/><path d="M0 32h76v10H0Z" fill="#a86f42"/><path d="M4 30 38 34 72 30V12L38 18 4 12Z" fill="#fff" stroke="#1b2a4a" stroke-width="2.5" stroke-linejoin="round"/><path d="M38 18v16M12 19l18 3M12 25l18 3M46 22l18-3M46 28l18-3" stroke="#1b2a4a" stroke-width="2"/></g></g>
     </svg>
     <button type="button" class="hb " data-r="kaart" id="hb-kaart" style="left:4.62%;top:2.90%;width:41.03%;height:24.06%"><span class="sign">Pistekaart</span></button>
     <button type="button" class="hb " data-r="badges" id="hb-badges" style="left:52.82%;top:2.03%;width:43.08%;height:24.93%"><span class="sign">Badges</span></button>
@@ -795,6 +795,51 @@ nav:has(#chdot:not([hidden])) .paw{opacity:1;animation:zwaai .5s ease-in-out inf
 .sndb.sset{position:static;background:var(--bg);color:var(--ink);border:2px solid var(--line);text-decoration:none}
 .fsb{display:flex;gap:6px}.fsb button{min-width:60px;background:var(--bg);color:var(--ink);border:2px solid var(--line);font:600 18px Fredoka,sans-serif}.fsb button+button{font-size:23px}.fsb button[aria-pressed=true]{border-color:var(--fox);background:light-dark(#fff2e8,#3a2a22)}
 @media(orientation:landscape) and (max-height:500px){:root{--nav:calc(56px + env(safe-area-inset-bottom))}nav button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px}.navfox{width:42px;height:42px;top:-24px;margin-left:-21px}nav button[aria-selected=true] .ni{visibility:visible}nav .tdot{left:calc(50% - 30px);top:4px}header,header.compact{padding:6px 0 22px}}
+/* ===== tablet in brede stand (telefoon blijft zoals hij is) ===== */
+@media(orientation:landscape) and (min-width:960px) and (min-height:541px){
+.wrap{max-width:1140px}.room.wrap,.rbar.wrap{max-width:800px}
+#v-thuis:not([hidden]),#v-piste:not([hidden]){display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:20px;align-items:start;align-content:start}
+#v-thuis>*,#v-piste>*{grid-column:2}
+#v-thuis>:is(.who,#pform,#miss,.tmsg){grid-column:1/-1}#who{grid-row:1}#pform{grid-row:2}#miss{grid-row:3}#v-thuis>.tmsg{grid-row:4}#v-thuis>.week{grid-row:5}#wkx{grid-row:6}
+#traincard{grid-column:1;grid-row:5/span 30}
+#v-thuis>#traincard+section,#v-piste>#piste{margin-top:0}
+#v-piste{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}#v-piste>*{grid-column:1}#v-piste>#piste{grid-column:2;grid-row:1/span 30}
+#v-chal .cgrid{grid-template-columns:1fr 1fr;gap:14px}.ch{grid-template-columns:76px minmax(0,1fr) auto;padding:18px 18px 8px}.ch>svg,.ch span>svg{width:76px}
+#famin:has(>.famhead){display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:16px;align-items:start;align-content:start}
+#famin>*{grid-column:2}#famin>.famhead{grid-column:1/-1}#famin>.goal:has(.sb){grid-column:1;grid-row:2/span 30}
+#v-chal[data-s=nieuws] #famin>.nw:first-of-type,#famin>.goal.nw:has(.fi){grid-column:1}#famin>details.nw{grid-row:1}
+/* hut breeduit */
+.holbg .gk{transform:translate(195px,40px) scale(1.3) translate(-195px,-222px)}
+.holbg .gm{transform:translate(-275px,55px) scale(1.5) translate(-18px,-20px)}
+.holbg .gb{transform:translate(432px,55px) scale(1.4) translate(-206px,-14px)}
+.holbg .gl{transform:translate(480px,478px) scale(1.4) translate(-300px,-505px)}
+.holbg .gr{transform:translate(195px,585px) scale(1.7,1.15) translate(-195px,-582px)}
+#hb-kleding{left:-9.700%!important;top:4.600%!important;width:119.200%!important;height:19.500%!important}
+#hb-kaart{left:-70.500%!important;top:8%!important;width:61.500%!important;height:36%!important}
+#hb-badges{left:110.800%!important;top:8%!important;width:60.500%!important;height:33.500%!important}
+#hb-verrassing{left:-54%!important;top:68%!important;width:37%!important;height:24.500%!important}
+#hb-logboek{left:121%!important;top:68%!important;width:32%!important;height:24.500%!important}
+#hb-inst{left:127%!important;top:47%!important;width:36%!important;height:16%!important}
+.hb.hb .sign{left:50%;right:auto;transform:translateX(-50%);font-size:calc(17px*var(--fs))}
+.holfox{left:6.500%;top:36.500%;width:87%}#holaai{left:25%!important;top:38%!important;width:50%!important;height:46%!important}
+/* kleedkamer: vos links, kleding rechts */
+#v-vos:has([data-room=kleding]:not([hidden])) :is(.rbar,.room){max-width:1140px}
+#vossec{display:grid;grid-template-columns:1fr 1.15fr;column-gap:24px;align-content:start}#vossec>*{grid-column:2}
+#vossec .ksc{grid-column:1;grid-row:1/span 12;height:min(520px,calc(100dvh - 210px));margin:-18px 0 -18px -18px;border-radius:20px 0 0 20px}
+#v-vos #vossec .ksc .big{height:auto;max-width:none;width:320px;margin-left:-160px;bottom:24px}
+/* training: beeld links, tekst en klok rechts */
+#play .pmid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr repeat(6,auto) 1fr;column-gap:40px;justify-items:start;align-items:center;text-align:left;padding:0 48px}
+#play .pmid>*{grid-column:2}#play .phase{grid-row:2}#pname{grid-row:3}#pchips{grid-row:4;justify-content:flex-start}#phow{grid-row:5;font-size:clamp(17px,2.6vh,22px)}#ptip{grid-row:6;font-size:clamp(15px,2.1vh,18px)}
+#play .ring{grid-row:7;align-self:start;margin-top:4px;width:min(19vh,200px);height:min(19vh,200px)}
+#play .bigpic{grid-column:1;grid-row:1/-1;justify-self:end;width:min(42vw,49vh);height:min(42vw,49vh)}
+#play .bigpic svg{width:100%;height:100%}
+#play .ring b{font-size:min(9vh,80px)}#play .pmid{row-gap:4px}#map{max-height:calc(100dvh - 270px)}
+/* duel: beeld links, klok rechts */
+#chal:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto auto auto auto 1fr;column-gap:48px;justify-items:start;align-items:center;text-align:left;padding:64px 48px calc(116px + env(safe-area-inset-bottom))}
+#chal>:is(h2,#ctip,#cnum,#csub,.coach){grid-column:2}#chal h2{grid-row:2;font-size:40px}#chal #ctip{grid-row:3;font-size:20px}#chal #cnum{grid-row:4;font-size:min(24vh,190px)}#chal #csub{grid-row:5;font-size:18px}#chal .coach{grid-row:6;align-self:start;width:100%}
+#chal .cpic{grid-column:1;grid-row:1/-1;justify-self:end;width:min(42vw,56vh);height:auto}
+#chal:not(.withpic)>:is(h2,#ctip,#cnum,#csub){grid-column:1/-1;justify-self:center;text-align:center}
+}
 @media(prefers-reduced-motion:reduce){.navfox,.paw,.holfox,#holgift{animation:none!important;transition:none!important}}
 #hb-inst .sign,#hb-logboek .sign{left:auto;right:0;transform:none}#hb-verrassing .sign{left:0;transform:none}
 #hb-inst:active .sign,#hb-logboek:active .sign,#hb-verrassing:active .sign{transform:scale(1.05)}
@@ -1430,6 +1475,9 @@ const kindNm=k=>KN[k]||'een training';
 const DK=[['training','Een training'],['muurzit','Muurzit'],['plankrec','Plank'],['zijplank','Zijplank'],['eenbeen','Op één been']];
 const msgOf=i=>i!=null&&MSG[i]?`<i>"${esc(MSG[i])}"</i>`:'';
 function dareGoal(d){if(d.kind==='training')return 'Doe vandaag een training.';if(d.kind==='plank')return 'Haal vandaag je plank-ladder.';const r=d.to_prev!=null?d.to_prev:(chOf(act)[K2M[d.kind]]||0);return r?`Versla je eigen record van ${r} sec.`:'Zet je eerste record neer.'}
+// een uitdaging geldt 24 uur (zelfde grens als in de database)
+const DARE_MS=24*36e5,dareTill=d=>new Date(d.at).getTime()+DARE_MS,openDares=b=>(b.dares||[]).filter(d=>dareTill(d)>Date.now());
+const dareEnd=d=>{const e=new Date(dareTill(d));return (e.toDateString()===new Date().toDateString()?'vandaag ':'morgen ')+e.getHours()+'.'+String(e.getMinutes()).padStart(2,'0')+' uur'};
 function duelTxt(d,me){const K=kindNm(d.kind),fr=esc(d.from),to=esc(d.to),back=d.to_id===me&&(d.done||d.expired)?` <button data-rev="${d.from_id}" data-nm="${fr}" data-k="${esc(d.kind==='plank'?'plankrec':d.kind)}">Daag terug</button>`:'';
 if(d.expired)return `${fr} daagde ${to} uit voor ${K}. <span class="sub">Verlopen.</span>${back}`;
 if(!d.done)return `${fr} daagde ${to} uit voor ${K}. ${msgOf(d.msg)} Wacht op ${to}.`;
@@ -1467,7 +1515,7 @@ const CUP='<svg class="cup" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3
 const podium=pod.length&&P(pod[0])>0?`<div class="pod">${[1,0,2].filter(i=>pod[i]).map(i=>{const m=pod[i];return `<div class="pc p${i+1}">${fx(m,'pfox')}<b>${esc(m.name)}</b><span><b class="ptn">${P(m)}</b> punten</span>${m.pts!=null?`<span>${m.week} ${m.week===1?'training':'trainingen'}</span>`:''}<div class="blk">${i+1}</div></div>`}).join('')}</div>`:`<p style="margin:6px 0 0">Nog niemand heeft deze week getraind. Wie staat straks bovenaan?</p>`;
 const lastCup=cups[0]?cups.filter(c=>c.week===cups[0].week):[];
 box.innerHTML=`<div class="famhead"><b style="font-family:Fredoka,sans-serif;font-size:calc(20px*var(--fs))">${esc(b.family)}</b><span class="code" title="Familiecode">${esc(b.code)}</span></div>
-${(()=>{$('dares').innerHTML=(b.dares||[]).map(d=>{const h=Math.max(1,Math.ceil((new Date(d.at).getTime()+48*36e5-Date.now())/36e5));return `<div class="dare"><span>${esc(d.from)} daagt je uit: ${kindNm(d.kind)}! ${msgOf(d.msg)}<small class="sub">${dareGoal(d)} Nog ${h} uur.</small></span><button data-dare="${d.id}" data-k="${esc(d.kind)}">Doe het nu</button></div>`}).join('');$('chdot').hidden=!(b.dares||[]).length;renderVosDare();return ''})()}
+${(()=>{$('dares').innerHTML=openDares(b).map(d=>`<div class="dare"><span>${esc(d.from)} daagt je uit: ${kindNm(d.kind)}! ${msgOf(d.msg)}<small class="sub">${dareGoal(d)} Nog tot ${dareEnd(d)}.</small></span><button data-dare="${d.id}" data-k="${esc(d.kind)}">Doe het nu</button></div>`).join('');$('chdot').hidden=!openDares(b).length;renderVosDare();return ''})()}
 ${pushCard()}<div class="goal"><b>Weekduel</b><span class="sub"> · maandag een nieuwe ronde</span>${podium}<details class="pinfo"><summary>Hoe werken de punten?</summary><ul><li><b>Training: 10 punten.</b> 2 dagen achter elkaar: 12, 3 of meer dagen: 15. Maximaal 2 trainingen per dag.</li><li><b>Records</b> (muurzit, plank, zijplank, op één been): 1 punt per 5 sec beter dan je eigen record. De eerste keer: 2 punten.</li><li><b>Plank-ladder:</b> 2 punten per niveau hoger. <b>Piste-badge:</b> 5 punten.</li><li>Records, ladder en badges samen: <b>maximaal 5 punten per dag</b>.</li><li><b>Uitdagingen geven geen punten.</b> Die zijn om elkaar op te jutten. Je punten haal je helemaal zelf.</li></ul><p>Je strijdt dus tegen je eigen record: zo kan iedereen winnen, groot of klein.</p></details></div>
 
 <div class="goal"><b>Scorebord</b>${(()=>{const mi=rank.findIndex(m=>m.id===b.me),me=rank[mi],up=mi>0?rank[mi-1]:null,gap=up?P(up)-P(me):0;return me?`<div class="sgap">${mi===0?(P(me)>0?'Jij staat bovenaan!':'Doe een training en kom bovenaan.'):gap>0?`Nog <b>${gap}</b> ${gap===1?'punt':'punten'} tot ${esc(up.name)}`:`Gelijk met ${esc(up.name)}. Eén training en je staat voor!`}</div>`:''})()}<div class="sb">${rank.map((m,i)=>`<div class="sr${m.id===b.me?' me':''}"><span class="sn">${i+1}</span>${fx(m,'mfox')}<div class="si"><b>${esc(m.name)}</b><small>${m.week} deze week · ${m.total} totaal${m.plankrec?` · plank ${m.plankrec}s`:''}${m.muurzit?` · muurzit ${m.muurzit}s`:''}${m.zijplank?` · zijplank ${m.zijplank}s`:''}${m.eenbeen?` · één been ${m.eenbeen}s`:''}</small></div><div class="sp"><b>${P(m)}</b><small>punten</small>${m.id===b.me?'':`<button data-dto="${m.id}" data-nm="${esc(m.name)}">Daag uit</button>`}</div></div>`).join('')}</div>${M.length>1?'<button class="big ghost" style="width:100%;margin-top:8px" data-dto="all" data-nm="de hele familie">Daag de hele familie uit</button>':''}<div id="dpick" hidden></div></div>
