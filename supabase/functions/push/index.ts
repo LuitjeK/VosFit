@@ -1,4 +1,4 @@
-// VosFit: verstuurt meldingen over uitdagingen. Wordt alleen door de database aangeroepen.
+// VosFit: verstuurt meldingen over uitdagingen en samen trainen. Wordt alleen door de database aangeroepen.
 import webpush from 'npm:web-push@3.6.7';
 
 const URL_ = Deno.env.get('SUPABASE_URL')!, KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
@@ -15,6 +15,7 @@ const KN: Record<string, string> = { plank: 'plank-ladder', plankrec: 'plank', m
 
 // deno-lint-ignore no-explicit-any
 function text(q: any) {
+  if (q.type === 'samen') return { title: `Samen getraind met ${q.from}!`, body: 'Tik om de training ook bij jou mee te tellen.' };
   const k = KN[q.kind] ?? 'een training';
   if (q.type === 'dare') return { title: `${q.from} daagt je uit: ${k}!`, body: MSG[q.msg] ?? 'Laat zien wat je kunt.' };
   const title = `${q.to} deed jouw uitdaging!`;
@@ -37,7 +38,7 @@ Deno.serve(async (req) => {
     const vapidDetails = { subject: 'https://luitjek.github.io/VosFit/', publicKey: cfg.push_pub, privateKey: cfg.push_priv };
     const done: number[] = [], gone = new Set<number>(), codes: number[] = [];
     for (const q of await rpc('_push_claim')) {
-      const payload = JSON.stringify({ ...text(q), tag: `${q.type}-${q.dare}`, mid: q.mid });
+      const payload = JSON.stringify({ ...text(q), tag: `${q.type}-${q.dare}`, mid: q.mid, naar: q.type === 'samen' ? 'samen' : '' });
       const res = await Promise.all(q.subs.map(async (s: { id: number; endpoint: string; p256dh: string; auth: string }) => {
         try {
           const d = webpush.generateRequestDetails({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, payload, { vapidDetails, TTL: 86400, urgency: 'high' });

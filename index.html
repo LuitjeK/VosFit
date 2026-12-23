@@ -172,9 +172,11 @@ h2{font-size:calc(22px*var(--fs));margin-bottom:10px}
   <form id="pform" hidden><input id="pnm" maxlength="20" placeholder="Naam" aria-label="Naam"><button id="psave" type="submit">Opslaan</button><button id="pdel" type="button">Verwijder</button><button id="pcancel" type="button">Annuleer</button></form>
   <div class="miss" id="miss" hidden></div>
   <p class="tmsg fmsg" role="status" hidden></p>
+  <div id="smcard" hidden></div>
   <section class="card" id="traincard" style="margin-top:0">
     <div class="thero"><svg class="vos" viewBox="0 0 40 40" aria-hidden="true"><use href="#fox"/></svg><div><h2 id="thi"></h2><p id="dur"></p></div></div>
     <button class="go" id="start">Start training</button>
+    <button type="button" id="duobtn">Samen trainen</button>
     <details class="trow" id="tplan" name="trow"><summary><span>8-wekenplan</span><em id="tplanv"></em></summary><div class="tin"><div id="planbox"></div><button type="button" class="linkb" id="freetog" hidden></button></div></details>
     <details class="trow" id="ttempo" name="trow"><summary><span>Tempo</span><em id="ttempov"></em></summary><div class="tin"><div class="levels" id="levels"></div></div></details>
     <details class="trow" id="trust" name="trow"><summary><span>Rust tussendoor</span><em id="trustv"></em></summary><div class="tin"><div id="rests"></div></div></details>
@@ -624,6 +626,7 @@ header.compact{padding:14px 0 64px}header.compact h1{font-size:calc(32px*var(--f
     <div class="chips" id="pchips"><span class="pside" id="pside" hidden></span></div><p id="phow"></p><p id="ptip"></p>
     <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" stroke="#ffffff33" stroke-width="10" fill="none"/><circle id="arc" cx="60" cy="60" r="52" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg><b id="psec"></b></div>
   </div>
+  <div id="duo"><div class="dz" id="duoA"><div class="dwho"></div><div class="dpic"></div><h3></h3><span class="pside"></span><p></p></div><div class="dmid"><span class="phase" id="dphase"></span><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" stroke="#ffffff33" stroke-width="10" fill="none"/><circle id="darc" cx="60" cy="60" r="52" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="326.7"/></svg><b id="dsec"></b></div></div><div class="dz" id="duoB"><div class="dwho"></div><div class="dpic"></div><h3></h3><span class="pside"></span><p></p></div></div>
   <p id="pnext"></p>
   <div class="pbot"><button class="ghost" id="prev">Terug</button><button id="pause">Pauze</button><button class="ghost" id="skip">Volgende</button></div>
 </div>
@@ -683,6 +686,7 @@ details[open]>summary .chev{transform:rotate(-135deg);margin-top:6px}
 .mper{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px;font-size:calc(14px*var(--fs))}.mper span{display:flex;align-items:center;gap:4px}
 @media (prefers-reduced-motion:reduce){.dance,.shake .gift{animation:none}}
 </style>
+<div id="samen" hidden role="dialog" aria-modal="true" aria-labelledby="smh"><div class="smbox" id="smin"></div></div>
 <div id="done" hidden role="dialog" aria-label="Training klaar">
   <div class="flakes" id="dflakes" aria-hidden="true"></div><div class="confetti" id="dconf"></div><svg class="prange" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120V60 L50 26 L100 56 L160 14 L220 52 L280 22 L340 58 L400 30 V120Z" fill="#ffffff26"/><path d="M0 120V84 L60 52 L120 82 L190 44 L250 86 L320 50 L400 80 V120Z" fill="#ffffff40"/></svg>
   <div style="position:relative;z-index:3">
@@ -845,6 +849,42 @@ nav:has(#chdot:not([hidden])) .paw{opacity:1;animation:zwaai .5s ease-in-out inf
 #hb-inst:active .sign,#hb-logboek:active .sign,#hb-verrassing:active .sign{transform:scale(1.05)}
 .hb.plate{min-height:46px}
 :root{--sel:light-dark(#1b2a4a,#c9500f)}
+</style>
+<style>
+/* ===== samen trainen (tablet) en bevestigen (telefoon) ===== */
+#duobtn{display:none;width:100%;margin:-8px 0 18px;min-height:52px;font:600 calc(19px*var(--fs)) Fredoka,sans-serif;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:16px}
+@media(min-width:700px) and (min-height:541px){#duobtn{display:block}}
+#smcard[hidden]{display:none}
+.smc{background:light-dark(#fff2e8,#3a2a22);border:2px solid var(--fox);border-radius:20px;padding:14px 16px;margin-bottom:12px}
+.smt{display:flex;align-items:center;gap:6px}.smt svg{width:54px;flex:none;overflow:visible}.smt div{margin-left:6px}
+.smt b{font:600 calc(19px*var(--fs))/1.15 Fredoka,sans-serif;display:block}.smt span{font-weight:700;color:var(--soft);font-size:calc(15px*var(--fs))}
+.smb{display:flex;gap:10px;margin-top:12px;align-items:center}.smb button:first-child{flex:1;background:var(--btn);color:#fff;font:600 calc(18px*var(--fs)) Fredoka,sans-serif;min-height:50px;border-radius:14px}
+.smb .linkb{margin:0;padding:0 8px}
+#samen{position:fixed;inset:0;z-index:11;background:#1b2a4acc;display:grid;place-items:center;padding:20px;overflow:auto}
+#samen[hidden]{display:none}
+.smbox{background:var(--bg);color:var(--ink);border-radius:30px;padding:28px 32px;text-align:center;width:min(720px,100%)}
+.smbox h2{font-size:calc(30px*var(--fs));margin:0 0 18px}
+.smg{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.smg button{width:calc(142px*var(--fs));border-radius:22px;padding:14px 8px;background:var(--card);color:var(--ink);border:4px solid var(--line);display:grid;justify-items:center;gap:2px}
+.smg button[aria-pressed=true]{border-color:var(--fox);background:light-dark(#fff2e8,#3a2a22)}
+.smg svg{width:78px;overflow:visible}.smg b{font:600 calc(21px*var(--fs)) Fredoka,sans-serif;overflow:hidden;text-overflow:ellipsis;max-width:100%}.smg small{color:var(--soft);font-weight:700;font-size:calc(14px*var(--fs))}
+.smw{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:18px;font-weight:800}
+.smw button{min-height:48px;padding:0 18px;border-radius:14px;background:var(--card);color:var(--ink);border:3px solid var(--line);font-weight:800;font-size:calc(16px*var(--fs))}.smw button[aria-pressed=true]{border-color:var(--fox);background:light-dark(#fff2e8,#3a2a22)}
+#smgo{width:100%;margin:20px 0 6px}#smgo:disabled{opacity:.45}
+.smbox p{margin:0 0 6px;color:var(--soft);font-weight:700}
+#duo{display:none}
+#play.duo .pmid{display:none!important}
+#play.duo #duo{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(10px,2.5vw,36px);min-height:0;padding:0 clamp(16px,3vw,48px);overflow:hidden}
+.dz{display:grid;justify-items:center;text-align:center;gap:6px}
+.dwho{display:flex;align-items:center;gap:10px;font:600 clamp(20px,3.2vh,28px) Fredoka,sans-serif;max-width:100%}.dwho svg{width:clamp(44px,8vh,72px);overflow:visible;flex:none}.dwho span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dpic{width:min(30vw,38vh);height:min(30vw,38vh);color:#1b2a4a;background:radial-gradient(ellipse 80% 30% at 50% 100%,#fff 0 70%,transparent 72%),linear-gradient(#d9ecf9,#f4faff);border-radius:28px;box-shadow:0 8px 0 #0002;margin-bottom:8px}
+.dpic svg{width:100%;height:100%;display:block}.dpic.flip svg{transform:scaleX(-1)}
+.dz h3{font-size:clamp(21px,3.4vh,30px);margin:0}.dz p{margin:0;font-weight:700;font-size:clamp(15px,2.1vh,18px);line-height:1.35;max-width:25em;min-height:2.7em}
+.dz .pside{min-height:28px}.dz .pside:empty{visibility:hidden}.dz .pside{background:#1b2a4a;color:#fff;border-radius:999px;padding:3px 14px;font-weight:800;font-size:15px}
+.dmid{display:grid;justify-items:center;gap:12px}.dmid .phase{text-align:center}
+#play.duo .dmid .ring{width:clamp(120px,16vw,200px);height:clamp(120px,16vw,200px);margin:0}#play.duo .dmid .ring b{font-size:clamp(48px,7vw,84px)}
+@media(max-height:720px){.dpic{width:min(30vw,31vh);height:min(30vw,31vh);margin-bottom:4px}.dz{gap:3px}.dwho svg{width:44px}.dz .pside{min-height:22px;padding:1px 12px}.dz p{font-size:15px;line-height:1.25}}
+@media(orientation:landscape) and (min-width:960px) and (min-height:541px){#smcard{grid-column:1/-1!important;grid-row:5}#traincard{grid-row:6/span 30}#v-thuis>.week{grid-row:6}#wkx{grid-row:7}}
 </style>
 <script>
 {
@@ -1069,11 +1109,11 @@ const sk=streakOf(act),yd=M.some(x=>{const d=new Date(x.t),y=new Date();y.setDat
 $('wk').textContent=(n===0?'Nog geen training. Doel: 3 per week.':n>=3?`${n} trainingen. Doel gehaald!`:`${n} van de 3 trainingen.`)+(td?' Vandaag al getraind, morgen rust!':yd?' Gisteren getraind? Vandaag is een prima rustdag.':'');
 $('wstreak').innerHTML=sk?`<svg class="flame" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 C24 12 32 15 31 25 C30 33 25 37 20 37 C14 37 9 33 9 26 C9 20 13 17 14 11 C17 15 17 18 19 20 C20 14 18 9 20 4Z" fill="#ee6a1f"/><path d="M20 20 C23 24 26 27 25 31 C24 35 22 36 20 36 C17 36 15 34 15 31 C15 28 18 26 18 23 C19 25 20 26 20 27 Z" fill="#ffd34d"/></svg><b>${sk} ${sk===1?'week':'weken'} op rij</b>`:'';renderPlan();
 $('dots').innerHTML=[0,1,2].map(i=>`<i class="${i<n?'on':''}"></i>`).join('');
-renderWho();renderGoal();renderWelp();renderStrip();renderWkx();renderMiss();renderFox();renderVerz();renderMap();renderChal();renderBadges();renderFam();$('logmore').hidden=M.length<=5;$('logmore').textContent=logAll?'Toon minder':`Toon alles (${Math.min(M.length,50)})`;$('log').innerHTML=M.length?M.slice(0,logAll?50:5).map(x=>{const d=new Date(x.t);return `<li><span><b>${esc(d.toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'}))}</b><br><small>${esc(x.lvl)} · ${esc(x.min)} min</small></span><button aria-label="Verwijderen" data-id="${esc(x.id)}">×</button></li>`}).join(''):'<li><small>Hier verschijnen je trainingen.</small></li>'}
+renderWho();renderGoal();renderWelp();renderStrip();renderWkx();renderMiss();renderSm();renderFox();renderVerz();renderMap();renderChal();renderBadges();renderFam();$('logmore').hidden=M.length<=5;$('logmore').textContent=logAll?'Toon minder':`Toon alles (${Math.min(M.length,50)})`;$('log').innerHTML=M.length?M.slice(0,logAll?50:5).map(x=>{const d=new Date(x.t);return `<li><span><b>${esc(d.toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'}))}</b><br><small>${esc(x.lvl)} · ${esc(x.min)} min</small></span><button aria-label="Verwijderen" data-id="${esc(x.id)}">×</button></li>`}).join(''):'<li><small>Hier verschijnen je trainingen.</small></li>'}
 $('logmore').addEventListener('click',()=>{logAll=!logAll;renderLog()});
 $('log').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;const id=b.dataset.id;log=log.filter(x=>x.id!==id);saveLocal();renderLog();if(db&&uid)db.doc(`data/users/${uid}/${id}`).delete().catch(()=>{})});
 
-function addLog(min){const x={id:'t'+Date.now(),t:Date.now(),lvl:cfg().n,min,p:act,pn:actName()};log.push(x);saveLocal();renderLog();famPush(act,{kind:'training',value:min,t:x.t,cid:x.id});dareDone('training',1);vosCheck('training');
+function addLog(min,o){o=o||{};const x={id:o.id||'t'+Date.now(),t:o.t||Date.now(),lvl:o.lvl||cfg().n,min,p:act,pn:actName()};if(log.some(y=>y.id===x.id))return;log.push(x);saveLocal();renderLog();if(!o.id)famPush(act,{kind:'training',value:min,t:x.t,cid:x.id});dareDone('training',1);vosCheck('training');
 if(db&&uid)db.doc(`data/users/${uid}/${x.id}`).set({t:x.t,lvl:x.lvl,min:x.min,p:x.p,pn:x.pn}).catch(()=>{})}
 
 const ITEMS=[{id:'bril',n:'Skibril',at:1},{id:'sjaal',n:'Rode sjaal',at:3},{id:'muts',n:'Muts met pompon',at:5},{id:'ski',n:"Eigen ski's",at:8},{id:'choco',n:'Warme choco',at:12},{id:'medaille',n:'Medaille',at:16},{id:'goud',n:'Gouden skibril',at:20}];
@@ -1233,7 +1273,7 @@ const SW=new Set(['lstand','zijplank','balans','quad','heup','kuitrek','v0','bru
 const sideN=e=>e.a==='zijplank'||e.a==='zb0'?'kant':'been';
 function chipsOf(e,d){const c=[e.m==='hold'?'<span class="still">Stil vasthouden</span>':e.m==='march'||e.wu?'<span>Rustig bewegen</span>':'<span>Herhalen</span>',`<span>${d} sec</span>`];if(SW.has(e.a))c.push(`<span>${Math.round(d/2)} sec per ${sideN(e)}</span>`);return c.join('')}
 const CHEER=['Nog tien seconden. Je doet het super!','Nog tien seconden. Denk aan de piste!','Nog tien seconden. Het vosje is trots op je!','Nog tien seconden. Volhouden!','Nog tien seconden. Bijna bij de après-ski!'];
-function speakStep(s){const e=s.e;
+function speakStep(s){const e=s.e;if(DUO&&s.p!=='prep'&&s.p!=='warm'){say(duet(s.p==='rust'?'rest':s.p==='rek'?'rek':e.m==='hold'&&s.e2.m==='hold'?'hold':'work'));return}
 if(s.p==='prep')say(`Klaar voor de start? We beginnen met: ${e.n}.`);
 else if(s.p==='werk')say(pickLn(e.m==='hold'?'hold':'work'));
 else if(s.p==='rust')say(`${pickLn('rest')} Hierna: ${e.n}.`);
@@ -1241,7 +1281,7 @@ else if(s.p==='rek')say(pickLn('rek'));
 else if(s.p==='warm'&&s.i===0)say('Eerst even opwarmen! Rustig tempo.')}
 function speakTick(s,sec){if(s.p!=='werk'&&s.p!=='rek')return;
 if(SW.has(s.e.a)&&sec===Math.round(s.d/2))say(s.e.a==='balans'?'Wissel van been!':'Wissel van kant!');
-else if(s.p==='werk'&&s.d>=30&&sec===10)say(pickLn('cheer'))}
+else if(s.p==='werk'&&s.d>=30&&sec===10)say(DUO?duet('cheer'):pickLn('cheer'))}
 
 // profielenbalk
 function renderWho(){const wsl=$('who').scrollLeft;$('who').innerHTML=PR.map(p=>`<button type="button" data-p="${esc(p.id)}" aria-pressed="${p.id===act}">${foxIcon(foxOf(p.id).k)} ${esc(p.n)}</button>`).join('')+'<button type="button" class="add" data-p="+">+ Erbij</button><button type="button" class="add" data-p="~">Wijzig</button>';$('who').scrollLeft=wsl;if(whoAct!==act){whoAct=act;const a=$('who').querySelector('[aria-pressed=true]');if(a)$('who').scrollLeft=a.offsetLeft-16}}
@@ -1457,13 +1497,13 @@ async function pushForget(pid){const f=famOf(pid);if(!f||!pushOk[f.mid])return;c
 async function pushDisable(){pushOn=false;pushHide=true;savePush();for(const p of PR)await pushForget(p.id);try{const s=await (await swReady()).pushManager.getSubscription();if(s)await s.unsubscribe()}catch(e){}pushOk={};savePush();fmsg('Meldingen staan uit op dit toestel.');renderFam()}
 const night=()=>{const h=new Date().getHours();return h>=20||h<8};
 function pushCard(){if(pushActive()||pushHide)return '';if(!pushCan())return isApple()&&!isApp()?`<div class="goal"><b>Meldingen op je iPhone</b><p style="margin:6px 0 0">Wil je een seintje als iemand je uitdaagt? Zet VosFit eerst op je beginscherm: tik in Safari op de deelknop en kies <b style="font:inherit;font-weight:800">Zet op beginscherm</b>. Open VosFit daarna met het icoon.</p><button class="linkb" data-push="hide">Niet nu</button></div>`:'';
-return `<div class="goal"><b>Mis geen uitdaging</b><p style="margin:6px 0 8px">Krijg een melding als iemand je uitdaagt of jouw uitdaging heeft gedaan. Tussen 20.00 en 8.00 uur blijft het stil.</p><button class="big" style="width:100%" data-push="on">Zet meldingen aan</button><button class="linkb" data-push="hide">Niet nu</button></div>`}
+return `<div class="goal"><b>Mis geen uitdaging</b><p style="margin:6px 0 8px">Krijg een melding als iemand je uitdaagt, jouw uitdaging heeft gedaan of samen met je heeft getraind. Tussen 20.00 en 8.00 uur blijft het stil.</p><button class="big" style="width:100%" data-push="on">Zet meldingen aan</button><button class="linkb" data-push="hide">Niet nu</button></div>`}
 function pushRow(){if(!pushCan())return isApple()&&!isApp()?'<p style="margin:0;color:var(--soft);font-size:calc(14px*var(--fs))">Meldingen werken op iPhone en iPad alleen als VosFit op je beginscherm staat.</p>':'';return pushActive()?'<button class="big ghost" data-push="off">Meldingen uitzetten op dit toestel</button>':'<button class="big ghost" data-push="on">Meldingen aanzetten op dit toestel</button>'}
 // tik op een melding: naar het juiste profiel en de uitdagingen
-function openFor(mid){if(!$('play').hidden||!$('chal').hidden)return;const p=PR.find(q=>famOf(q.id)&&famOf(q.id).mid===mid);if(!p)return;if(p.id!==act){act=p.id;saveProf();loadHide();renderLog()}duelTab('zelf');show('chal',true)}
-try{navigator.serviceWorker&&navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.vosfit==='open')openFor(e.data.mid)})}catch(e){}
-const hashMid=()=>{const m=/^#voor=([0-9a-f-]{36})$/.exec(location.hash);if(!m)return '';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}return m[1]};
-addEventListener('hashchange',()=>{const m=hashMid();if(m)openFor(m)});
+function openFor(mid,naar){if(!$('play').hidden||!$('chal').hidden)return;const p=PR.find(q=>famOf(q.id)&&famOf(q.id).mid===mid);if(!p)return;if(p.id!==act){act=p.id;saveProf();loadHide();renderLog()}if(naar==='samen'){show('thuis',true);smSync(true);return}duelTab('zelf');show('chal',true)}
+try{navigator.serviceWorker&&navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.vosfit==='open')openFor(e.data.mid,e.data.naar)})}catch(e){}
+let hashNaar='';const hashMid=()=>{const m=/^#voor=([0-9a-f-]{36})(?:&naar=(samen))?$/.exec(location.hash);if(!m)return '';hashNaar=m[2]||'';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}return m[1]};
+addEventListener('hashchange',()=>{const m=hashMid();if(m)openFor(m,hashNaar)});
 const urlCode=(()=>{try{const c=new URLSearchParams(location.search).get('code');return c?c.toUpperCase().slice(0,8):''}catch(e){return ''}})();
 function vcolPick(){return `<div class="vcol" id="vcol">${Object.entries(VCOL).map(([k,c])=>`<button type="button" data-c="${k}" aria-pressed="${k===famColor}"><span class="vdot" style="background:${c}"></span>${k==='rood'?'Rood':k==='sneeuw'?'Sneeuw':'Zilver'}</button>`).join('')}</div>`}
 const STK=[['top','Top!'],['sterk','Sterk!'],['proost','Proost!'],['vuur','Vuur!']];
@@ -1604,27 +1644,89 @@ try{if(localStorage.getItem('vosfit-fs')==='1.15')document.documentElement.style
 let ac=null;
 function beep(f=880,ms=140){try{if(!ac||!sound)return;const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.2,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+ms/1000);o.start();o.stop(ac.currentTime+ms/1000)}catch(e){}}
 
+// ===== samen trainen: twee mensen voor één tablet =====
+let DUO=null,smSel=null,SM={pid:'',l:[]},SMQ=[],smBusy=false;try{SMQ=JSON.parse(localStorage.getItem('vosfit-samq')||'[]')}catch(e){SMQ=[]}
+const saveSMQ=()=>{try{localStorage.setItem('vosfit-samq',JSON.stringify(SMQ.slice(-100)))}catch(e){}};
+const asAct=(pid,fn)=>{const o=act;act=pid;try{return fn()}finally{act=o}};
+const DUET={
+work:['Kijk eens naar elkaar. Wie doet het netter?','Twee vossen, één tempo. Bijna dan.','Jullie lijken wel synchroonskiërs!','{a} doet het mooi. {b} doet het luid.','Samen zweten telt dubbel. Voor de gezelligheid.'],
+hold:['Wie wiebelt er het eerst? Ik zeg niks...','Niet naar elkaar lachen. Dat is vals spel.','{b} kijkt naar {a}. {a} doet alsof het makkelijk is.','Standbeelden! Allebei! Nu!','Wie nu praat, heeft nog lucht over.'],
+rest:['Even uitblazen. High five mag.','Wijs aan wie er het roodst is.','{a}, hoe gaat het? {b}, lach niet.','Water! En niet uit elkaars fles.'],
+rek:['Rustig rekken. Dit is geen wedstrijd. Echt niet.','Niet spieken hoe ver de ander komt.','Zucht maar lekker samen.'],
+cheer:['Nog 10 tellen! Samen uit, samen thuis!','Bijna! Wie opgeeft, maakt de choco.','Volhouden, allebei!']};
+let duetLast='';
+function duet(c){const p=DUET[c].filter(x=>x!==duetLast),x=p[Math.floor(Math.random()*p.length)];duetLast=x;return x.replaceAll('{a}',actName()).replaceAll('{b}',DUO.n)}
+// het rustigste niveau bepaalt klok en rondes; ieder krijgt een oefening op eigen niveau
+function planDuo(){const meW=isWelp(),paW=DUO.welp,any=meW||paW,mix=meW!==paW,A=cfg(),B=DUO.pid?asAct(DUO.pid,cfg):A;
+let W=Math.min(A.w,B.w),RR=Math.min(A.r,B.r);if(any){W=Math.min(W,30);RR=Math.min(RR,2)}
+const wu=any?WU.filter((_,i)=>i!==2&&i!==4):WU,st=any?STR.filter(e=>WELP.has(e.n)):STR,rk=any?REK.slice(0,3):REK,xt=STR.filter(e=>!WELP.has(e.n));
+const pair=(e,i,r)=>{if(!mix||!xt.length||(i+r)%2)return {e,e2:e};const z=xt[(i>>1)%xt.length];return meW?{e,e2:z}:{e:z,e2:e}};
+const s=[{p:'prep',d:PREP,e:wu[0],e2:wu[0]}];wu.forEach((e,i)=>s.push({p:'warm',d:WUS,e,e2:e,i}));
+const L=[];for(let r=1;r<=RR;r++)st.forEach((e,i)=>L.push({...pair(e,i,r),r,i}));
+L.forEach((x,k)=>{s.push({p:'werk',d:W,R:RR,...x});const n=L[k+1];if(n)s.push({p:'rust',d:REST,e:n.e,e2:n.e2,r:x.r,R:RR})});
+rk.forEach((e,i)=>s.push({p:'rek',d:REKS,e,e2:e,i}));return s}
+function duoStep(s){const nx=s.p==='rust'||s.p==='prep';$('dphase').textContent=LBL[s.p]+(s.r?` · ronde ${s.r}/${s.R}`:'');
+[['duoA',s.e],['duoB',s.e2]].forEach(([id,e])=>{const z=$(id);z.querySelector('.dpic').innerHTML=fig(e);z.querySelector('.dpic').classList.remove('flip');z.querySelector('h3').textContent=(nx?'Hierna: ':'')+e.n;z.querySelector('p').textContent=nx?'':e.h;z.querySelector('.pside').textContent=''})}
+function duoDraw(s,ms,sec){$('dsec').textContent=sec;$('darc').style.strokeDashoffset=C*(1-ms/(s.d*1000));if(s.p!=='werk'&&s.p!=='rek')return;const L=ms>s.d*500;
+[['duoA',s.e],['duoB',s.e2]].forEach(([id,e])=>{if(!SW.has(e.a))return;const t=(L?'Links':'Rechts')+(sideN(e)==='been'?'':' kant'),b=$(id).querySelector('.pside');if(b.textContent!==t){b.textContent=t;$(id).querySelector('.dpic').classList.toggle('flip',!L)}})}
+function duoSetup(){const h=(id,n,svg)=>{$(id).querySelector('.dwho').innerHTML=svg+`<span>${esc(n)}</span>`};h('duoA',actName(),`<svg viewBox="0 0 40 40" aria-hidden="true">${foxInner()}</svg>`);h('duoB',DUO.n,foxIcon(DUO.k,''))}
+// kiezen met wie je traint
+function smPartners(){const have=new Set(PR.map(p=>famOf(p.id)&&famOf(p.id).mid).filter(Boolean)),b=lastBoard&&lastBoard.pid===act&&famOf(act)?lastBoard.b:null;
+return PR.filter(p=>p.id!==act).map(p=>({key:p.id,pid:p.id,n:p.n,k:foxOf(p.id).k,sub:'op deze tablet',welp:isWelp(p.id)})).concat((b?b.members:[]).filter(m=>m.id!==b.me&&!have.has(m.id)).map(m=>({key:m.id,mid:m.id,n:m.name,k:m.color,sub:'uit je familie',welp:!!(chOf(act).smw||{})[m.id]})))}
+function renderSamen(){const L=smPartners();if(smSel&&!L.some(x=>x.key===smSel.key))smSel=null;const w=smSel&&smSel.welp;
+$('smin').innerHTML=`<h2 id="smh">Met wie train je${actName()==='Ik'?'':', '+esc(actName())}?</h2>`+(L.length?`<div class="smg">${L.map(x=>`<button type="button" data-smp="${esc(x.key)}" aria-pressed="${!!smSel&&smSel.key===x.key}">${foxIcon(x.k,'')}<b>${esc(x.n)}</b><small>${x.sub}</small></button>`).join('')}</div>`+(smSel?`<div class="smw"><span>${esc(smSel.n)} traint:</span><button type="button" data-smw="0" aria-pressed="${!w}">Gewoon</button><button type="button" data-smw="1" aria-pressed="${!!w}">Vossenwelp</button></div>`:'')+`<button type="button" class="go" id="smgo"${smSel?'':' disabled'}>Start samen</button>`:`<p>Er is nog niemand om mee te trainen. Voeg iemand toe met + Erbij op Thuis, of doe mee met een familie bij Duels.</p>`)+`<button type="button" class="linkb" id="smx">Annuleer</button>`}
+$('duobtn').addEventListener('click',()=>{smSel=null;renderSamen();$('samen').hidden=false;if(famOf(act))famRefresh().then(()=>{if(!$('samen').hidden)renderSamen()})});
+$('samen').addEventListener('click',e=>{if(e.target===$('samen')){$('samen').hidden=true;return}const b=e.target.closest('button');if(!b)return;
+if(b.id==='smx'){$('samen').hidden=true;$('duobtn').focus();return}
+if(b.dataset.smp){const x=smPartners().find(y=>y.key===b.dataset.smp);smSel=x||null;renderSamen();return}
+if(b.dataset.smw&&smSel){smSel.welp=b.dataset.smw==='1';if(smSel.mid){const c=chOf(act);c.smw={...(c.smw||{}),[smSel.mid]:smSel.welp};saveCh()}const s=smSel;renderSamen();smSel=s;return}
+if(b.id==='smgo'&&smSel){$('samen').hidden=true;start({...smSel})}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('samen').hidden)$('samen').hidden=true});
+// na afloop: op deze tablet meteen in het logboek, anders bevestigt de ander op het eigen toestel
+function duoFinish(d,m){const t=Date.now();if(d.pid){asAct(d.pid,()=>{const s0=sbGot().map(x=>x.id),x={id:'t'+t+'b',t,lvl:'Samen met '+asAct(d.by,actName),min:m,p:d.pid,pn:d.n};log.push(x);famPush(d.pid,{kind:'training',value:m,t,cid:x.id});sbGot().filter(y=>!s0.includes(y.id)).forEach(y=>famPush(d.pid,{kind:'badge',value:y.v,cid:'sb'+y.id}));
+if(db&&uid)db.doc(`data/users/${uid}/${x.id}`).set({t:x.t,lvl:x.lvl,min:x.min,p:x.p,pn:x.pn}).catch(()=>{})});saveLocal();renderLog();return ` Ook ${d.n} heeft de training in het logboek.`}
+SMQ.push({pid:d.by,to:d.mid,min:m,t,cid:'sm'+t});saveSMQ();smSync(true);return ` ${d.n} kan de training meetellen op het eigen toestel, bij Thuis.`}
+// versturen, antwoorden en ophalen; zonder internet blijft het in de wachtrij staan
+const smWeg=e=>e.http>=400&&e.http<500&&e.http!==404&&e.http!==429;
+async function smSync(force){if(smBusy){if(force)smAgain=true;return}smBusy=true;const pid=act;try{
+for(const q of [...SMQ]){const f=famOf(q.pid);try{if(f)await rpc('send_samen',{p_member:f.mid,p_secret:f.sec,p_to:q.to,p_min:q.min,p_t:q.t,p_cid:q.cid});SMQ=SMQ.filter(x=>x!==q);saveSMQ()}catch(e){if(smWeg(e)){SMQ=SMQ.filter(x=>x!==q);saveSMQ()}else throw e}}
+for(const p of PR){const c=chOf(p.id),f=famOf(p.id);for(const a of [...(c.sma||[])]){try{if(f)await rpc('answer_samen',{p_member:f.mid,p_secret:f.sec,p_id:a.id,p_ok:a.ok});c.sma=c.sma.filter(x=>x!==a);saveCh()}catch(e){if(smWeg(e)){c.sma=c.sma.filter(x=>x!==a);saveCh()}else throw e}}}
+const f=famOf(pid);if(f){const l=await rpc('samen_open',{p_member:f.mid,p_secret:f.sec});if(pid===act)SM={pid,at:Date.now(),l:l||[]}}else SM={pid,at:Date.now(),l:[]}
+}catch(e){if(SM.pid!==pid)SM={pid,at:Date.now(),l:[]}}finally{smBusy=false}drawSm();if(smAgain||pid!==act){smAgain=false;smSync()}}
+let smAgain=false;
+const smDay=t=>{const d=new Date(t),n=new Date(),y=new Date(n-864e5);return d.toDateString()===n.toDateString()?'Vandaag':d.toDateString()===y.toDateString()?'Gisteren':d.toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'})};
+function drawSm(){const el=$('smcard'),bezig=(chOf(act).sma||[]).map(a=>a.id),L=SM.pid===act?SM.l.filter(x=>!bezig.includes(x.id)&&!log.some(y=>y.id==='sm'+x.id)):[];el.hidden=!L.length;
+el.innerHTML=L.map(x=>`<div class="smc"><div class="smt">${foxIcon(x.color,'')}<svg viewBox="0 0 40 40" aria-hidden="true">${foxInner()}</svg><div><b>Samen getraind met ${esc(x.from)}!</b><span>${smDay(x.t)}, ${x.min} min</span></div></div><div class="smb"><button type="button" data-sm="${x.id}" data-ok="1">Tel mee bij mij</button><button type="button" class="linkb" data-sm="${x.id}">Klopt niet</button></div></div>`).join('')}
+function renderSm(){drawSm();if(SM.pid!==act)smSync()}
+$('smcard').addEventListener('click',e=>{const b=e.target.closest('button[data-sm]');if(!b)return;const id=+b.dataset.sm,x=SM.l.find(y=>y.id===id),ok=b.dataset.ok==='1';if(!x)return;
+if(!ok&&b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Zeker? Tik nog eens';return}
+const c=chOf(act);c.sma=[...(c.sma||[]),{id,ok}];saveCh();SM.l=SM.l.filter(y=>y!==x);
+if(ok){const s0=sbGot().map(y=>y.id);addLog(x.min,{id:'sm'+id,t:new Date(x.t).getTime(),lvl:'Samen met '+x.from});sbGot().filter(y=>!s0.includes(y.id)).forEach(y=>famPush(act,{kind:'badge',value:y.v,cid:'sb'+y.id}));const nw=ITEMS.find(i=>i.at===mine().length);fmsg(`Geteld! ${x.min} minuten samen met ${x.from}.`+(nw?` Nieuw voor je vos: ${nw.n}!`:''));beep(880,200);foxDance('.thero .vos')}else fmsg('Oké, deze telt niet mee.');
+drawSm();smSync(true)});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&$('play').hidden&&Date.now()-(SM.at||0)>30000)smSync()});
+addEventListener('online',()=>smSync());
+
 // player
 let sideNow='',t0=0,S=[],cur=0,end=0,left=0,paused=false,tick=null,lastSec=-1,wake=null;
 const C=326.7,LBL={prep:'Klaar maken',warm:'Warming-up',werk:'Gaan!',rust:'Even rust',rek:'Rekken'};
 function step(i){cur=Math.max(0,Math.min(i,S.length-1));const s=S[cur];left=s.d*1000;end=performance.now()+left;lastSec=-1;
-const pl=$('play');pl.className=s.p==='rust'||s.p==='prep'?'rest':s.p==='rek'?'rek':s.p==='warm'?'warm':'';
+const pl=$('play');pl.className=s.p==='rust'||s.p==='prep'?'rest':s.p==='rek'?'rek':s.p==='warm'?'warm':'';if(DUO){pl.classList.add('duo');duoStep(s)}
 $('phase').textContent=LBL[s.p]+(s.r?` · ronde ${s.r}/${s.R}`:'');
 $('pname').textContent=(s.p==='rust'||s.p==='prep'?'Hierna: ':'')+s.e.n;const tg=s.p==='werk'?target(s.e,s.d):0;$('pchips').innerHTML=(s.p==='rust'||s.p==='prep'?'':chipsOf(s.e,s.d))+'<span class="pside" id="pside" hidden></span>';$('ppic').classList.remove('flip');sideNow='';$('phow').textContent=s.p==='rust'||s.p==='prep'?'':(tg?`Doel: ongeveer ${tg} keer. `:'')+s.e.h;$('ptip').textContent=s.e.t;$('ppic').innerHTML=fig(s.e);
-const nx=S.slice(cur+1).find(x=>x.p==='werk'||x.p==='rek'||x.p==='warm');$('pnext').textContent=s.p==='werk'||s.p==='rek'||s.p==='warm'?(nx?'Daarna: '+nx.e.n:'Laatste oefening!'):'';
+const nx=S.slice(cur+1).find(x=>x.p==='werk'||x.p==='rek'||x.p==='warm');$('pnext').textContent=s.p==='werk'||s.p==='rek'||s.p==='warm'?(nx?'Daarna: '+(DUO&&nx.e2!==nx.e?`${actName()} ${nx.e.n}, ${DUO.n} ${nx.e2.n}`:nx.e.n):'Laatste oefening!'):'';
 const work=S.filter(x=>x.p==='werk'||x.p==='rek'||x.p==='warm'),wi=work.indexOf(s);$('pcount').textContent=wi>=0?`${wi+1} / ${work.length}`:`0 / ${work.length}`;
 if(s.p==='werk'||s.p==='rek'||s.p==='warm')beep(1040,260);speakStep(s);draw()}
 function draw(){const now=performance.now(),ms=paused?left:Math.max(0,end-now),s=S[cur],sec=Math.ceil(ms/1000);
-$('psec').textContent=sec;$('arc').style.strokeDashoffset=C*(1-ms/(s.d*1000));
+$('psec').textContent=sec;$('arc').style.strokeDashoffset=C*(1-ms/(s.d*1000));if(DUO)duoDraw(s,ms,sec);
 if((s.p==='werk'||s.p==='rek')&&SW.has(s.e.a)){const sd=ms>s.d*500?'links':'rechts';if(sd!==sideNow){sideNow=sd;$('pside').hidden=false;$('pside').textContent=(sd==='links'?'Links':'Rechts')+(sideN(s.e)==='been'?'':' kant');$('ppic').classList.toggle('flip',sd==='rechts')}}
 if(!paused&&sec!==lastSec){const first=lastSec<0;lastSec=sec;if(sec<=3&&sec>0)beep(660,110);if(!first)speakTick(s,sec)}
 if(!paused&&ms<=0){if(cur>=S.length-1)finish();else step(cur+1)}}
-async function start(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}
+async function start(d){DUO=d&&d.key?{...d,by:act}:null;if(DUO)duoSetup();try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}
 keepAwake(true);
-S=plan();paused=false;t0=Date.now();document.documentElement.style.overflow='hidden';$('pause').textContent='Pauze';$('play').hidden=false;step(0);clearInterval(tick);tick=setInterval(draw,200)}
+S=DUO?planDuo():plan();paused=false;t0=Date.now();document.documentElement.style.overflow='hidden';$('pause').textContent='Pauze';$('play').hidden=false;step(0);clearInterval(tick);tick=setInterval(draw,200)}
 function close(){clearInterval(tick);keepAwake(false);document.documentElement.style.overflow='';hush();$('play').hidden=true;try{wake?.release()}catch(e){}wake=null}
-function finish(){if($('play').hidden)return;close();beep(880,200);setTimeout(()=>beep(1320,300),220);const m=Math.max(1,Math.round((Date.now()-t0)/60000)),sb0=sbGot().map(x=>x.id);addLog(m);const nw=ITEMS.find(i=>i.at===mine().length),nsb=sbGot().filter(x=>!sb0.includes(x.id));nsb.forEach(x=>famPush(act,{kind:'badge',value:x.v,cid:'sb'+x.id}));confetti('dconf');
-const g=goalOf(),dl=pickLn('done');$('donetxt').textContent=`${m} ${m===1?'minuut':'minuten'} getraind (${isWelp()?'Vossenwelp':cfg().n}).`+(nw?` Nieuw voor je vos: ${nw.n}!`:g?` Weer een stap dichter bij: ${g.n}.`:' Je benen worden blij op de piste.')+(nsb.length?` Nieuwe badge: ${nsb.map(x=>x.n).join(' en ')}!`:'');$('donefox').textContent=dl?`${foxOf().n||'Je vos'}: ${dl}`:'';boxUI($('dbox'));$('done').hidden=false;if(nw||nsb.length||boxPending()>0)setTimeout(()=>foxDance('#done .vos'),300)}
+function finish(){if($('play').hidden)return;close();beep(880,200);setTimeout(()=>beep(1320,300),220);const m=Math.max(1,Math.round((Date.now()-t0)/60000)),sb0=sbGot().map(x=>x.id);const duoT=DUO;addLog(m,duoT?{lvl:'Samen met '+duoT.n}:null);const nw=ITEMS.find(i=>i.at===mine().length),nsb=sbGot().filter(x=>!sb0.includes(x.id));nsb.forEach(x=>famPush(act,{kind:'badge',value:x.v,cid:'sb'+x.id}));confetti('dconf');
+const g=goalOf(),dl=pickLn('done');$('donetxt').textContent=`${m} ${m===1?'minuut':'minuten'} getraind (${duoT?'samen met '+duoT.n:isWelp()?'Vossenwelp':cfg().n}).`+(nw?` Nieuw voor je vos: ${nw.n}!`:g?` Weer een stap dichter bij: ${g.n}.`:' Je benen worden blij op de piste.')+(nsb.length?` Nieuwe badge: ${nsb.map(x=>x.n).join(' en ')}!`:'')+(duoT?duoFinish(duoT,m):'');$('donefox').textContent=dl?`${foxOf().n||'Je vos'}: ${dl}`:'';boxUI($('dbox'));$('done').hidden=false;if(nw||nsb.length||boxPending()>0)setTimeout(()=>foxDance('#done .vos'),300)}
 $('start').addEventListener('click',start);
 $('stop').addEventListener('click',close);
 $('back').addEventListener('click',()=>{$('done').hidden=true});
@@ -1635,7 +1737,7 @@ document.addEventListener('keydown',e=>{if($('play').hidden)return;if(e.key==='A
 
 function snow(id,n,h){const el=$(id);if(!el||RM)return;el.innerHTML=Array.from({length:n},()=>{const z=2+Math.random()*4;return `<i style="left:${(Math.random()*100).toFixed(1)}%;width:${z.toFixed(1)}px;height:${z.toFixed(1)}px;opacity:${(.5+Math.random()*.5).toFixed(2)};--dx:${(Math.random()*60-30).toFixed(0)}px;--fy:${h}px;animation-duration:${(5+Math.random()*9).toFixed(1)}s;animation-delay:-${(Math.random()*14).toFixed(1)}s"></i>`}).join('')}
 snow('flakes',45,340);snow('pflakes',40,1000);snow('dflakes',40,1000);snow('iflakes',25,260);
-renderRests();renderList();renderLog();flushQ();{const hm=hashMid();if(urlCode){famView='join';duelTab('fam');show('chal')}else if(hm)openFor(hm);else if(famOf(act))famRefresh()}requestAnimationFrame(anim);
+renderRests();renderList();renderLog();flushQ();{const hm=hashMid();if(urlCode){famView='join';duelTab('fam');show('chal')}else if(hm)openFor(hm,hashNaar);else if(famOf(act))famRefresh()}requestAnimationFrame(anim);
 
 // db: logboek bewaren per persoon
 (async()=>{try{if(!window.claude?.use)return;const d=await claude.use('db'),u=await claude.use('user');if(!d||!u)return;const id=await u.id();if(!id)return;db=d;uid=id;
