@@ -1,0 +1,98 @@
+{
+ "muur": {
+  "meisje": {
+   "muurzit": -0.26775000000000004,
+   "kniemuur": 0.2105511627906977,
+   "kuitrek": 0.36828000000000005
+  },
+  "jongen": {
+   "muurzit": -0.27825,
+   "kniemuur": 0.21325023255813957,
+   "kuitrek": 0.38016000000000005
+  },
+  "vrouw": {
+   "muurzit": -0.34950000000000003,
+   "kniemuur": 0.23871232558139538,
+   "kuitrek": 0.5379
+  },
+  "man": {
+   "muurzit": -0.3815,
+   "kniemuur": 0.245,
+   "kuitrek": 0.5676
+  }
+ },
+ "piste": {
+  "hooglaag": {
+   "T": 3.2,
+   "A": 1.25,
+   "stok": true,
+   "bult": 0
+  },
+  "ploeg": {
+   "T": 3.6,
+   "A": 0.7142857142857143,
+   "stok": true,
+   "bult": 0
+  },
+  "vliegtuig": {
+   "T": 3.4,
+   "A": 0.8035714285714286,
+   "stok": false,
+   "bult": 0
+  },
+  "parallel": {
+   "T": 3.6,
+   "A": 0.8035714285714286,
+   "stok": true,
+   "bult": 0
+  },
+  "knieen": {
+   "T": 3.2,
+   "A": 1.1607142857142858,
+   "stok": false,
+   "bult": 0
+  },
+  "dienblad": {
+   "T": 3.0,
+   "A": 1.1607142857142858,
+   "stok": false,
+   "bult": 0
+  },
+  "optillen": {
+   "T": 3.2,
+   "A": 1.25,
+   "stok": true,
+   "bult": 0
+  },
+  "stokinzet": {
+   "T": 1.4,
+   "A": 0.49107142857142855,
+   "stok": true,
+   "bult": 0
+  },
+  "schuifelen": {
+   "T": 3.2,
+   "A": 1.0714285714285714,
+   "stok": true,
+   "bult": 0
+  },
+  "eenski": {
+   "T": 3.4,
+   "A": 1.25,
+   "stok": true,
+   "bult": 0
+  },
+  "sprongen": {
+   "T": 1.8,
+   "A": 0.625,
+   "stok": true,
+   "bult": 0
+  },
+  "bulten": {
+   "T": 1.6,
+   "A": 0.5357142857142857,
+   "stok": true,
+   "bult": 0.22
+  }
+ }
+}

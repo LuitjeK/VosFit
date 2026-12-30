@@ -28,19 +28,27 @@ def vorm(b,q):
     J['heup']=hip=V((q.get('hx',0),q['hy'],q['hz']));l=q['lean'];r=q.get('rrol',0)
     up=(Matrix.Rotation(r,3,'Y')@V((0,-math.sin(l),math.cos(l)))).normalized();rt=(Matrix.Rotation(r,3,'Y')@V((1,0,0)));rt=(rt-up*rt.dot(up)).normalized()
     Z=Matrix.Rotation(q.get('ryaw',0),3,'Z');up=Z@up;rt=Z@rt;J['fw']=(Z@V((0,-1,0)))
+    if 'up' in q:up=V(q['up']).normalized();rt=V(q['rt']);rt=(rt-up*rt.dot(up)).normalized();J['fw']=rt.cross(up)
+    prt=rt if 'up' in q else V((1,0,0))
     J['up']=up;J['rt']=rt;J['borst']=hip+up*B['r']*.42;J['nek']=hip+up*B['r']
     hl=l*q.get('kijk',.35);J['hup']=(Matrix.Rotation(r*.4,3,'Y')@V((0,-math.sin(hl),math.cos(hl)))).normalized()
-    J['hrt']=Matrix.Rotation(q.get('hyaw',0),3,'Z')@V((1,0,0));kt=q.get('kant',0);J['vup']=vu=V((math.sin(kt),0,math.cos(kt)))
+    J['hrt']=Matrix.Rotation(q.get('hyaw',0),3,'Z')@V((1,0,0))
+    if 'hup' in q:J['hup']=V(q['hup']).normalized()
+    if 'hrt' in q:J['hrt']=V(q['hrt'])
+    kt=q.get('kant',0);J['vup']=vu=V((math.sin(kt),0,math.cos(kt)))
     for i,sd in enumerate((-1,1)):
         n='RL'[i]
-        a=V((sd*q['st'],q.get('voor',0)*(1 if sd*kt>0 else -1),.037*abs(math.sin(kt))))+vu*ENK;h=hip+V((sd*B['hp'],0,0));J['vd'+n]=V((0,-1,0));J['vv'+n]=vu
+        a=V((sd*q['st'],q.get('voor',0)*(1 if sd*kt>0 else -1),.037*abs(math.sin(kt))))+vu*ENK;h=hip+prt*sd*B['hp'];J['vd'+n]=V((0,-1,0));J['vv'+n]=vu
         if 'voet' in q:a,J['vd'+n],J['vv'+n]=q['voet'](sd)
-        if (a-h).length>(B['t']+B['s'])*1.002:print('TEVER',b,round((a-h).length/(B['t']+B['s']),3),sd)
+        if (a-h).length>(B['t']+B['s'])*1.002:print('TEVER',b,q.get('naam'),round((a-h).length/(B['t']+B['s']),3),sd)
         J['dij'+n]=h;J['enk'+n]=a;J['kp'+n]=V(q['kp'](sd)) if 'kp' in q else V((sd*q.get('knie',.10),-1,.0))
         J['knie'+n]=ik(h,a,B['t'],B['s'],J['kp'+n])
         s=hip+up*(B['r']*.89)+rt*sd*B['sch'];J['sch'+n]=s
-        hv=q['hand'](sd,s,B,J);J['ep'+n]=ep=V(q.get('elb',(.35,.6,-.7)));ep=V((sd*ep.x,ep.y,ep.z));J['ep'+n]=ep
+        hv=q['hand'](sd,s,B,J);J['ep'+n]=ep=V(q.get('elb',(.35,.6,-.7)));ep=V((sd*ep.x,ep.y,ep.z))
+        if 'ep' in q:ep=V(q['ep'](sd))
+        J['ep'+n]=ep;J['hr'+n]=q['handrol'](sd) if 'handrol' in q else 0
         d=hv-s;m=(B['a']+B['o'])*.985
+        if d.length>m*1.04:print('ARM',b,q.get('naam'),round(d.length/m,2),sd)
         if d.length>m:hv=s+d.normalized()*m
         J['pols'+n]=hv;J['elb'+n]=ik(s,hv,B['a'],B['o'],ep)
     return J
@@ -58,7 +66,11 @@ def bones(J):
     for n in 'RL':
         F['dij'+n]=(J['dij'+n],J['knie'+n]-J['dij'+n],J['kp'+n]);F['scheen'+n]=(J['knie'+n],J['enk'+n]-J['knie'+n],J['kp'+n]);F['voet'+n]=(J['enk'+n],J['vd'+n],J['vv'+n])
         F['arm'+n]=(J['sch'+n],J['elb'+n]-J['sch'+n],J['ep'+n]);F['onder'+n]=(J['elb'+n],J['pols'+n]-J['elb'+n],J['ep'+n]);F['hand'+n]=(J['pols'+n],J['pols'+n]-J['elb'+n],J['ep'+n])
-    return {k:Matrix.Translation(h)@frame(d,p).to_4x4() for k,(h,d,p) in F.items()}
+    M={k:Matrix.Translation(h)@frame(d,p).to_4x4() for k,(h,d,p) in F.items()}
+    for n in 'RL':
+        if J.get('hr'+n):
+            m=M['hand'+n];t=m.translation.copy();M['hand'+n]=Matrix.Translation(t)@Matrix.Rotation(J['hr'+n],4,J['rt'])@Matrix.Translation(-t)@m
+    return M
 def seg(p,a,b):
     d=b-a;t=max(0,min(1,(p-a).dot(d)/d.length_squared));return (p-a-d*t).length
 def weeg(o,J,S,kant,macht=5):
@@ -76,7 +88,9 @@ def weeg(o,J,S,kant,macht=5):
             if x/t>.01:vg[k].add([v.index],x/t,'REPLACE')
 def plat(o):
     bpy.ops.object.select_all(action='DESELECT');o.select_set(True);bpy.context.view_layer.objects.active=o;bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
+INFO=dict(muur={},piste={})
 def maak(b,uit):
+    MU=INFO['muur'][b]={}
     reset();B=LIJF[b];D=B['d'];J=vorm(b,rustq(b));R=bones(J)
     M={n:mat(h,r,n) for n,h,r in(('jas','#2f6fd6',.7),('broek','#1b2a4a',.8),('huid','#f0c3a0',.55),('haar','#6b4226',.75),('donker','#20283d',.45),('wit','#ffffff',.6),('wang','#ee9a86',.7),('vacht','#ee6a1f',.8),('oorin','#ffd9c2',.8),('helm','#d8324f',.25),('glas','#8fd3ff',.08),('schoen','#2a2f45',.5),('hand','#f0c3a0',.6),('ski','#ffcf3f',.3),('stok','#c9d2e0',.35),('kraag','#ffffff',.7),('montuur','#20283d',.35),('sproet','#c98a62',.8),('sjaal','#d8324f',.9),('rugzak','#2f6b5a',.8))}
     # skelet
@@ -86,17 +100,42 @@ def maak(b,uit):
         if p:e.parent=arm.edit_bones[p]
     bpy.ops.object.mode_set(mode='OBJECT');rest={k:arm.bones[k].matrix_local.copy() for k,_ in BOT}
     LL=B['t']+B['s'];ez=lambda x:x*x*(3-2*x);mix=lambda a,c,t:a+(c-a)*t;H0=ENK+LL*.985
-    def ski(u):
-        """hoog en laag: groot tussen de bochten, klein in de bocht.
-        In de bocht: heup naar binnen, buitenste been langer en belast, binnenste been korter en iets voor,
-        schouders, handen, heupen en ski's evenwijdig aan de helling, bovenlijf richting dal, schenen naar voren."""
-        w=2*math.pi*u;sn,cs=math.sin(w),math.cos(w);t=cs*cs;AM=1.25;V_=1.95*3.2
-        psi=math.atan2(AM*2*math.pi*cs,V_)*.92;hh=mix(.76,.95,t);hx=-sn*.33*LL;kt=math.atan2(hx,hh*LL)*1.08
+    def ski(u,o={}):
+        """Basis van alle piste-oefeningen: heup en knieen de bocht in, schouders, handen en heupen evenwijdig aan de helling,
+        gewicht op de buitenste ski, schenen naar voren, bovenlijf richting dal. o = wat deze oefening anders doet."""
+        T=o.get('T',3.2);AM=1.25*o.get('A',28)/28;w=2*math.pi*u;om=2*math.pi/T;sn,cs=math.sin(w),math.cos(w);t=cs*cs;V_=1.95
+        k=min(1.0,max(.42,AM*om*om/4.8));psi=math.atan2(AM*om*cs,V_)*.92;arms=o.get('arms','poles')
+        hoog={'wave':(.76,.95),'low':(.73,.77),None:(.80,.87)}[o.get('h')];hh=mix(hoog[0],hoog[1],t)
+        pl={1:1.0,2:ez(t),0:0.0}[o.get('plow',0)];lean=mix(37,19,t) if o.get('h')=='wave' else 50 if o.get('h')=='low' else mix(34,28,t)
+        up_=0;bz=0;bp=0
+        if o.get('hop'):
+            f=((u*2+.17)%1.0)/.34   # sprongetje precies tussen twee bochten
+            if f<1:up_=.20*math.sin(math.pi*f);hh=mix(hh,.90,math.sin(math.pi*f))
+            else:hh=mix(hh,.76,math.exp(-((f-1.15)/.35)**2)*.8)
+        if o.get('bump'):bz=.22*t;hh=.95-bz/LL;bp=math.atan(.22*om/V_*-2*cs*sn);lean=mix(26,44,t)
+        hx=-sn*.33*LL*k*(1-pl)+sn*.05*LL*pl;kt=math.atan2(hx,hh*LL)*1.08;st0=B['hp']+.05;binnen=-1 if sn>0 else 1
+        li=0
+        if o.get('lift')==1:li=.11*ss(abs(sn),.50,.78)
+        if o.get('lift')==2:li=.16*ss(abs(sn),.06,.34)
+        hz=ENK+LL*hh
+        def voet_(sd):
+            x=sd*(st0+.135*pl);ga=.255*pl;y=(-.045*(LL/.86)*min(1,abs(sn)*1.6)*(1 if sd==binnen else -1))*(1-pl)
+            if o.get('shuf'):y=sd*.14*(LL/.86)*math.sin(4*w)
+            rol=mix(kt,math.atan2(hx+sd*B['hp']-x,hz-ENK)*1.15,pl);v=V((math.sin(rol),0,math.cos(rol)));d=V((-sd*math.sin(ga),-math.cos(ga)*math.cos(bp),math.sin(bp)))
+            d.normalize();v=(v-d*v.dot(d)).normalized();e=V((x,y,.037*abs(math.sin(rol))))+v*ENK
+            if sd==binnen:e.z+=li
+            return e,d,v
+        def plantk(sd):
+            q=cs*(-sd);return ss(q,.55,.92) if arms=='plant' else 0   # stok aan de binnenkant van de nieuwe bocht
         def hand(sd,s,B,J):
-            l=B['a']+B['o'];return s+J['rt']*sd*l*.40+J['fw']*l*.55+V((0,0,-l*.56))
-        return dict(basis=Matrix.Translation((AM*sn,0,.008))@Matrix.Rotation(psi,4,'Z'),hz=ENK+LL*hh,hx=hx,hy=LL*mix(.135,.03,t),lean=math.radians(mix(37,19,t)),
-            rrol=sn*math.radians(2),ryaw=-psi*.38,hyaw=-psi*.45,kijk=.25,st=B['hp']+.05,kant=kt,voor=-.045*(LL/.86)*min(1,abs(sn)*1.6),knie=.05+0*sn,hand=hand,elb=(.75,.45,-.45))
-    q0=ski(.125);q0.pop('basis');W0=bones(vorm(b,q0))
+            l=B['a']+B['o'];rt=J['rt'];fw=J['fw'];Z=V((0,0,1))
+            if arms=='wings':return s+rt*sd*l*.95-Z*(sd*sn*.20*l)+fw*.08
+            if arms=='tray':return s+fw*l*.70-Z*l*.42-rt*sd*(B['sch']-.11)
+            if arms=='knees':n='L' if sd>0 else 'R';return J['knie'+n]+V((sd*.015,-.035,.085*D))
+            p=s+rt*sd*l*.40+fw*l*.55-Z*l*.56;g=plantk(sd);return p+(s+rt*sd*l*.22+fw*l*.80-Z*l*.40-p)*g
+        return dict(basis=Matrix.Translation((AM*sn,0,.008+bz+up_))@Matrix.Rotation(psi,4,'Z'),hz=hz,hx=hx,hy=LL*mix(.135,.03,max(0,min(1,(hh-.76)/.19)))+(.05*LL if o.get('h')=='low' else 0),lean=math.radians(lean),
+            rrol=sn*math.radians(2+8*pl),ryaw=-psi*.38,hyaw=-psi*.45,kijk=.25,st=st0,voet=voet_,kp=lambda sd:(sd*.05-math.sin(kt)*0,-1,0),hand=hand,elb=(.75,.45,-.45),handrol=lambda sd:plantk(sd)*math.radians(-40))
+    q0=ski(.125,dict(h='wave'));q0.pop('basis');q0.pop('handrol');W0=bones(vorm(b,q0))
     huid=[];vast=[]
     # broek
     L=[]
@@ -107,14 +146,12 @@ def maak(b,uit):
     plat(br)
     weeg(br,J,[('heup',J['heup']+V((0,0,.10)),J['heup']+V((0,0,.03)))]+[x for n in 'RL' for x in(('dij'+n,J['dij'+n]-V((0,0,.02)),J['knie'+n]),('scheen'+n,J['knie'+n],J['enk'+n]))],True,4)
     # spiermasker: voorkant bovenbeen en billen
-    at=br.data.attributes.new('_SPIER','FLOAT','POINT')
     ss=lambda x,a,c:(lambda t:t*t*(3-2*t))(max(0,min(1,(x-a)/(c-a))))
+    at=br.data.attributes.new('_SPIER','FLOAT_COLOR','POINT');he=br.data.attributes.new('_HEUP','FLOAT','POINT')  # voorkant bovenbeen, billen, achterkant bovenbeen, kuit
     for v in br.data.vertices:
-        n='L' if v.co.x>0 else 'R';h,k=J['dij'+n],J['knie'+n];u=(h.z-v.co.z)/(h.z-k.z);ny=v.normal.y
-        q=ss(u,.02,.22)*(1-ss(u,.78,.98))*ss(-ny,.0,.55);g=(1-ss(abs(u-.02),.12,.36))*ss(ny,.05,.5);at.data[v.index].value=max(q,g)
-    ku=br.data.attributes.new('_KUIT','FLOAT','POINT')
-    for v in br.data.vertices:
-        n='L' if v.co.x>0 else 'R';k,e=J['knie'+n],J['enk'+n];u=(k.z-v.co.z)/(k.z-e.z);ku.data[v.index].value=ss(u,.03,.22)*(1-ss(u,.50,.78))*ss(v.normal.y,-.1,.5)
+        n='L' if v.co.x>0 else 'R';sx=1 if v.co.x>0 else -1;h,k,e=J['dij'+n],J['knie'+n],J['enk'+n];u=(h.z-v.co.z)/(h.z-k.z);w=(k.z-v.co.z)/(k.z-e.z);ny=v.normal.y
+        at.data[v.index].color=(ss(u,.02,.22)*(1-ss(u,.78,.98))*ss(-ny,.0,.55),(1-ss(abs(u-.02),.12,.36))*ss(ny,.05,.5),ss(u,.12,.30)*(1-ss(u,.80,.98))*ss(ny,.0,.5),ss(w,.03,.22)*(1-ss(w,.50,.78))*ss(ny,-.1,.5))
+        he.data[v.index].value=(1-ss(abs(u-.0),.16,.40))*ss(v.normal.x*sx,.25,.8)
     huid.append(br)
     # jas
     up=J['up'];h=J['heup'];nk=J['nek'];T=caps(h+up*.05,h+up*B['r']*.40,hr*.98,B['ta'])+caps(h+up*B['r']*.40,h+up*B['r']*.74,B['ta'],B['bo'])
@@ -124,6 +161,10 @@ def maak(b,uit):
     ja=tri(fuse(T,M['jas'],.0105,8),3600);ja.name='jas'
     plat(ja)
     weeg(ja,J,[('heup',h-V((0,0,.05)),h+up*B['r']*.22),('borst',h+up*B['r']*.48,nk-up*.06)]+[x for n in 'RL' for x in(('arm'+n,J['sch'+n]+(J['elb'+n]-J['sch'+n])*.12,J['elb'+n]),('onder'+n,J['elb'+n],J['pols'+n]))],True,4)
+    ro=ja.data.attributes.new('_ROMP','FLOAT_COLOR','POINT')  # buik, schuine buik, schouders
+    for v in ja.data.vertices:
+        z=(v.co.z-J['heup'].z)/B['r'];y,x=v.normal.y,abs(v.normal.x);bij=1-ss(abs(v.co.x),B['bo'],B['bo']+.05);bu=ss(z,.02,.14)*(1-ss(z,.58,.72))*bij
+        ro.data[v.index].color=(bu*ss(-y,.15,.6),bu*ss(x,.35,.8),ss(z,.72,.82)*ss(abs(v.co.x),B['sch']*.75,B['sch'])*(1-ss(abs(v.co.x),B['sch']+.08,B['sch']+.14)),0)
     huid.append(ja)
     for o in huid:
         o.parent=A;m=o.modifiers.new('a','ARMATURE');m.object=A
@@ -228,7 +269,7 @@ def maak(b,uit):
     def actie(naam,n,fn):
         ac=bpy.data.actions.new(naam);ac.use_fake_user=True;A.animation_data.action=ac;vorig={}
         for i in range(n+1):
-            q=fn(i/n);W=bones(vorm(b,q));ba=q.get('basis',Matrix.Identity(4));W={k:ba@m for k,m in W.items()}
+            q=fn(i/n);q['naam']=naam;W=bones(vorm(b,q));ba=q.get('basis',Matrix.Identity(4));W={k:ba@m for k,m in W.items()}
             for k,p in BOT:
                 pm=(W[p]@rest[p].inverted()@rest[k]) if p else rest[k]
                 loc,rot,_=(pm.inverted()@W[k]).decompose()
@@ -243,7 +284,11 @@ def maak(b,uit):
             t=tt(u);return dict(hz=mix(H0,ENK+B['s']*.93+.015,t),hy=mix(.01,B['t']*.66,t**.9 if t else 0),lean=mix(.02,math.radians(37),t),kijk=.2,st=B['hp']+.055,knie=mix(.14,kn,t),hand=armen(mix(.08,math.radians(84),ez(t)),mix(.10,.0,t),.96),elb=(.5,.4,-.75))
         return g
     actie('squat',66,squat(.22));actie('squatfout',66,squat(-.06))
-    actie('hooglaag',48,ski)
+    SKI_=dict(hooglaag=dict(T=3.2,A=28,h='wave'),ploeg=dict(T=3.6,A=16,plow=1),vliegtuig=dict(T=3.4,A=18,plow=1,arms='wings'),parallel=dict(T=3.6,A=18,plow=2),
+        knieen=dict(T=3.2,A=26,h='low',arms='knees'),dienblad=dict(T=3.0,A=26,arms='tray'),optillen=dict(T=3.2,A=28,lift=1),stokinzet=dict(T=1.4,A=11,arms='plant'),schuifelen=dict(T=3.2,A=24,shuf=1),
+        eenski=dict(T=3.4,A=28,lift=2),sprongen=dict(T=1.8,A=14,hop=1),bulten=dict(T=1.6,A=12,bump=1))
+    for nm,o in SKI_.items():
+        n=round(o['T']*15);actie(nm,n,lambda u,o=o:ski(u,o));INFO['piste'][nm]=dict(T=n/15,A=1.25*o['A']/28,stok=o.get('arms','poles') in('poles','plant'),bult=.22 if o.get('bump') else 0)
     VW=.115*(.8+.2*D)
     def voet(x,y,p=0,rol=0):
         # p = hiel omhoog (draait om de bal van de voet), rol = enkel zijwaarts
@@ -279,6 +324,154 @@ def maak(b,uit):
             return dict(hz=e.z+LL*.996,hy=mix(.03,e.y-.02,t),lean=.02,kijk=0,st=BR,voet=lambda sd:voet(sd*BR,.03,p,sd*ro),kp=lambda sd:(sd*.08,-1,0),hand=heuphand,elb=HE)
         return g
     actie('kuit',66,kuit(0));actie('kuitfout',66,kuit(1))
+    MU['muurzit']=-(B['t']*.5+B['bo']+.014)
+    X=V((1,0,0));Z=V((0,0,1));AL=B['a']+B['o'];W3=lambda x,y,z:V((x,y,z))
+    draai=lambda be:(V((0,-math.cos(be),-math.sin(be))),V((0,-math.sin(be),math.cos(be))))   # voetstand als het hele been om de heup draait
+    zijw=lambda sd,s_,k=.95:s_+V((sd,.10,.02)).normalized()*AL*k
+    # 1 marcheren
+    def march(u):
+        def lift(sd):x=(u+(0 if sd<0 else .5))%1;return math.sin(math.pi*x/.5) if x<.5 else 0
+        hz=H0-.004
+        def vt(sd):
+            h=lift(sd);th=math.radians(82)*h;sh_=math.radians(8)*h;hp_=V((sd*B['hp'],.01,hz));e=hp_+V((0,-math.sin(th),-math.cos(th)))*B['t']*.992+V((0,math.sin(sh_),-math.cos(sh_)))*B['s']*.992
+            d,v=draai(.35*h);g=voet(sd*BR,0)[0];return (g+(e-g)*min(1,h*1.6) if h<.625 else e),d,v
+        return dict(hz=hz,hy=.01,lean=.03,kijk=0,st=BR,voet=vt,kp=lambda sd:(0,-1,.2),hand=lambda sd,s_,B_,J_:s_+V((sd*.10,-math.sin(.15+.95*(lift(-sd)-lift(sd)*.7)),-math.cos(.15+.95*(lift(-sd)-lift(sd)*.7)))).normalized()*AL*.82,elb=(.25,.9,-.3))
+    actie('marcheren',21,march)
+    # 2 armcirkels: eerst naar voren, dan naar achteren
+    def armc(u):
+        al=(4*math.pi*u*2 if u<.5 else 4*math.pi*(1-u)*2)
+        return dict(hz=H0,hy=.01,lean=.02,kijk=0,st=BR,hand=lambda sd,s_,B_,J_:s_+V((sd*.30,-math.sin(al),-math.cos(al))).normalized()*AL*.97,ep=lambda sd:(sd,.02,.0))
+    actie('armcirkels',150,armc)
+    # 3 heupcirkels, twee rondjes elke kant op
+    def heupc(u):
+        ph=2*math.pi*(1-math.cos(2*math.pi*u));x,y=.075*D*math.cos(ph),.060*D*math.sin(ph)
+        return dict(hz=ENK+LL*.955,hx=x,hy=y,lean=y*1.6,rrol=-x*1.9,kijk=.1,st=B['hp']+.10,hand=heuphand,elb=HE)
+    actie('heupcirkels',120,heupc)
+    # 4 lichte squats
+    def licht(u):
+        t=tt(u);return dict(hz=mix(H0,ENK+LL*.84,t),hy=mix(.01,B['t']*.36,t),lean=mix(.02,math.radians(20),t),kijk=.2,st=B['hp']+.055,knie=.18,hand=armen(mix(.08,math.radians(62),t),mix(.10,.0,t),.96),elb=(.5,.4,-.75))
+    actie('lichtsquat',66,licht)
+    # 5 zijstappen, om en om
+    def zijst(u):
+        k=-1 if u<.5 else 1;x=(u*2)%1;p=ez(min(1,x/.36)) if x<.5 else 1-ez(min(1,(x-.5)/.36));op=math.sin(math.pi*min(1,x/.36)) if x<.36 else math.sin(math.pi*(x-.5)/.36) if .5<x<.86 else 0;W_=.40*LL
+        return dict(hz=ENK+LL*mix(.975,.93,p)-.012*op,hx=k*p*W_*.5,hy=.02,lean=.06,kijk=0,st=BR,voet=lambda sd:(voet(sd*BR+(k*W_*p if sd==k else 0),0)[0]+V((0,0,.05*op if sd==k else 0)),*voet(0,0)[1:]),
+            hand=lambda sd,s_,B_,J_:s_+V((sd*(.25+.75*p),-.35,-1+.75*p)).normalized()*AL*.88,elb=(.7,.5,-.5))
+    actie('zijstappen',48,zijst)
+    # 6 vliegtuigje: standbeen rechts
+    def vlieg(fout):
+        def g(u):
+            t=tt(u);le=mix(.04,math.radians(98 if fout else 78),t);be=mix(.05,math.radians(34 if fout else 80),t);hx=-B['hp']*.55*t;kn=.975 if not fout else mix(.975,.93,t)
+            def vt(sd):
+                if sd<0:return voet(-B['hp'],0)
+                hp_=V((hx+B['hp'],.035*t,ENK+LL*kn));gr=voet(BR,0)[0];e=hp_+V((0,math.sin(be),-math.cos(be)))*LL*.985;f=min(1,t*6);d,v=draai(be+.25*t);return gr+(e-gr)*ez(f),d,v
+            q_=dict(hz=ENK+LL*kn,hx=hx,hy=.035*t,lean=le,kijk=.80,st=BR,voet=vt,kp=lambda sd:(.0,-1,0) if sd<0 else (0,-math.cos(be),-math.sin(be)),hand=lambda sd,s_,B_,J_:s_+(V((sd*.10,0,-1))*(1-t)+(J_['rt']*sd-J_['up']*.25)*t).normalized()*AL*.96,elb=(.3,.7,-.4))
+            if fout:q_['prt_rol']=.5*t
+            return q_
+        return g
+    actie('vliegtuigje',66,vlieg(0));actie('vliegtuigjefout',66,vlieg(1))
+    # 7 bruggetje op een been: rechtervoet op de grond, linkerbeen gestrekt
+    def brug(fout):
+        zs=B['bo']*.93+.012;zl=hr*.92+.012;R_=B['r']*.89;ky=-.30*LL
+        def g(u):
+            t=tt(u)*(.30 if fout else 1);kz=ENK+B['s']*.93;zh=mix(zl,zs+(kz-zs)*R_/(R_+B['t']*.92),t);si=(zs-zh)/R_;up_=V((0,math.sqrt(1-si*si),si));y0=.10;hy=y0-(up_.y-1)*-R_
+            hp_=V((0,y0+R_-up_.y*R_,zh));an=math.radians(mix(52,40,t));l=V((0,-math.cos(an),math.sin(an)));d=V((0,math.sin(an),math.cos(an)))
+            return dict(hz=zh,hy=hp_.y,lean=0,up=up_,rt=X,hup=(0,.95,.30),hrt=X,st=BR,voet=lambda sd:voet(sd*BR,hp_.y*0+y0-.44*LL) if sd<0 else (hp_+X*B['hp']+l*LL*.985,d,-l),kp=lambda sd:(0,-.35,1) if sd<0 else d,
+                hand=lambda sd,s_,B_,J_:V((s_.x+sd*.13,s_.y-AL*.93,.055)),ep=lambda sd:(sd,0,.05))
+        return g
+    actie('bruggetje',66,brug(0));actie('bruggetjefout',66,brug(1))
+    # 8 been zijwaarts heffen: ligt op rechterzij, linkerbeen omhoog
+    F_=V((-1,0,0))
+    def beenz(fout):
+        def g(u):
+            t=tt(u);zh=B['hp']+.083*D+.012;up_=V((0,.985,.17)).normalized();hp_=V((0,.05,zh));an=math.radians(mix(3,36,t));l1=V((0,-1,-(zh-B['hp']-.062*D)/LL)).normalized()
+            l2=V((-.35*t if fout else 0,-math.cos(an),math.sin(an))).normalized();df=(F_ if not fout else V((-.45,.35,.85)));df=(df-l2*df.dot(l2)).normalized()
+            return dict(hz=zh,hy=.05,lean=0,up=up_,rt=Z,hup=(0,.88,.48),hrt=Z,st=BR,voet=lambda sd:(hp_+J0(sd,up_)+(l1 if sd<0 else l2)*LL*.985,F_ if sd<0 else df,-(l1 if sd<0 else l2)),kp=lambda sd:F_ if sd<0 else df,
+                hand=lambda sd,s_,B_,J_:(J_['nek']+J_['hup']*.13+V((-.03,.0,-.10))) if sd<0 else V((-.26*D,s_.y-.17*D,.055)),ep=lambda sd:(-.15,1,-.35) if sd<0 else (-.3,.1,1))
+        return g
+    def J0(sd,up_):
+        rt_=(Z-up_*Z.dot(up_)).normalized();return rt_*sd*B['hp']
+    actie('beenzij',66,beenz(0));actie('beenzijfout',66,beenz(1))
+    # 9 plank
+    zel=B['a']+.050*D+.012
+    def plank(fout):
+        az_=.95*VW+.30*ENK;R_=B['r']*.89;G=R_+LL*.985;fi=math.asin((zel-az_)/G);ys=-.5*G*math.cos(fi)+.13*(LL/.86)
+        def g(u):
+            a=.004*math.sin(2*math.pi*u);S_=V((0,ys,zel));E_=V((0,ys+G*math.cos(fi),az_));m=S_+(E_-S_)*(R_/G);m.z+=a-(.135*(LL/.86) if fout else 0);up_=(S_-m).normalized();l=(E_-m).normalized();hp_=S_-up_*R_
+            d=V((0,-.30,-.95)).normalized();v=V((0,-.95,.30)).normalized();fr=V((0,l.z,-l.y))
+            return dict(hz=hp_.z,hy=hp_.y,lean=0,up=up_,rt=X,hup=(0,-1,.02 if not fout else -.35),hrt=X,st=BR,voet=lambda sd:(V((sd*B['hp'],E_.y,E_.z)),d,v),kp=lambda sd:fr,hand=lambda sd,s_,B_,J_:s_+V((-sd*.05,-B['o'],-B['a'])),ep=lambda sd:(sd*.1,1,-1))
+        return g
+    actie('plank',45,plank(0));actie('plankfout',45,plank(1))
+    # 10 zijplank op rechterelleboog
+    def zijp(fout):
+        R_=B['r']*.89;G=R_+LL*.985;fi=.3
+        for _ in range(30):
+            zc=zel+math.cos(fi)*B['sch'];zv=.058*D+math.cos(fi)*B['hp'];fi=math.asin((zc-zv)/G)
+        yc=.5*G*math.cos(fi)-.10*(LL/.86)
+        def g(u):
+            a=.004*math.sin(2*math.pi*u);S_=V((0,yc,zc));E_=V((0,yc-G*math.cos(fi),zv));m=S_+(E_-S_)*(R_/G);m.z+=a-(.17*(LL/.86) if fout else 0);up_=(S_-m).normalized();l=(E_-m).normalized();hp_=S_-up_*R_;rt_=(Z-up_*Z.dot(up_)).normalized();lr=(Z-l*Z.dot(l)).normalized()
+            return dict(hz=hp_.z,hy=hp_.y,lean=0,up=up_,rt=rt_,hup=(0,up_.y,up_.z+.05),hrt=rt_,st=BR,voet=lambda sd:(E_+lr*sd*B['hp']*.98,F_,-l),kp=lambda sd:F_,hand=lambda sd,s_,B_,J_:s_+(V((-B['o'],0,-B['a'])) if sd<0 else V((0,-.05,1)).normalized()*AL*.97),ep=lambda sd:(1,0,-1) if sd<0 else (1,.2,0))
+        return g
+    actie('zijplank',45,zijp(0));actie('zijplankfout',45,zijp(1))
+    # 11 op een been: staat op rechts
+    def bal(fout):
+        def g(u):
+            w=2*math.pi*u;a=math.sin(w);hx=-B['hp']*.62+.006*a+(.05 if fout else 0);hz=ENK+LL*(.955 if fout else .978)
+            th=math.radians(48+2*a);hp_=V((hx+B['hp'],.01,hz));e=hp_+V((0,-math.sin(th),-math.cos(th)))*B['t']*.99+V((0,math.sin(.30),-math.cos(.30)))*B['s']*.99;d,v=draai(.30)
+            return dict(hz=hz,hx=hx,hy=.01,lean=.02,rrol=.02*a-(.20 if fout else 0),kijk=0,st=BR,voet=lambda sd:voet(-B['hp'],0) if sd<0 else (e,d,v),kp=lambda sd:(.42 if fout else 0,-1,0) if sd<0 else (0,-1,.2),hand=lambda sd,s_,B_,J_:s_+(J_['rt']*sd+V((0,-.12,.05+sd*.05*a))).normalized()*AL*.95,elb=(.2,.6,-.7))
+        return g
+    actie('eenbeen',60,bal(0));actie('eenbeenfout',60,bal(1))
+    # 12 schaatssprongen: naar links, naar rechts
+    def schaats(fout):
+        def g(u):
+            x=u*2;k=-1 if x<1 else 1;y=x%1;f=min(1,y/.42);p=ez(f);g_=k*(2*p-1)   # -1 = op rechterbeen, 1 = op linkerbeen
+            vl=math.sin(math.pi*f) if f<1 else 0;W_=.42*LL;land=math.exp(-((y-.52)/.13)**2) if y>.3 else 0;hz=ENK+LL*(mix(.80,.92,vl)-.08*land)+.11*vl
+            def vt(sd):
+                op=(1+sd*g_)/2      # 1 = dit is het standbeen
+                gr=voet(sd*W_*1.0,0)[0]+V((0,0,.13*vl));vr=V((g_*W_*.42+sd*B['hp']*.2-0*sd,.36*LL,ENK+.24*LL+.05*vl));d,v=draai(mix(.95,0,ez(op)));return vr+(gr-vr)*ez(op),d,v
+            return dict(hz=hz,hx=g_*W_*.86,hy=.10*LL,lean=math.radians(30+8*land),rrol=g_*.05,kijk=.2,st=BR,voet=vt,kp=lambda sd:(-sd*.45*ez(max(0,sd*g_)) if fout else 0,-1,0),
+                hand=lambda sd,s_,B_,J_:s_+V((sd*.28-g_*.25,-.60*sd*g_-.15,-.72)).normalized()*AL*.80,elb=(.4,.8,-.3))
+        return g
+    actie('schaats',48,schaats(0));actie('schaatsfout',48,schaats(1))
+    # 13 knie naar de muur: rechts voor
+    MU['kniemuur']=VW+.045+.085*(LL/.86)
+    def kniem(fout):
+        def g(u):
+            t=tt(u);ps=math.radians(mix(6,24,t));te=math.radians(mix(26,30,t));p=.34*t if fout else 0;a_=voet(-B['hp'],0,p)[0];kn=a_+V((0,-math.sin(ps),math.cos(ps)))*B['s'];hp_=kn+V((0,math.sin(te),math.cos(te)))*B['t']*.995;yw=-MU['kniemuur']
+            ya=min(hp_.y+math.sqrt(max(.01,(LL*.985)**2-(hp_.z-ENK-.04)**2)),.52*LL);e=voet(B['hp'],ya,.28)
+            return dict(hz=hp_.z,hy=hp_.y,lean=.10+.05*t,kijk=.3,st=BR,voet=lambda sd:voet(-B['hp'],0,p) if sd<0 else e,kp=lambda sd:(0,-1,0),hand=lambda sd,s_,B_,J_:V((sd*B['sch']*.95,yw+.045+.055*D+.01,s_.z-.10)),elb=(.5,.2,-1))
+        return g
+    actie('kniemuur',66,kniem(0));actie('kniemuurfout',66,kniem(1))
+    # 14 bovenbeen rekken: staat op links, rechterhiel naar de bil
+    def quadr(fout):
+        def g(u):
+            a=math.sin(2*math.pi*u);th=math.radians(42 if fout else -4+1.5*a);ps=math.radians(118 if fout else 158);hx=B['hp']*.5;hz=ENK+LL*.985;hp_=V((hx-B['hp'],.01,hz));kn=hp_+V((-.14 if fout else 0,-math.sin(th),-math.cos(th))).normalized()*B['t']*.992;e=kn+V((0,math.sin(ps+th*0),-math.cos(ps))).normalized()*B['s']*.992;d,v=draai(ps+.35)
+            return dict(hz=hz,hx=hx,hy=.01,lean=.22 if fout else .02,kijk=0,st=BR,voet=lambda sd:(e,d,v) if sd<0 else voet(B['hp'],0),kp=lambda sd:(-.2 if fout else 0,-.6,-1) if sd<0 else (0,-1,0),hand=lambda sd,s_,B_,J_:e+V((-.015,.055,.03)) if sd<0 else s_+V((1,-.25,.12+.03*a)).normalized()*AL*.95,elb=(.6,1,.1))
+        return g
+    actie('quadrek',60,quadr(0));actie('quadrekfout',60,quadr(1))
+    # 15 achterkant been: zit met gestrekte benen
+    def hamr(fout):
+        def g(u):
+            a=math.sin(2*math.pi*u*(4 if fout else 1));le=math.radians((44+10*a) if fout else 47+1.2*a);zh=hr*.90+.012;yh=.33*LL;l=V((0,-1,-(zh-.075)/LL)).normalized()
+            return dict(hz=zh,hy=yh,lean=le,kijk=.75,st=BR,voet=lambda sd:(V((sd*B['hp'],yh,zh))+l*LL*.985,V((0,-.10,1)).normalized(),V((0,1,.10)).normalized()),kp=lambda sd:(0,0,1),
+                hand=lambda sd,s_,B_,J_:s_+(V((sd*B['hp'],yh-LL*.97,.21))-s_).normalized()*min(AL*.96,(V((sd*B['hp'],yh-LL*.97,.21))-s_).length),elb=(.8,.3,.2))
+        return g
+    actie('hamrek',60,hamr(0));actie('hamrekfout',60,hamr(1))
+    # 16 heup rekken: rechterknie op de grond, linkervoet voor
+    def heupr(fout):
+        def g(u):
+            a=math.sin(2*math.pi*u);te=math.radians((12 if fout else 27)+1.5*a);zk=.066*D+.012;hz=zk+B['t']*.985*math.cos(te);yk=B['t']*.985*math.sin(te);d=V((0,.88,-.475)).normalized();v=V((0,-.475,-.88)).normalized()
+            fk=ENK+B['s']*.97;c_=max(-.99,min(.99,(fk-hz)/B['t']));yv=-B['t']*math.sqrt(1-c_*c_)*.985
+            return dict(hz=hz,hy=0,lean=math.radians(32) if fout else -.02,kijk=.3,st=BR,voet=lambda sd:(V((-B['hp'],yk+B['s']*.985,.075)),d,v) if sd<0 else voet(B['hp'],yv),kp=lambda sd:(0,-.5,-1) if sd<0 else (0,-1,.3),hand=heuphand,elb=HE)
+        return g
+    actie('heuprek',60,heupr(0));actie('heuprekfout',60,heupr(1))
+    # 17 kuit rekken: rechterbeen achter
+    MU['kuitrek']=.66*LL
+    def kuitr(fout):
+        def g(u):
+            a=math.sin(2*math.pi*u);p=.45 if fout else 0;yb=.50*LL;e=voet(-B['hp'],yb,p);le=math.radians(23+.6*a);hp_=V((0,e[0].y-math.sin(le)*LL*.985,e[0].z+math.cos(le)*LL*.985));yw=-MU['kuitrek']
+            return dict(hz=hp_.z,hy=hp_.y,lean=math.radians(17),kijk=.3,st=BR,voet=lambda sd:e if sd<0 else voet(B['hp'],-.16*LL),kp=lambda sd:(0,-1,0),hand=lambda sd,s_,B_,J_:V((sd*B['sch']*.95,yw+.045+.055*D+.01,s_.z-.03)),elb=(.5,.2,-1))
+        return g
+    actie('kuitrek',60,kuitr(0));actie('kuitrekfout',60,kuitr(1))
     def rust(u):
         s=math.sin(2*math.pi*u);z=math.sin(8*math.pi*u)*.10
         def hand(sd,p,B,J):
@@ -293,3 +486,5 @@ def maak(b,uit):
     return A
 if __name__=='__main__':
     for b in (sys.argv[1:] or LIJF):maak(b,f'/home/claude/blend/{b}.glb')
+    import json
+    if len(INFO['muur'])==4:json.dump(INFO,open('/home/claude/web/info.json','w'),indent=1)
