@@ -41,6 +41,8 @@ squat:{k:OZ,b:.52,sa:QB},muurzit:{k:OZ,n:OZ,b:.62,m:.95,muur:1,sa:Q},uitval:{k:O
 vliegtuigje:{k:OZ,n:OZ,b:.85,br:1.5,m:1,wd:1.95,sa:BH,sk:-1.9},bruggetje:{...LIG,k:-1.3,n:-1.3,sa:BH},beenzij:{...ZIJ_,cy:.4,sh:1},plank:{...LIG,k:-1.3,n:-1.3,sb:[1,0,.8]},zijplank:{...ZIJ_,st:1.22,r:.95,cy:.55,sb:[.6,1,.4],sh:.8},
 eenbeen:{k:-.75,n:-.7,b:.75,br:1.5,wd:1.8,m:.8,r:1.08,cy:.84,sa:[0,1,0,.7],sh:1,sk:-2.5},schaats:{k:0,b:1,br:1.7,wd:2.2,m:1.05,sa:QB,sh:.8},
 kniemuur:{k:-1.95,o:-1.95,n:-1.95,b:.62,m:.95,muur:-1,r:1.08,cy:.82,sa:KU,sk:-2.2},quadrek:{k:OZ,n:OZ,b:.55,m:.8,r:1.1,cy:.85,sa:Q},hamrek:{k:OZ,n:OZ,b:.8,br:1.5,mat:1,m:1.05,r:.86,cy:.42,ky:.95,wd:1.75,sa:HA},heuprek:{k:OZ,n:OZ,b:.62,br:1.35,mat:1,m:1,sa:Q},kuitrek:{k:-1.95,o:-1.95,n:-1.95,b:.72,br:1.4,m:1,muur:-1,r:1.1,cy:.82,wd:1.9,sa:KU,sk:-2.3}};
+// waarde op tijd t uit een baan (15 per seconde)
+const op=(p,k,t)=>{const a=p[k],f=Math.min(a.length-1.0001,Math.max(0,t*15)),i=f|0;return a[i]+(a[i+1]-a[i])*(f-i)};
 const PIS=INFO.piste,isP=()=>!!PIS[tab];
 const muurM=new MeshStandardMaterial({color:'#e3c9a6',roughness:1,emissive:'#e3c9a6',emissiveIntensity:.28}),plintM=new MeshStandardMaterial({color:'#a86f42',roughness:1}),matM=new MeshStandardMaterial({color:'#e5b33a',roughness:.95});
 const U={sa:{value:new Vector4()},sh:{value:0},sb:{value:new Vector4()},spier:{value:0},tijd:{value:0}},LB={},lader=new GLTFLoader();let A=null,B=null,laadt=0;
@@ -63,7 +65,7 @@ function kleed(){if(!A)return;const m=A.m,z=(n,c)=>m[n]&&c&&m[n].color.set(c),v=
  const buiten=!OEF[tab];
  for(const f of[A,B]){const w=(n,a)=>{if(f.n[n])f.n[n].visible=!!a};w('hoofd_vos',v);w('hoofd_mens',!v);w('oren',v&&vos!=='woestijn');w('oren_groot',v&&vos==='woestijn');w('helm',op);w('haar_kort',!v&&!op);w('staartjes',!v&&K.kapsel==='staartjes');w('haar_lang',!v&&K.kapsel==='lang');
   w('bril_mens',!v&&K.bril);w('bril_vos',v&&K.bril);w('baard',!v&&K.baard);w('sproeten',!v&&K.sproeten);w('sjaal',buiten&&K.sjaal);w('kraag',!(buiten&&K.sjaal));w('rugzak',buiten&&K.rugzak);for(const s of['skiL','skiR'])w(s,isP());for(const s of['stokL','stokR'])w(s,isP()&&PIS[tab].stok)}}
-const hoek=k=>{const O=OEF[tab];if(k==='schuin'||k==='begin'&&!O)return isP()?(tab==='stokinzet'?-.16:-.42):-.25;if(k==='opzij')return O&&O.o!==undefined?O.o:OZ;if(k==='voren')return O&&O.v||0;if(k==='naast')return O?O.n||0:0;if(k==='spier')return O&&O.sk!==undefined?O.sk:null;return O?O.k:-.25};
+const hoek=k=>{const O=OEF[tab];if(k==='schuin'||k==='begin'&&!O)return isP()?(/^(stokinzet|hockeystop|draaislip|bergski|zijslip|bergop|blad|slingers)$/.test(tab)?-.16:-.42):-.25;if(k==='opzij')return O&&O.o!==undefined?O.o:OZ;if(k==='voren')return O&&O.v||0;if(k==='naast')return O?O.n||0:0;if(k==='spier')return O&&O.sk!==undefined?O.sk:null;return O?O.k:-.25};
 function toon(){if(!A)return;const P=isP(),O=OEF[tab],n2=!!(O&&O.b||O&&O.st)&&naast;thuis.visible=!P;piste.visible=berg.visible=P;A.o.rotation.x=P?HEL:0;B.o.rotation.x=0;S.fog=P?mist:null;
  B.o.visible=n2;const kl=/^(meisje|jongen)$/.test(K.lijf)?.8:1,b=n2&&!O.st?O.b*kl:0,a=n2?O.n||0:0,dx=Math.cos(a)*b,dz=-Math.sin(a)*b;A.o.position.set(-dx,n2&&O.st?O.st:0,-dz);B.o.position.set(dx,0,dz);
  for(const f of[A,B]){const m=O&&O.muur;f.wand.visible=!!m;if(m){f.wand.position.z=INFO.muur[f.lijf][tab]+(m>0?-.004:.004);f.wand.rotation.y=m>0?0:Math.PI}f.kleedje.visible=!!(O&&O.mat)}
@@ -77,20 +79,21 @@ function maat(){if(!doos||!R)return;if(R.getPixelRatio()!==dpr)R.setPixelRatio(d
 function beeld(nu){if(!doos){loopt=0;return}loopt=requestAnimationFrame(beeld);const ruw=nu-vorig,dt=Math.min(.1,ruw/1000);vorig=nu;if(ruw>600){tel=0;telT=nu}else tel++;
  // traag toestel: eerst minder scherp, daarna terug naar de tekening
  if(nu-telT>2500){const fps=tel*1000/(nu-telT);api.fps=fps;tel=0;telT=nu;if(fps<24){slecht++;if(slecht>=2&&dpr>1){dpr=1;R.setPixelRatio(1);maat();slecht=0}else if(slecht>=3&&fps<12&&!api.altijd){kapot=true;api.weg();api.stuk&&api.stuk();return}}else slecht=0}
- if(!A)return;const s=stil?0:dt*(traag?.35:1);A.mix.update(s);if(B.o.visible)B.mix.update(s);U.tijd.value=nu/1000;if(isP())afst+=s*VAART;
+ if(!A)return;const s=stil?0:dt*(traag?.35:1);A.mix.update(s);if(B.o.visible)B.mix.update(s);U.tijd.value=nu/1000;if(isP()){const p=PIS[tab];if(p.w){const t1=A.act[tab].time,t0=((t1-s)%p.T+p.T)%p.T;afst+=t1>=t0?op(p,'w',t1)-op(p,'w',t0):p.w[p.w.length-1]-op(p,'w',t0)+op(p,'w',t1)}else afst+=s*VAART}
  if(azDoel!==null){az+=(azDoel-az)*Math.min(1,dt*7);if(Math.abs(azDoel-az)<.002){az=azDoel;azDoel=null}}
  camera(dt);R.render(S,C)}
 function camera(){const h=1.65; // zelfde camera voor iedereen, zodat een kind ook echt kleiner is
  let r,ky,cy;
  if(isP()){const p=PIS[tab],LUS=p.T,ZIJ=p.A;skiT=A.act[tab].time;rij.forEach(o=>{const z=6.5-((o.userData.z+afst)%o.userData.len);o.position.z=z;o.scale.setScalar(Math.max(.001,Math.min(1,(z+15.5)/2)));o.visible=Math.hypot(o.position.x-C.position.x,z-C.position.z)>3.7});
-  sporen.forEach(m=>{const p=m.geometry.attributes.position,w=2*Math.PI/LUS;for(let i=0;i<=NS;i++){const z=-i*.22,t=skiT+z/VAART,x=ZIJ*Math.sin(w*t)+m.userData.sd*.12;p.setXYZ(i*2,x-.035,-.003,z);p.setXYZ(i*2+1,x+.035,-.003,z)}p.needsUpdate=true});
+  if(p.w)sporen.forEach(m=>{const a=m.geometry.attributes.position,tot=p.w[p.w.length-1],w0=op(p,'w',skiT);let zz=null;for(let i=0;i<=NS;i++){let t=skiT-i*.14,r_=0;while(t<0){t+=p.T;r_++}const w=op(p,'w',t)-r_*tot-w0,x=op(p,'x',t),ps=op(p,'psi',t),h1=Math.min(p.T-.001,t+.05),h0=Math.max(0,t-.05),gx=op(p,'x',h1)-op(p,'x',h0),gw=op(p,'w',h1)-op(p,'w',h0),g=Math.hypot(gx,gw),be=g<.002?0:Math.abs(Math.sin(ps-Math.atan2(gx,gw))),br=.035+.52*be*be,cx=x+m.userData.sd*.12*Math.cos(ps),cz=w-m.userData.sd*.12*Math.sin(ps),nx=g<.002?1:gw/g,nz=g<.002?0:-gx/g;a.setXYZ(i*2,cx-nx*br,-.003,cz-nz*br);a.setXYZ(i*2+1,cx+nx*br,-.003,cz+nz*br)}a.needsUpdate=true});
+  else sporen.forEach(m=>{const p=m.geometry.attributes.position,w=2*Math.PI/LUS;for(let i=0;i<=NS;i++){const z=-i*.22,t=skiT+z/VAART,x=ZIJ*Math.sin(w*t)+m.userData.sd*.12;p.setXYZ(i*2,x-.035,-.003,z);p.setXYZ(i*2+1,x+.035,-.003,z)}p.needsUpdate=true});
   if(p.bult)bulten.forEach((m,i)=>{const H=LUS/2,k=Math.floor(skiT/H)-10+i;m.position.set(0,-.004,(k*H-skiT)*VAART)});
   r=5.7*Math.max(1,1.0/C.aspect);ky=.95;cy=h*.46;ky+=(1-Math.cos(az))*1.1}
  else if(tab==='ik'){r=h*2.75*Math.max(1,.62/C.aspect);ky=h*.66;cy=h*.56}
  else{const n=B.o.visible,O=OEF[tab],kind=n&&!O.st&&/^(meisje|jongen)$/.test(K.lijf)?.8:1;
   if(n&&O.st){r=h*2.35*Math.max(1,O.wd/2.08/C.aspect)*(O.st>1?1.3:1.02);cy=O.st>1?1.02:.78;ky=O.st>1?1.5:1.35}
   else{r=h*2.35*(O.r||1)*Math.max(1,(n?O.b*2+(O.br||1.2):Math.max(O.wd||1.79,(O.m||.86)*1.87))/2.08/(O.r||1)/C.aspect)*kind;r*=O.cy?1:dicht;ky=(O.ky||h*.72);cy=(O.cy||h*.47)-(n?h*.05:0)}}
- const mx=isP()?PIS[tab].A*.62*Math.sin(2*Math.PI*skiT/PIS[tab].T):0;C.position.set(mx+Math.sin(az)*r,ky,Math.cos(az)*r);C.lookAt(mx,cy,0);zon.position.x=mx-2.6;zon.target.position.x=mx}
+ const mx=isP()?PIS[tab].x?op(PIS[tab],'x',skiT)*.7:PIS[tab].A*.62*Math.sin(2*Math.PI*skiT/PIS[tab].T):0;C.position.set(mx+Math.sin(az)*r,ky,Math.cos(az)*r);C.lookAt(mx,cy,0);zon.position.x=mx-2.6;zon.target.position.x=mx}
 let afst=0;
 let beurt=0,duoNr=0,duoV=null,hoofd=null;
 // tekent een figuur eenmalig (kleine plaatjes, samen trainen) en zet daarna het gewone beeld terug

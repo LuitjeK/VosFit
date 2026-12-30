@@ -44,13 +44,15 @@ def vorm(b,q):
         J['dij'+n]=h;J['enk'+n]=a;J['kp'+n]=V(q['kp'](sd)) if 'kp' in q else V((sd*q.get('knie',.10),-1,.0))
         J['knie'+n]=ik(h,a,B['t'],B['s'],J['kp'+n])
         s=hip+up*(B['r']*.89)+rt*sd*B['sch'];J['sch'+n]=s
-        hv=q['hand'](sd,s,B,J);J['ep'+n]=ep=V(q.get('elb',(.35,.6,-.7)));ep=V((sd*ep.x,ep.y,ep.z))
+        hv=q['hand'](sd,s,B,J);J['ep'+n]=ep=V(q.get('elb',(.35,.6,-.7)));ep=Z@V((sd*ep.x,ep.y,ep.z))   # ellebogen draaien met de romp mee
         if 'ep' in q:ep=V(q['ep'](sd))
         J['ep'+n]=ep;J['hr'+n]=q['handrol'](sd) if 'handrol' in q else 0
         d=hv-s;m=(B['a']+B['o'])*.985
         if d.length>m*1.04:print('ARM',b,q.get('naam'),round(d.length/m,2),sd)
         if d.length>m:hv=s+d.normalized()*m
-        J['pols'+n]=hv;J['elb'+n]=ik(s,hv,B['a'],B['o'],ep)
+        J['pols'+n]=hv
+        if 'stokpunt' in q:J['pd'+n]=q['stokpunt'](sd,hv)
+        J['elb'+n]=ik(s,hv,B['a'],B['o'],ep)
     return J
 def armen(hoek,wijd=.12,len_=.97):
     def f(sd,s,B,J):
@@ -70,7 +72,11 @@ def bones(J):
     for n in 'RL':
         if J.get('hr'+n):
             m=M['hand'+n];t=m.translation.copy();M['hand'+n]=Matrix.Translation(t)@Matrix.Rotation(J['hr'+n],4,J['rt'])@Matrix.Translation(-t)@m
+    for n in 'RL':
+        if J.get('pd'+n) is not None:
+            m=M['hand'+n];t=m.translation.copy();nu_=(m.to_3x3()@POOL[n]).normalized();Q=nu_.rotation_difference(J['pd'+n].normalized());M['hand'+n]=Matrix.Translation(t)@Q.to_matrix().to_4x4()@m.to_3x3().to_4x4()
     return M
+POOL={}
 def seg(p,a,b):
     d=b-a;t=max(0,min(1,(p-a).dot(d)/d.length_squared));return (p-a-d*t).length
 def weeg(o,J,S,kant,macht=5):
@@ -119,6 +125,7 @@ def maak(b,uit):
         li=0
         if o.get('lift')==1:li=.11*ss(abs(sn),.50,.78)
         if o.get('lift')==2:li=.16*ss(abs(sn),.06,.34)
+        oo=ss(abs(sn),.30,.62) if o.get('lift')==3 else 0;ja_=ss(abs(sn),.28,.66) if o.get('lift')==4 else 0
         dal=.38;hy_=0;py=0;rr=sn*math.radians(2+8*pl)
         if o.get('hop') or o.get('bump'):dal=.90;py=-psi*.55
         if arms=='plant':
@@ -131,21 +138,33 @@ def maak(b,uit):
             x=sd*(st0+.135*pl);ga=.255*pl;y=(-.045*(LL/.86)*min(1,abs(sn)*1.6)*(1 if sd==binnen else -1))*(1-pl)
             if o.get('shuf'):y=sd*.14*(LL/.86)*math.sin(4*w)
             rol=mix(kt,math.atan2(hx+sd*B['hp']-x,hz-hl-ENK)*1.15,pl);v=V((math.sin(rol),0,math.cos(rol)));d=V((-sd*math.sin(ga),-math.cos(ga)*math.cos(bp),math.sin(bp)))
+            extra=0
+            if sd==binnen and oo:p_=math.radians(17)*oo;d=V((0,-math.cos(p_),-math.sin(p_)));extra=.80*(.8+.2*D)*math.sin(p_)
+            if sd==binnen and ja_:
+                f_=math.radians(38)*ja_;d=V((-binnen*math.sin(f_),-math.cos(f_),.10*ja_));extra=.17*ja_;y-=.13*(LL/.86)*ja_;v=(v+(V((0,0,1))-v)*ja_*.7)
+            if o.get('stap'):extra=.075*max(0,math.sin(2*math.pi*o['stap']*u+(0 if sd>0 else math.pi)))
             d.normalize();v=(v-d*v.dot(d)).normalized();e=V((x,y,.037*abs(math.sin(rol))))+v*ENK
             if sd==binnen:e.z+=li
-            e.z+=hl
+            e.z+=hl+extra
             return e,d,v
+        if o.get('lift')==4:dal=.8;py=-psi*.4
+        if o.get('dal') is not None:dal=o['dal']
         def plantk(sd):
             q=cs*(-sd);return ss(q,.55,.92) if arms=='plant' else 0   # stok aan de binnenkant van de nieuwe bocht
         def hand(sd,s,B,J):
             l=B['a']+B['o'];rt=J['rt'];fw=J['fw'];Z=V((0,0,1))
             if arms=='wings':return s+rt*sd*l*.95-Z*(sd*sn*.20*l)+fw*.08
+            if arms=='sleep':q_=s+rt*sd*l*.55+fw*l*.42;q_.z=s.z-l*.60;return q_
             if arms=='tray':return s+fw*l*.70-Z*l*.42-rt*sd*(B['sch']-.11)
             if arms=='knees':n='L' if sd>0 else 'R';return J['knie'+n]+V((sd*.015,-.035,.085*D))
             p=s+rt*sd*l*.40+fw*l*.55-Z*l*.56;g=plantk(sd);return p+(s+rt*sd*l*.22+fw*l*.80-Z*l*.40-p)*g
-        return dict(basis=Matrix.Translation((AM*sn,0,.008+bz+up_))@Matrix.Rotation(psi,4,'Z'),hz=hz,hx=hx,hy=LL*mix(.135,.03,max(0,min(1,(hh-.76)/.19)))+(.05*LL if o.get('h')=='low' else 0)+hy_,lean=math.radians(lean),pyaw=py,
+        ex_={}
+        if arms=='sleep':ex_['stokpunt']=lambda sd,hv:V((sd*.80,.60,0)).normalized()*math.sqrt(max(.01,SLn**2-(hv.z)**2))+V((0,0,-hv.z-.004))
+        return dict(**ex_,basis=Matrix.Translation((AM*sn,0,.008+bz+up_))@Matrix.Rotation(psi,4,'Z'),hz=hz,hx=hx,hy=LL*mix(.135,.03,max(0,min(1,(hh-.76)/.19)))+(.05*LL if o.get('h')=='low' else 0)+hy_,lean=math.radians(lean),pyaw=py,
             rrol=rr,ryaw=-psi*dal,hyaw=-psi*max(dal,.45),kijk=.25,st=st0,voet=voet_,kp=lambda sd:(sd*.05-math.sin(kt)*0,-1,0),hand=hand,elb=(.75,.45,-.45),handrol=lambda sd:plantk(sd)*math.radians(-40))
     q0=ski(.125,dict(h='wave'));q0.pop('basis');q0.pop('handrol');W0=bones(vorm(b,q0))
+    for n_,sd_ in(('R',-1),('L',1)):POOL[n_]=(W0['hand'+n_].to_3x3().inverted()@V((sd_*.16,.66,-.73)).normalized())
+    SLn=(W0['handR'].translation.z+.02)/.70
     huid=[];vast=[]
     # broek
     L=[]
@@ -295,10 +314,11 @@ def maak(b,uit):
         return g
     actie('squat',66,squat(.22));actie('squatfout',66,squat(-.06))
     SKI_=dict(hooglaag=dict(T=3.2,A=28,h='wave'),ploeg=dict(T=3.6,A=16,plow=1),vliegtuig=dict(T=3.4,A=18,plow=1,arms='wings'),parallel=dict(T=3.6,A=18,plow=2),
-        knieen=dict(T=3.2,A=26,h='low',arms='knees'),dienblad=dict(T=3.0,A=26,arms='tray'),optillen=dict(T=3.2,A=28,lift=1),stokinzet=dict(T=1.4,A=11,arms='plant'),schuifelen=dict(T=3.2,A=24,shuf=1),
-        eenski=dict(T=3.4,A=28,lift=2),sprongen=dict(T=1.8,A=14,hop=1),bulten=dict(T=1.6,A=12,bump=1))
+        knieen=dict(T=3.2,A=26,h='low',arms='knees'),dienblad=dict(T=3.0,A=26,arms='tray'),stokinzet=dict(T=1.4,A=11,arms='plant'),schuifelen=dict(T=3.2,A=24,shuf=1),
+        eenski=dict(T=3.4,A=28,lift=2),sprongen=dict(T=1.8,A=14,hop=1),bulten=dict(T=1.6,A=12,bump=1),
+        ooievaar=dict(T=3.2,A=26,lift=3),javelin=dict(T=3.6,A=28,lift=4),stapjes=dict(T=4.8,A=30,stap=12),slepen=dict(T=3.4,A=26,arms='sleep'),treinsporen=dict(T=4.8,A=24,dal=.12))
     for nm,o in SKI_.items():
-        n=round(o['T']*15);actie(nm,n,lambda u,o=o:ski(u,o));INFO['piste'][nm]=dict(T=n/15,A=1.25*o['A']/28,stok=o.get('arms','poles') in('poles','plant'),bult=.22 if o.get('bump') else 0)
+        n=round(o['T']*15);actie(nm,n,lambda u,o=o:ski(u,o));INFO['piste'][nm]=dict(T=n/15,A=1.25*o['A']/28,stok=o.get('arms','poles') in('poles','plant','sleep'),bult=.22 if o.get('bump') else 0)
     VW=.115*(.8+.2*D)
     def voet(x,y,p=0,rol=0):
         # p = hiel omhoog (draait om de bal van de voet), rol = enkel zijwaarts
@@ -482,6 +502,62 @@ def maak(b,uit):
             return dict(hz=hp_.z,hy=hp_.y,lean=math.radians(17),kijk=.3,st=BR,voet=lambda sd:e if sd<0 else voet(B['hp'],-.16*LL),kp=lambda sd:(0,-1,0),hand=lambda sd,s_,B_,J_:V((sd*B['sch']*.95,yw+.045+.055*D+.01,s_.z-.03)),elb=(.5,.2,-1))
         return g
     actie('kuitrek',60,kuitr(0));actie('kuitrekfout',60,kuitr(1))
+    # ---- oefeningen met een eigen baan (dwars, slippen, stoppen, draaien) ----
+    # psi = richting van de ski's (0 = naar het dal), x = opzij, w = afstand naar beneden
+    def golf(ks):
+        """vloeiende lijn door [tijd,waarde]"""
+        def f(t):
+            for (a,p),(c,q) in zip(ks,ks[1:]):
+                if t<=c:return p+(q-p)*ez((t-a)/(c-a))
+            return ks[-1][1]
+        return f
+    def baan(naam,T,psi,v,kant,hh,slip=0,dal=.6,bek=.35,lean=33,voet_x=None,xf=None,wf=None,sterk=.069,stand=0):
+        """v = snelheid, slip = 1: glijdt recht naar beneden in plaats van langs de ski's; kant = extra kanten tegen de berg"""
+        n=round(T*15);sub=20;X_=[0.];Wd=[0.];x=w_=0.
+        for i in range(n):
+            for j in range(sub):
+                t=(i+j/sub)/15;ri=psi(t)*(1-slip);x+=v(t)*math.sin(ri)/15/sub;w_+=v(t)*math.cos(ri)/15/sub
+            X_.append(x);Wd.append(w_)
+        if xf:X_=[xf(i/15) for i in range(n+1)]
+        if wf:Wd=[wf(i/15) for i in range(n+1)]
+        drift=X_[-1]-X_[0];X_=[a-drift*i/n for i,a in enumerate(X_)];mid=(max(X_)+min(X_))/2;X_=[a-mid for a in X_]
+        def g(u):
+            t=u*T;i=min(n,round(u*n));ps=psi(t);dp=(psi(min(T,t+.04))-psi(max(0,t-.04)))/.08;berg=math.sin(ps)
+            lat=max(-.33,min(.33,v(t)*dp*sterk*(1-slip)+kant(t)*berg));h_=hh(t);hx=lat*LL;kt=math.atan2(hx,h_*LL)*1.10;hoog=1 if (lat if abs(lat)>.02 else berg)>0 else -1;st0=B['hp']+.05+stand;hz=ENK+LL*h_
+            def vt(sd):
+                m=dict(z=0,p=0,yaw=0,y=0);m.update(voet_x(sd,t,ps) if voet_x else {})
+                lead=-.040*(LL/.86)*(1 if sd==hoog else -1)*min(1,abs(lat)*8);p=m['p'];d=V((math.sin(m['yaw']),-math.cos(m['yaw'])*math.cos(p),math.sin(p))).normalized();v_=V((math.sin(kt),0,math.cos(kt)));v_=(v_-d*v_.dot(d)).normalized()
+                return V((sd*st0,lead+m['y'],.037*abs(math.sin(kt))+m['z']))+v_*ENK,d,v_
+            def hand(sd,s_,B_,J_):l=AL;return s_+J_['rt']*sd*l*.42+J_['fw']*l*.55-Z*l*.54
+            ln=lean(t) if callable(lean) else lean;dl=dal(t) if callable(dal) else dal
+            sm=math.atan2(math.sin(ps),math.cos(ps))
+            return dict(basis=Matrix.Translation((X_[i],0,.008))@Matrix.Rotation(ps,4,'Z'),hz=hz,hx=hx,hy=LL*mix(.135,.03,max(0,min(1,(h_-.76)/.19))),lean=math.radians(ln),pyaw=-sm*bek*(dl/.6 if dl<.6 else 1),rrol=-lat*.20,ryaw=-sm*dl,hyaw=-sm*max(dl,.45)*.95,kijk=.25,st=st0,voet=vt,kp=lambda sd:(sd*.05,-1,0),hand=hand,elb=(.75,.45,-.45))
+        actie(naam,n,g);INFO['piste'][naam]=dict(T=n/15,A=1,stok=True,bult=0,x=[round(a,3) for a in X_],w=[round(a,3) for a in Wd],psi=[round(psi(i/15),3) for i in range(n+1)],slip=1 if slip else 0)
+    G_=math.radians;W8=.8+.2*D
+    # bergski 5 keer optillen: schuin over de piste, druk op de dalski
+    def tik(sd,t,ps):
+        th=t%5.6;b_=1 if math.sin(ps)>0 else -1
+        if sd!=b_ or th>4.2 or th<.2:return {}
+        k=math.sin(math.pi*((th-.2)/.8%1))**1.3;return dict(z=.19*k)
+    baan('bergski',11.2,golf([(0,G_(66)),(4.2,G_(66)),(5.6,G_(-66)),(9.8,G_(-66)),(11.2,G_(66))]),lambda t:.92,golf([(0,.13),(4.2,.13),(4.9,.02),(5.6,.13),(9.8,.13),(10.5,.02),(11.2,.13)]),golf([(0,.83),(4.2,.83),(4.9,.90),(5.6,.83),(9.8,.83),(10.5,.90),(11.2,.83)]),voet_x=tik,dal=.45,sterk=.10)
+    # zijwaarts slippen: glijden, remmen, andere kant
+    sv=golf([(0,.0),(.7,1.0),(1.7,1.0),(2.2,0),(2.8,0),(3.4,.9),(4.6,.9),(5.0,.0)]);S5=5.0
+    baan('zijslip',10,golf([(0,G_(84)),(3.3,G_(84)),(4.7,G_(-84)),(8.3,G_(-84)),(9.7,G_(84)),(10,G_(84))]),lambda t:sv(t%S5),lambda t:mix(.25,.05,min(1,sv(t%S5)/.8)),lambda t:mix(.77,.85,min(1,sv(t%S5)/.8)),slip=1,dal=.55)
+    # vallend blad: slippen naar voren en naar achteren
+    om=2*math.pi/5.2
+    baan('blad',5.2,lambda t:G_(86)-G_(17)*math.cos(om*t),lambda t:.55,lambda t:.06,lambda t:.84,slip=1,dal=.45,lean=lambda t:33+6*math.cos(om*t),xf=lambda t:1.0*math.sin(om*t),wf=lambda t:.55*t)
+    # slingers: halve bochten langs de helling
+    baan('slingers',8,golf([(0,G_(74)),(.8,G_(28)),(1.6,G_(74)),(2.4,G_(28)),(3.2,G_(74)),(4,G_(-74)),(4.8,G_(-28)),(5.6,G_(-74)),(6.4,G_(-28)),(7.2,G_(-74)),(8,G_(74))]),lambda t:1.35,lambda t:.07,golf([(0,.78),(.7,.88),(1.6,.78),(2.3,.88),(3.2,.78),(3.6,.89),(4,.80),(4.7,.88),(5.6,.78),(6.3,.88),(7.2,.78),(7.6,.89),(8,.78)]),dal=.45)
+    # hockeystop: recht naar beneden, ski's snel dwars, stil
+    hp5=golf([(0,G_(86)),(.5,G_(80)),(1.2,0),(2.1,0),(2.55,G_(-86)),(4.0,G_(-86)),(4.5,G_(-80)),(5.2,0),(6.1,0),(6.55,G_(86)),(8,G_(86))]);hv=golf([(0,0),(.5,.1),(1.3,1.7),(2.3,2.3),(3.2,0),(4,0)])
+    baan('hockeystop',8,hp5,lambda t:hv(t%4),lambda t:golf([(0,.16),(.6,.04),(2.3,.04),(2.7,.27),(3.2,.27),(3.8,.18),(4,.16)])(t%4),lambda t:golf([(0,.84),(1.2,.86),(2.0,.86),(2.25,.93),(2.75,.70),(3.3,.72),(4,.84)])(t%4),slip=1,dal=.92,bek=.6,lean=27)
+    # draaislippen: recht naar beneden, benen draaien onder een stil bovenlijf
+    baan('draaislip',4.4,golf([(0,G_(84)),(.6,G_(84)),(2.2,G_(-84)),(2.8,G_(-84)),(4.4,G_(84))]),lambda t:1.05,lambda t:.035,golf([(0,.80),(.6,.80),(1.4,.89),(2.2,.80),(2.8,.80),(3.6,.89),(4.4,.80)]),slip=1,dal=1.0,bek=.70,lean=27)
+    # bocht bergop: afmaken tot je stilstaat
+    bv=golf([(0,0),(.4,0),(1.5,1.7),(2.4,1.8),(3.7,0),(4.4,0)])
+    baan('bergop',8.8,golf([(0,G_(100)),(.5,G_(92)),(1.7,G_(18)),(3.6,G_(-100)),(4.4,G_(-100)),(4.9,G_(-92)),(6.1,G_(-18)),(8.0,G_(100)),(8.8,G_(100))]),lambda t:bv(t%4.4),lambda t:golf([(0,.13),(1.2,.02),(2.6,.05),(3.7,.14),(4.4,.13)])(t%4.4),lambda t:golf([(0,.85),(1.2,.89),(2.8,.76),(3.7,.80),(4.4,.85)])(t%4.4),dal=.45,sterk=.10)
+    # helikopter: rondje van 360 graden op een vlak stuk
+    baan('helikopter',5.0,lambda t:2*math.pi*(t/5-.035*math.sin(4*math.pi*t/5)),lambda t:1.25,lambda t:.0,lambda t:.85-.02*math.cos(4*math.pi*t/5),slip=1,dal=0,bek=0,lean=27)
     def rust(u):
         s=math.sin(2*math.pi*u);z=math.sin(8*math.pi*u)*.10
         def hand(sd,p,B,J):
