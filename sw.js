@@ -1,5 +1,5 @@
 // VosFit: werkt ook zonder internet
-const CACHE='vosfit-v23';
+const CACHE='vosfit-v24';
 const FILES=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
 // 3D-skier: lukt dit niet, dan werkt de app gewoon met de tekeningen
 const DRIED=['3d/skier3d.js','3d/meisje.glb','3d/jongen.glb','3d/vrouw.glb','3d/man.glb'];

@@ -29,7 +29,7 @@ def vorm(b,q):
     up=(Matrix.Rotation(r,3,'Y')@V((0,-math.sin(l),math.cos(l)))).normalized();rt=(Matrix.Rotation(r,3,'Y')@V((1,0,0)));rt=(rt-up*rt.dot(up)).normalized()
     Z=Matrix.Rotation(q.get('ryaw',0),3,'Z');up=Z@up;rt=Z@rt;J['fw']=(Z@V((0,-1,0)))
     if 'up' in q:up=V(q['up']).normalized();rt=V(q['rt']);rt=(rt-up*rt.dot(up)).normalized();J['fw']=rt.cross(up)
-    prt=rt if 'up' in q else V((1,0,0))
+    prt=rt if 'up' in q else Matrix.Rotation(q.get('pyaw',0),3,'Z')@V((1,0,0))
     J['up']=up;J['rt']=rt;J['borst']=hip+up*B['r']*.42;J['nek']=hip+up*B['r']
     hl=l*q.get('kijk',.35);J['hup']=(Matrix.Rotation(r*.4,3,'Y')@V((0,-math.sin(hl),math.cos(hl)))).normalized()
     J['hrt']=Matrix.Rotation(q.get('hyaw',0),3,'Z')@V((1,0,0))
@@ -107,23 +107,33 @@ def maak(b,uit):
         k=min(1.0,max(.42,AM*om*om/4.8));psi=math.atan2(AM*om*cs,V_)*.92;arms=o.get('arms','poles')
         hoog={'wave':(.76,.95),'low':(.73,.77),None:(.80,.87)}[o.get('h')];hh=mix(hoog[0],hoog[1],t)
         pl={1:1.0,2:ez(t),0:0.0}[o.get('plow',0)];lean=mix(37,19,t) if o.get('h')=='wave' else 50 if o.get('h')=='low' else mix(34,28,t)
-        up_=0;bz=0;bp=0
+        up_=0;bz=0;bp=0;voorw=0;hl=0
         if o.get('hop'):
             f=((u*2+.17)%1.0)/.34   # sprongetje precies tussen twee bochten
-            if f<1:up_=.20*math.sin(math.pi*f);hh=mix(hh,.90,math.sin(math.pi*f))
+            if f<1:
+                # achterkant van de ski's omhoog, punten blijven in de sneeuw: gewicht naar voren over de punten
+                h_=math.sin(math.pi*f);bp=-math.radians(17)*h_;hl=.80*(.8+.2*D)*math.sin(-bp);voorw=.17*LL*h_;hh=mix(hh,.80,h_);lean+=9*h_;up_=0
             else:hh=mix(hh,.76,math.exp(-((f-1.15)/.35)**2)*.8)
         if o.get('bump'):bz=.22*t;hh=.95-bz/LL;bp=math.atan(.22*om/V_*-2*cs*sn);lean=mix(26,44,t)
         hx=-sn*.33*LL*k*(1-pl)+sn*.05*LL*pl;kt=math.atan2(hx,hh*LL)*1.08;st0=B['hp']+.05;binnen=-1 if sn>0 else 1
         li=0
         if o.get('lift')==1:li=.11*ss(abs(sn),.50,.78)
         if o.get('lift')==2:li=.16*ss(abs(sn),.06,.34)
-        hz=ENK+LL*hh
+        dal=.38;hy_=0;py=0;rr=sn*math.radians(2+8*pl)
+        if o.get('hop') or o.get('bump'):dal=.90;py=-psi*.55
+        if arms=='plant':
+            # korte bochten: romp, bekken en hoofd blijven naar het dal, de benen draaien en kanten eronder als een slinger.
+            # Meeste kant na de vallijn, stok prikken, dan even strekken en omkanten.
+            dal=1.0;py=-psi*.72;la=w-.40;hh=mix(.755,.865,.5+.5*math.cos(2*(w-.75)));dx=-min(AM*.90,.50*LL)*math.sin(la)
+            hx=dx*math.cos(psi);hy_=-dx*math.sin(psi);kt=math.atan2(hx,hh*LL)*1.12;binnen=-1 if math.sin(la)>0 else 1;rr=math.sin(la)*math.radians(3);lean=33
+        hz=ENK+LL*hh+hl;hy_-=voorw
         def voet_(sd):
             x=sd*(st0+.135*pl);ga=.255*pl;y=(-.045*(LL/.86)*min(1,abs(sn)*1.6)*(1 if sd==binnen else -1))*(1-pl)
             if o.get('shuf'):y=sd*.14*(LL/.86)*math.sin(4*w)
-            rol=mix(kt,math.atan2(hx+sd*B['hp']-x,hz-ENK)*1.15,pl);v=V((math.sin(rol),0,math.cos(rol)));d=V((-sd*math.sin(ga),-math.cos(ga)*math.cos(bp),math.sin(bp)))
+            rol=mix(kt,math.atan2(hx+sd*B['hp']-x,hz-hl-ENK)*1.15,pl);v=V((math.sin(rol),0,math.cos(rol)));d=V((-sd*math.sin(ga),-math.cos(ga)*math.cos(bp),math.sin(bp)))
             d.normalize();v=(v-d*v.dot(d)).normalized();e=V((x,y,.037*abs(math.sin(rol))))+v*ENK
             if sd==binnen:e.z+=li
+            e.z+=hl
             return e,d,v
         def plantk(sd):
             q=cs*(-sd);return ss(q,.55,.92) if arms=='plant' else 0   # stok aan de binnenkant van de nieuwe bocht
@@ -133,8 +143,8 @@ def maak(b,uit):
             if arms=='tray':return s+fw*l*.70-Z*l*.42-rt*sd*(B['sch']-.11)
             if arms=='knees':n='L' if sd>0 else 'R';return J['knie'+n]+V((sd*.015,-.035,.085*D))
             p=s+rt*sd*l*.40+fw*l*.55-Z*l*.56;g=plantk(sd);return p+(s+rt*sd*l*.22+fw*l*.80-Z*l*.40-p)*g
-        return dict(basis=Matrix.Translation((AM*sn,0,.008+bz+up_))@Matrix.Rotation(psi,4,'Z'),hz=hz,hx=hx,hy=LL*mix(.135,.03,max(0,min(1,(hh-.76)/.19)))+(.05*LL if o.get('h')=='low' else 0),lean=math.radians(lean),
-            rrol=sn*math.radians(2+8*pl),ryaw=-psi*.38,hyaw=-psi*.45,kijk=.25,st=st0,voet=voet_,kp=lambda sd:(sd*.05-math.sin(kt)*0,-1,0),hand=hand,elb=(.75,.45,-.45),handrol=lambda sd:plantk(sd)*math.radians(-40))
+        return dict(basis=Matrix.Translation((AM*sn,0,.008+bz+up_))@Matrix.Rotation(psi,4,'Z'),hz=hz,hx=hx,hy=LL*mix(.135,.03,max(0,min(1,(hh-.76)/.19)))+(.05*LL if o.get('h')=='low' else 0)+hy_,lean=math.radians(lean),pyaw=py,
+            rrol=rr,ryaw=-psi*dal,hyaw=-psi*max(dal,.45),kijk=.25,st=st0,voet=voet_,kp=lambda sd:(sd*.05-math.sin(kt)*0,-1,0),hand=hand,elb=(.75,.45,-.45),handrol=lambda sd:plantk(sd)*math.radians(-40))
     q0=ski(.125,dict(h='wave'));q0.pop('basis');q0.pop('handrol');W0=bones(vorm(b,q0))
     huid=[];vast=[]
     # broek
