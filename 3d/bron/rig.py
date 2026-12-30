@@ -75,7 +75,7 @@ def plat(o):
     bpy.ops.object.select_all(action='DESELECT');o.select_set(True);bpy.context.view_layer.objects.active=o;bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
 def maak(b,uit):
     reset();B=LIJF[b];D=B['d'];J=vorm(b,rustq(b));R=bones(J)
-    M={n:mat(h,r,n) for n,h,r in(('jas','#2f6fd6',.7),('broek','#1b2a4a',.8),('huid','#f0c3a0',.55),('haar','#6b4226',.75),('donker','#20283d',.45),('wit','#ffffff',.6),('wang','#ee9a86',.7),('vacht','#ee6a1f',.8),('oorin','#ffd9c2',.8),('helm','#d8324f',.25),('glas','#8fd3ff',.08),('schoen','#2a2f45',.5),('hand','#f0c3a0',.6),('ski','#ffcf3f',.3),('stok','#c9d2e0',.35),('kraag','#ffffff',.7))}
+    M={n:mat(h,r,n) for n,h,r in(('jas','#2f6fd6',.7),('broek','#1b2a4a',.8),('huid','#f0c3a0',.55),('haar','#6b4226',.75),('donker','#20283d',.45),('wit','#ffffff',.6),('wang','#ee9a86',.7),('vacht','#ee6a1f',.8),('oorin','#ffd9c2',.8),('helm','#d8324f',.25),('glas','#8fd3ff',.08),('schoen','#2a2f45',.5),('hand','#f0c3a0',.6),('ski','#ffcf3f',.3),('stok','#c9d2e0',.35),('kraag','#ffffff',.7),('montuur','#20283d',.35),('sproet','#c98a62',.8),('sjaal','#d8324f',.9),('rugzak','#2f6b5a',.8))}
     # skelet
     arm=bpy.data.armatures.new('skelet');A=bpy.data.objects.new('skelet',arm);bpy.context.collection.objects.link(A);bpy.context.view_layer.objects.active=A;bpy.ops.object.mode_set(mode='EDIT')
     for k,p in BOT:
@@ -86,13 +86,13 @@ def maak(b,uit):
     def ski(u):
         """hoog en laag: groot tussen de bochten, klein in de bocht.
         In de bocht: heup naar binnen, buitenste been langer en belast, binnenste been korter en iets voor,
-        bovenlijf gekanteld boven de buitenste ski en gedraaid richting dal, schenen naar voren, handen voor."""
+        schouders, handen, heupen en ski's evenwijdig aan de helling, bovenlijf richting dal, schenen naar voren."""
         w=2*math.pi*u;sn,cs=math.sin(w),math.cos(w);t=cs*cs;AM=1.25;V_=1.95*3.2
-        psi=math.atan2(AM*2*math.pi*cs,V_)*.92;hh=mix(.79,.955,t);hx=-sn*.29*LL;kt=math.atan2(hx,hh*LL)*1.08
+        psi=math.atan2(AM*2*math.pi*cs,V_)*.92;hh=mix(.76,.95,t);hx=-sn*.33*LL;kt=math.atan2(hx,hh*LL)*1.08
         def hand(sd,s,B,J):
-            l=B['a']+B['o'];return s+J['rt']*sd*l*.20+J['fw']*l*.60+V((0,0,-l*.62))
+            l=B['a']+B['o'];return s+J['rt']*sd*l*.40+J['fw']*l*.55+V((0,0,-l*.56))
         return dict(basis=Matrix.Translation((AM*sn,0,.008))@Matrix.Rotation(psi,4,'Z'),hz=ENK+LL*hh,hx=hx,hy=LL*mix(.135,.03,t),lean=math.radians(mix(37,19,t)),
-            rrol=sn*math.radians(13),ryaw=-psi*.38,hyaw=-psi*.45,kijk=.25,st=B['hp']+.05,kant=kt,voor=-.045*(LL/.86)*min(1,abs(sn)*1.6),knie=.05+0*sn,hand=hand,elb=(.75,.45,-.45))
+            rrol=sn*math.radians(2),ryaw=-psi*.38,hyaw=-psi*.45,kijk=.25,st=B['hp']+.05,kant=kt,voor=-.045*(LL/.86)*min(1,abs(sn)*1.6),knie=.05+0*sn,hand=hand,elb=(.75,.45,-.45))
     q0=ski(.125);q0.pop('basis');W0=bones(vorm(b,q0))
     huid=[];vast=[]
     # broek
@@ -186,6 +186,35 @@ def maak(b,uit):
     vastmaak(P(caps(f(0,.42,.2),f(0,.52,-.85),H*.74,H*.50)+caps(f(0,.50,-.85),f(0,.52,-1.30),H*.50,H*.30),hm,1000,H*.06),'hoofd','haar_lang')
     gl=[P([ball(f(0,-.97,.50),H*.36,(1.9,.6,.82))],M['donker'],400),P([ball(f(0,-1.07,.50),H*.30,(1.9,.6,.75))],M['glas'],400)]
     kap(H*1.16,M['helm'],.36,'helm',(1.04,1,1),gl)
+    # gezicht en extra's
+    def ring(c,r,d,m,sy=1):
+        pt=[c+V((r*math.cos(a),0,r*sy*math.sin(a))) for a in [i*math.pi/7 for i in range(15)]];o=[]
+        for p,q in zip(pt,pt[1:]):o+=caps(p,q,d,d)
+        return P(o,m,300,H*.022)
+    for nm,ex,ey,ez_,rr,oor in(('bril_mens',.345,-1.02,.03,.235,.93),('bril_vos',.42,-1.0,.13,.25,1.02)):
+        g=[ring(f(sd*ex,ey,ez_),H*rr,H*.034,M['montuur'],.92) for sd in(-1,1)]+[P(caps(f(-ex+rr,ey,ez_+.05),f(ex-rr,ey,ez_+.05),H*.03,H*.03),M['montuur'],60)]
+        g+=[P(caps(f(sd*(ex+rr),ey+.02,ez_+.04),f(sd*oor,-.05,ez_+.06),H*.03,H*.03),M['montuur'],80) for sd in(-1,1)]
+        vastmaak(join(g,nm),'hoofd')
+    sp=[];
+    for sd in(-1,1):
+        for x,z in((.42,-.12),(.53,-.17),(.47,-.23),(.33,-.18),(.60,-.10)):
+            y=-math.sqrt(max(.01,.905-x*x-z*z*.84));sp.append(P([ball(f(sd*x,y,z),H*.026,(1,.6,1))],M['sproet'],40))
+    vastmaak(join(sp,'sproeten'),'hoofd')
+    bpy.ops.object.select_all(action='DESELECT');o=ball(hc,H*1.065);o.scale=(.95,.95,1.04);bpy.ops.object.transform_apply(location=False,rotation=True,scale=True);bm=bmesh.new();bm.from_mesh(o.data);bmesh.ops.subdivide_edges(bm,edges=bm.edges,cuts=1)
+    bmesh.ops.delete(bm,geom=[v for v in bm.verts if v.co.z>-.16*H+.10*H*(abs(v.co.x)/H) or v.co.y>.05*H or ((v.co.x/(.40*H))**2+((v.co.z+.33*H)/(.17*H))**2<1 and v.co.y<0)],context='VERTS');bm.to_mesh(o.data);bm.free()
+    sd_=o.modifiers.new('t','SOLIDIFY');sd_.thickness=H*.07;bpy.context.view_layer.objects.active=o;bpy.ops.object.modifier_apply(modifier='t');o.data.materials.append(hm);tri(o,900);vastmaak(o,'hoofd','baard')
+    nb=nk+up*.0;R_=.075*D+.012;pt=[nb+V((R_*math.cos(a),R_*.92*math.sin(a)-.004,-.012+.012*math.sin(a))) for a in [i*math.pi/8 for i in range(17)]];o=[]
+    for p,q in zip(pt,pt[1:]):o+=caps(p,q,.032*D+.004,.032*D+.004)
+    k=nb+V((.035,-R_-.02,-.03));o+=caps(k,k+V((.012,-.035,-B['r']*.16)),.030*D+.004,.030*D)+caps(k+V((.012,-.035,-B['r']*.16)),k+V((.016,-.040,-B['r']*.36)),.030*D,.033*D)
+    vastmaak(tri(fuse(o,M['sjaal'],.009,4),900),'borst','sjaal')
+    rb=h+up*B['r']*.60+V((0,B['bo']+.055*D,0));o=caps(rb+V((0,0,-B['r']*.17)),rb+V((0,0,B['r']*.17)),.088*D,.075*D)
+    for q in o:q.scale.x*=1.35
+    o+=[ball(rb+V((0,.055*D,-B['r']*.12)),.06*D,(1.4,.8,.9))];rg=[tri(fuse(o,M['rugzak'],.010,5),900)]
+    for sd in(-1,1):
+        a=[(.62,.085,.80),(.60,.0,.99),(.60,-.075,.93),(.62,-B['bo']/D*.98,.74),(.70,-B['bo']/D*.80,.50),(.80,.02,.40)];q=[h+up*B['r']*z+V((sd*x*B['sch']*.92,y*D,0)) for x,y,z in a];z_=[]
+        for i,j in zip(q,q[1:]):z_+=caps(i,j,.014*D,.014*D)
+        rg.append(P(z_,M['donker'],260,.007))
+    vastmaak(join(rg,'rugzak'),'borst')
     # bewegingen
     sc=bpy.context.scene;sc.render.fps=15;A.animation_data_create()
     for pb in A.pose.bones:pb.rotation_mode='QUATERNION'

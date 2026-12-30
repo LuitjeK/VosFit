@@ -1,7 +1,9 @@
 // VosFit: werkt ook zonder internet
-const CACHE='vosfit-v20';
+const CACHE='vosfit-v21';
 const FILES=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)));self.skipWaiting()});
+// 3D-skier: lukt dit niet, dan werkt de app gewoon met de tekeningen
+const DRIED=['3d/skier3d.js','3d/meisje.glb','3d/jongen.glb','3d/vrouw.glb','3d/man.glb'];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES).then(()=>Promise.all(DRIED.map(f=>c.add(f).catch(()=>{}))))));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET')return;

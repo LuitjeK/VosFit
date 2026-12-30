@@ -268,6 +268,7 @@ tr.me td{background:light-dark(#fff2e8,#2a2f45)}
     <button type="button" class="hb " data-r="kleding" id="hb-kleding" style="left:4.10%;top:31.30%;width:91.79%;height:14.20%"><span class="sign">Kleding</span></button>
     <button type="button" class="hb " data-r="verrassing" id="hb-verrassing" style="left:1.03%;top:72.46%;width:25.64%;height:17.68%"><span id="holgift"></span><span class="sign">Verrassing</span></button>
     <button type="button" class="hb " data-r="logboek" id="hb-logboek" style="left:73.33%;top:72.46%;width:25.64%;height:17.68%"><span class="sign">Logboek</span></button>
+    <button type="button" class="hb " data-r="skier" id="hb-skier" style="left:1.03%;top:47.2%;width:25.64%;height:23.4%"><svg class="spieg" viewBox="0 0 100 132" aria-hidden="true"><rect x="16" y="2" width="68" height="112" rx="30" fill="#e5b33a" stroke="#1b2a4a" stroke-width="2.5"/><rect x="24" y="10" width="52" height="96" rx="23" fill="#d9ecf9"/><path d="M33 40 52 18M35 54 64 21" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/><g stroke-linecap="round" fill="none"><path d="M30 101h15M55 101h15" stroke="#ffcf3f" stroke-width="4"/><path d="M45 78 40 97M55 78 60 97" stroke="#1b2a4a" stroke-width="9"/><path id="hskj" d="M50 58v16" stroke="#2f6fd6" stroke-width="20"/><path id="hska" d="M43 55 34 72M57 55 66 72" stroke="#2f6fd6" stroke-width="7"/></g><circle cx="50" cy="38" r="10.5" fill="#f0c3a0"/><path id="hskh" d="M38.500 38a11.500 11.500 0 0 1 23 0Z" fill="#d8324f"/></svg><span class="sign">Mijn skiër</span></button>
     <button type="button" class="hb " data-r="inst" id="hb-inst" style="left:72.31%;top:48.70%;width:26.67%;height:12.17%"><svg class="gear" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.200v3M2.800 12h3M18.200 12h3M5.500 5.500l2.100 2.100M16.400 16.400l2.100 2.100M18.500 5.500l-2.100 2.100M7.600 16.400l-2.100 2.100"/><circle cx="12" cy="12" r="6.300"/></svg><span class="sign">Instellingen</span></button>
     <svg class="vos holfox" viewBox="0 0 40 40" aria-hidden="true"></svg>
     <button type="button" class="hb" id="holaai" aria-label="Aai je vos" style="left:33%;top:50%;width:34%;height:34%"></button>
@@ -343,6 +344,16 @@ tr.me td{background:light-dark(#fff2e8,#2a2f45)}
     <h2>Jouw vos</h2><p class="meta" style="text-align:left;margin:0">Tik op je kleding om hem aan of uit te doen.</p>
     <div class="kast" id="items" style="margin-top:10px"></div>
     <p id="vosnext"></p><div class="bar"><i id="vosbar"></i></div>
+  </section>
+  </div>
+  <div class="room wrap" data-room="skier" hidden>
+  <section class="card" id="skcard">
+    <div class="skh"><h2>Mijn skiër</h2><button type="button" class="linkb" id="skrand">Verras me</button></div>
+    <p id="skwie" class="skp" hidden>Kies eerst wie je bent.</p>
+    <div class="d3vak skv" id="skvak"><p class="skw">Je skiër komt eraan...</p></div>
+    <div class="seg skt" id="sktabs" role="tablist" aria-label="Wat wil je aanpassen?"><button type="button" role="tab" data-t="lijf">Lijf</button><button type="button" role="tab" data-t="gezicht">Gezicht</button><button type="button" role="tab" data-t="kleding">Kleding</button><button type="button" role="tab" data-t="ski">Ski's</button></div>
+    <div id="skopt"></div>
+    <button type="button" class="go" id="skok">Klaar, dit ben ik</button>
   </section>
   </div>
   <div class="room wrap" data-room="badges" hidden>
@@ -799,6 +810,24 @@ nav:has(#chdot:not([hidden])) .paw{opacity:1;animation:zwaai .5s ease-in-out inf
 .sndb.sset{position:static;background:var(--bg);color:var(--ink);border:2px solid var(--line);text-decoration:none}
 .fsb{display:flex;gap:6px}.fsb button{min-width:60px;background:var(--bg);color:var(--ink);border:2px solid var(--line);font:600 18px Fredoka,sans-serif}.fsb button+button{font-size:23px}.fsb button[aria-pressed=true]{border-color:var(--fox);background:light-dark(#fff2e8,#3a2a22)}
 @media(orientation:landscape) and (max-height:500px){:root{--nav:calc(56px + env(safe-area-inset-bottom))}nav button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px}.navfox{width:42px;height:42px;top:-24px;margin-left:-21px}nav button[aria-selected=true] .ni{visibility:visible}nav .tdot{left:calc(50% - 30px);top:4px}header,header.compact{padding:6px 0 22px}}
+/* ===== 3D-skier ===== */
+#hb-skier{z-index:1}.spieg{position:absolute;left:0;top:0;width:100%;height:100%}
+.d3vak{position:relative;overflow:hidden;background:linear-gradient(#cfe6f7,#eef6fd);color:#1b2a4a}
+.d3c{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;touch-action:pan-y;cursor:grab;border-radius:inherit}
+.is3d>svg,.is3d>p{display:none!important}
+.bigpic.is3d{position:relative;aspect-ratio:1;overflow:hidden}
+.exinfo .d3vak{border-radius:18px;height:min(80vw,320px);margin:10px 0;display:grid;place-items:center}.exinfo .d3vak>svg{width:min(60%,200px)}
+.ski .d3vak{border-radius:14px;aspect-ratio:140/118}.ski .d3vak>svg{width:100%;height:100%;max-height:none}
+.d3k{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.geen3d .d3k{display:none}.d3k button,.sko button{min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 calc(16px*var(--fs)) Fredoka,sans-serif;padding:0 8px}.d3k .br{grid-column:1/-1}
+.d3k button[aria-pressed=true],.sko button[aria-pressed=true]{background:var(--sel);border-color:var(--sel);color:#fff}
+.d3l{position:absolute;z-index:1;pointer-events:none;border-radius:999px;color:#fff;font:600 15px Fredoka,sans-serif;padding:3px 12px;bottom:10px;transform:translateX(-50%)}.d3l.sp{left:10px;top:10px;bottom:auto;transform:none;background:#fff;color:#b8470b}
+.let{margin:8px 0;padding-left:20px;font-size:calc(15px*var(--fs))}.let li{margin:4px 0}
+.skh{display:flex;justify-content:space-between;align-items:center;gap:10px}.skh h2{margin:0}.skp{font-weight:800;margin:6px 0 0}
+#skcard{overflow:visible}.skv{height:min(44dvh,400px);min-height:220px;border-radius:24px;margin:10px 0;position:sticky;top:calc(74px + env(safe-area-inset-top));z-index:3;display:grid;place-items:center;text-align:center;box-shadow:0 0 0 10px var(--card)}
+.skt{margin:0 0 6px}.skt button{padding:0 2px;font-size:clamp(13px,calc(4vw*var(--fs)),calc(17px*var(--fs)));letter-spacing:-.01em}.sko h3{font:600 calc(17px*var(--fs)) Fredoka,sans-serif;margin:14px 0 8px}.skg{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
+.sks{display:flex;flex-wrap:wrap;gap:12px;padding:3px}.sko .sks button.st{width:48px;min-height:48px;border-radius:50%;padding:0;background:var(--c);border:2px solid #0003}.sko .sks button.st[aria-pressed=true]{background:var(--c);box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--fox)}
+@media(orientation:landscape) and (max-height:500px){.skv{position:relative;top:0;height:220px}}
+@media(orientation:landscape) and (min-width:960px) and (min-height:541px){#skcard{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:22px;align-items:start}#skcard>*{grid-column:2}#skcard>.skh,#skcard>#skwie{grid-column:1/-1}#skcard>.skv{grid-column:1;grid-row:3/span 4;height:min(58dvh,520px)}}
 /* ===== tablet in brede stand (telefoon blijft zoals hij is) ===== */
 @media(orientation:landscape) and (min-width:960px) and (min-height:541px){
 .wrap{max-width:1140px}.room.wrap,.rbar.wrap{max-width:800px}
@@ -950,7 +979,7 @@ const EX=[
 {a:'hip0',b:'hipL',c:'hipR',m:'both',g:'Warming-up',wu:1,n:'Heupcirkels',h:'Handen op je heupen, draai rustige rondjes met je heupen.',t:'Halverwege de andere kant op draaien.'},
 {a:'stand',b:'halfsq',m:'reps',g:'Warming-up',wu:1,n:'Lichte squats',h:'Klein beetje door je knieën en weer omhoog, rustig tempo.',t:'Nog niet diep, alleen opwarmen.'},
 {a:'stand',b:'wide',m:'reps',g:'Warming-up',wu:1,n:'Zijstappen',h:'Stap breed opzij en weer terug, om en om links en rechts.',t:'Licht en soepel, op je voorvoeten.'},
-{a:'stand',b:'squat',m:'reps',g:'Benen',n:'Squat',h:'Rustig herhalen: 3 tellen omlaag, 1 tel omhoog. Netjes gaat voor snel.',t:'Voeten op heupbreedte, zak door alsof je gaat zitten. Rug recht.'+KNIE,w:'Sterke bovenbenen houden je laag en stabiel in de bocht.'},
+{a:'stand',b:'squat',m:'reps',d3:'squat',g:'Benen',n:'Squat',h:'Rustig herhalen: 3 tellen omlaag, 1 tel omhoog. Netjes gaat voor snel.',t:'Voeten op heupbreedte, zak door alsof je gaat zitten. Rug recht.'+KNIE,w:'Sterke bovenbenen houden je laag en stabiel in de bocht.'},
 {a:'wall0',b:'wall',m:'hold',g:'Benen',n:'Muurzit',h:'Geen beweging: zak één keer tot je knieën haaks staan en blijf zo zitten.',t:'Rug tegen de muur, zak tot je knieën ongeveer haaks staan.',w:'Precies je skihouding: lang volhouden zonder branderige benen.'},
 {a:'lstand',b:'lunge',m:'reps',g:'Benen',n:'Uitvalspas',h:'Rustig op en neer: 3 tellen omlaag, 1 tel omhoog. Halverwege wissel je van been.',t:'Zet één grote stap naar voren en blijf zo staan. Zak recht omlaag tot je achterste knie bijna de grond raakt.'+KNIE,w:'Balans en kracht per been, handig als je ski even wegglijdt.'},
 {a:'wide',b:'zijlunge',c:'zijlunge2',m:'both',g:'Benen',n:'Zijwaartse uitvalspas',h:'Rustig om en om: zak naar links, terug naar het midden, zak naar rechts, terug.',t:'Sta breed, je voeten blijven op hun plek. Buig één knie en schuif je billen naar achteren. Het andere been blijft gestrekt.'+KNIE,w:'Traint het duwen naar buiten, net als bij het draaien van een bocht.'},
@@ -981,7 +1010,7 @@ const SKI=[
 {lv:0,T:3600,A:16,plow:1,arms:'poles',n:'Ploegbochten (pizza)',h2:'Ski-punten naar elkaar toe, staarten uit elkaar. Duw met je buitenste ski de bocht in.',t:'Op een brede, vlakke piste. Kijk naar waar je heen wilt, niet naar je ski\'s.',safe:'Stop altijd aan de zijkant van de piste, nooit midden op de piste.'},
 {lv:0,T:3400,A:18,plow:1,arms:'wings',n:'Vliegtuig',h2:'Armen wijd als vleugels. Kantel je vleugels mee in de bocht, buitenste vleugel omlaag.',t:'Zo voel je hoe je je gewicht naar de buitenste ski brengt.',safe:'Stokken aan de lus om je pols, zodat ze niemand raken.'},
 {lv:0,T:3600,A:18,plow:2,arms:'poles',n:'Van ploeg naar parallel',h2:'Begin de bocht in ploeg en schuif in de bocht je ski\'s naast elkaar.',t:'Lukt het? Probeer steeds eerder parallel te komen.'},
-{lv:1,T:3200,A:28,h:'wave',arms:'poles',n:'Hoog en laag',h2:'Kom tussen twee bochten omhoog en zak in de bocht weer laag.',t:'Rustige, brede piste. Je voelt hoe je benen het ritme maken.'},
+{lv:1,T:3200,A:28,h:'wave',d3:'piste',arms:'poles',n:'Hoog en laag',h2:'Kom tussen twee bochten omhoog en zak in de bocht weer laag.',t:'Rustige, brede piste. Je voelt hoe je benen het ritme maken.'},
 {lv:1,T:3200,A:26,h:'low',arms:'knees',n:'Handen op de knieën',h2:'Ski een paar bochten met je handen op je knieën.',t:'Stokken aan de lus om je pols. Je voelt meteen of je laag en naar voren zit.'},
 {lv:1,T:3000,A:26,arms:'tray',n:'Zonder stokken',h2:'Bochten met je handen voor je, alsof je een dienblad vasthoudt.',t:'Je stuurt alleen met je benen en je bovenlijf blijft rustig.',safe:'Geef je stokken aan iemand, of houd ze samen in één hand.'},
 {lv:2,T:3200,A:28,lift:1,arms:'poles',n:'Binnenste ski optillen',h2:'Til midden in de bocht je binnenste ski een paar centimeter op en zet hem weer neer.',t:'Lukt dit, dan sta je goed op je buitenste ski.',safe:'Alleen op een rustige, vlakke piste. Kijk eerst omhoog of er niemand aankomt.'},
@@ -1095,9 +1124,50 @@ $('thi').textContent=td?`Lekker getraind${nm}!`:`Klaar voor vandaag${nm}?`;
 $('tplanv').textContent=!p?'Doe de intake':!usePlan()?'Staat uit':n>8?'Klaar':`Week ${n} van 8`;$('ttempov').textContent=LV[lvl].n;$('trustv').textContent=REST+' sec';$('tdoelv').textContent=g?g.n:'Kies je doel'}
 $('levels').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lvl=+b.dataset.l;try{localStorage.setItem('skiklaar-lvl',lvl)}catch(x){}renderLevels()});
 
+// ===== 3D-skier (3d/skier3d.js); lukt 3D niet, dan blijft de tekening staan =====
+const SKILET='<ul class="let"><li>Druk op je buitenste ski. Dat wordt in de bocht je dalski.</li><li>Schouders, handen, heupen en ski\'s lopen evenwijdig aan de helling.</li><li>Knieën en heup de bocht in, schenen tegen de voorkant van je schoen, handen breed voor je.</li></ul>';
+const SKK={lijf:[['meisje','Meisje'],['jongen','Jongen'],['vrouw','Vrouw'],['man','Man']],hoofd:[['vos','Mijn vos'],['mens','Mens']],kapsel:[['kort','Kort'],['staartjes','Staartjes'],['lang','Lang']],
+haar:[['#6b4226','Bruin'],['#2b2320','Zwart'],['#e0b45c','Blond'],['#b5522b','Rood'],['#9aa0aa','Grijs'],['#e87fb0','Roze']],
+jas:[['#2f6fd6','Blauw'],['#ee6a1f','Oranje'],['#d8324f','Rood'],['#2f6b5a','Groen'],['#8a5bd6','Paars'],['#ffcf3f','Geel'],['#e87fb0','Roze']],
+broek:[['#1b2a4a','Donkerblauw'],['#5d6379','Grijs'],['#7a1f33','Bordeaux'],['#2f6b5a','Groen'],['#e9edf3','Wit']],
+helm:[['#d8324f','Rood'],['#ffffff','Wit'],['#1b2a4a','Donkerblauw'],['#ffcf3f','Geel'],['#2f6fd6','Blauw'],['#e87fb0','Roze']],
+glas:[['#8fd3ff','Lichtblauw'],['#ffb03a','Oranje'],['#c98ae8','Paars'],['#4a5570','Donker']],
+ski:[['#ffcf3f','Geel'],['#ee6a1f','Oranje'],['#d8324f','Rood'],['#2f6fd6','Blauw'],['#2f6b5a','Groen'],['#1b2a4a','Donkerblauw']],
+stok:[['#c9d2e0','Zilver'],['#1b2a4a','Donkerblauw'],['#d8324f','Rood'],['#ffcf3f','Geel']],
+sjaal:[['','Geen'],['#d8324f','Rood'],['#ffcf3f','Geel'],['#2f6b5a','Groen'],['#8a5bd6','Paars']],
+rugzak:[['','Geen'],['#2f6b5a','Groen'],['#d8324f','Rood'],['#2f6fd6','Blauw'],['#1b2a4a','Donkerblauw']]};
+const SKT={lijf:[['Wie ben je?','lijf'],['Hoofd','hoofd']],gezicht:[['Kapsel','kapsel',1],['Haarkleur','haar',1],['Extra\'s','ja']],kleding:[['Jas','jas'],['Broek','broek'],['Helm','helm'],['Skibril','glas']],ski:[['Ski\'s','ski'],['Stokken','stok'],['Sjaal','sjaal'],['Rugzak','rugzak']]};
+const skierOf=(pid=act)=>{const x=chOf(pid).sk||{},o={bril:!!x.bril,baard:!!x.baard,sproeten:!!x.sproeten};for(const k in SKK)o[k]=SKK[k].some(v=>v[0]===x[k])?x[k]:SKK[k][0][0];if(!x.lijf)o.lijf=isWelp(pid)?'meisje':'man';return o};
+let skTab='lijf',d3laad=null,d3stuk=RM,d3nu=null,d3o={},d3bezig=null;
+const D3uit=()=>d3stuk;
+const d3klaar=()=>d3laad||(d3laad=new Promise((ok,nee)=>{const s=document.createElement('script');s.src='3d/skier3d.js';s.onload=()=>{if(!window.VF3||VF3.kapot){d3stuk=true;document.body.classList.add('geen3d');nee();return}VF3.stuk=()=>{d3stuk=true;d3nu=null;document.body.classList.add('geen3d');if(curR==='skier')renderSkier()};ok(VF3)};s.onerror=()=>{s.remove();d3laad=null;nee()};document.head.appendChild(s)}));
+const d3knop=m=>D3uit()?'':`<div class="d3k" data-d3k="${m}"><button type="button" data-q="voren" aria-pressed="false">Van voren</button><button type="button" data-q="opzij" aria-pressed="false">Van opzij</button><button type="button" data-q="traag" aria-pressed="false"${m==='piste'?' class="br"':''}>Slow motion</button>${m==='squat'?'<button type="button" data-q="spier" aria-pressed="false">Spieren</button><button type="button" data-q="naast" class="br" aria-pressed="false">Zo wel, zo niet</button>':''}</div>`;
+// kiest steeds het 3D-vak dat in beeld is; er is maar een 3D-venster
+function d3kies(){if(!$('welcome').hidden)return null;if(curR==='skier'&&curV==='vos'&&$('play').hidden)return $('skvak');if(!$('play').hidden)return $('ppic').dataset.d3?$('ppic'):null;if(!$('chal').hidden||!$('done').hidden)return null;
+return [...document.querySelectorAll('.d3vak[data-d3]')].find(x=>{const b=x.getBoundingClientRect();return b.height>0&&b.bottom>60&&b.top<innerHeight-60})||null}
+let d3wacht=0;
+async function d3kijk(){if(document.hidden)return;const v=d3kies(),ik=v&&v.id==='skvak';if(d3stuk&&!(ik&&RM&&!(window.VF3&&VF3.kapot)))return;
+if(v===d3nu&&(!v||v.classList.contains('is3d')))return;if(v===d3bezig&&v)return;if(!v){d3bezig=null;d3nu=null;if(window.VF3)VF3.weg();return}
+if(Date.now()<d3wacht)return;d3bezig=v;let goed=false;try{const V=await d3klaar();if(d3kies()===v){d3o={kant:ik?'':v.dataset.d3==='piste'?'schuin':'opzij'};goed=await V.mount(v,{mode:ik?skMode():v.dataset.d3,K:skierOf(),vos:foxOf().k,kant:ik?(skMode()==='piste'?'schuin':'ik'):d3o.kant,traag:false,spier:false,naast:false,helm:skTab!=='lijf'&&skTab!=='gezicht',stil:RM,dicht:v.id==='ppic',vast:v.id==='ppic',bijDraai:()=>{if(d3o.kant){d3o.kant='';d3ui()}}});if(goed){d3nu=v;d3ui()}}}catch(e){}
+if(d3bezig===v)d3bezig=null;if(!goed&&d3kies()===v){d3wacht=Date.now()+4000;const w=v.querySelector('.skw');if(w)w.textContent=d3stuk||(window.VF3&&VF3.kapot)?'Dit toestel kan geen 3D tonen. Je keuzes worden wel bewaard.':'Laden lukt nog niet. Heb je internet?'}}
+setInterval(d3kijk,300);
+function d3ui(){const v=d3nu;if(!v)return;const k=v.parentElement.querySelector('.d3k');v.querySelectorAll('.d3l').forEach(x=>x.remove());if(!k)return;k.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.q==='voren'||b.dataset.q==='opzij'?d3o.kant===b.dataset.q&&!d3o.naast:!!d3o[b.dataset.q]));
+if(d3o.naast)v.insertAdjacentHTML('beforeend','<span class="d3l" style="left:25%;background:#2f6b5a">Zo wel</span><span class="d3l" style="left:75%;background:#b8263f">Zo niet</span>');if(d3o.spier)v.insertAdjacentHTML('beforeend','<span class="d3l sp">Bovenbenen en billen werken</span>')}
+document.addEventListener('click',e=>{const b=e.target.closest('.d3k button');if(!b||!window.VF3)return;const v=b.closest('.d3k').parentElement.querySelector('.d3vak');if(v!==d3nu)return;const q=b.dataset.q;
+if(q==='voren'||q==='opzij'){d3o.kant=q;d3o.naast=false}else d3o[q]=!d3o[q];const z={traag:!!d3o.traag,spier:!!d3o.spier,naast:!!d3o.naast};if(q==='naast')d3o.kant=d3o.naast?'voren':'opzij';if(q!=='traag'&&q!=='spier')z.kant=d3o.kant;VF3.zet(z);d3ui()});
+const skMode=()=>skTab==='ski'?'piste':'ik';
+function hutSkier(){const k=skierOf();$('hskj').setAttribute('stroke',k.jas);$('hska').setAttribute('stroke',k.jas);$('hskh').setAttribute('fill',k.helm)}
+function renderSkier(){const k=skierOf();$('skwie').hidden=!!(chOf(act).sk||{}).lijf;$('sktabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===skTab));
+$('skopt').innerHTML='<div class="sko">'+SKT[skTab].filter(x=>!x[2]||k.hoofd==='mens').map(([n,q])=>`<h3>${n}</h3>`+(q==='ja'?`<div class="skg">${[['bril','Bril'],...(k.hoofd==='mens'?[['baard','Baard'],['sproeten','Sproeten']]:[])].map(([w,t])=>`<button type="button" data-ja="${w}" aria-pressed="${k[w]}">${t}</button>`).join('')}</div>`:SKK[q].some(v=>v[0][0]==='#')?`<div class="sks">${SKK[q].map(([w,t])=>w?`<button type="button" class="st" data-z="${q}" data-w="${w}" aria-label="${t}" title="${t}" aria-pressed="${k[q]===w}" style="--c:${w}"></button>`:`<button type="button" data-z="${q}" data-w="" aria-pressed="${!k[q]}">${t}</button>`).join('')}</div>`:`<div class="skg"${q==='lijf'?' style="grid-template-columns:1fr 1fr"':''}>${SKK[q].map(([w,t])=>`<button type="button" data-z="${q}" data-w="${w}" aria-pressed="${k[q]===w}">${t}</button>`).join('')}</div>`)).join('')+(skTab==='gezicht'&&k.hoofd!=='mens'?'<p class="skp">Kies bij Lijf een mensenhoofd voor kapsels, een baard en sproeten.</p>':'')+'</div>';
+if(window.VF3&&d3nu===$('skvak'))VF3.zet({K:k,vos:foxOf().k,mode:skMode(),helm:skTab!=='lijf'&&skTab!=='gezicht'})}
+const skZet=o=>{const c=chOf(act);c.sk={...(c.sk||{}),...o};saveCh();hutSkier();renderSkier()};
+$('sktabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const m=skMode();skTab=b.dataset.t;renderSkier();if(m!==skMode()&&window.VF3)VF3.zet({kant:skMode()==='piste'?'schuin':'ik'})});
+$('skopt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=b.dataset,s=q.z?`[data-z="${q.z}"][data-w="${q.w}"]`:`[data-ja="${q.ja}"]`;skZet(q.z?{[q.z]:q.w}:{[q.ja]:!skierOf()[q.ja]});const n=$('skopt').querySelector(s);if(n)n.focus({preventScroll:true})});
+$('skrand').addEventListener('click',()=>{const o={},kies=a=>a[Math.floor(Math.random()*a.length)][0];['kapsel','haar','jas','broek','helm','glas','ski','stok','sjaal','rugzak'].forEach(q=>o[q]=kies(SKK[q]));skZet(o)});
+$('skok').addEventListener('click',()=>{const k=skierOf();skZet({lijf:k.lijf});room('')});
 function renderStrip(){const wp=isWelp();$('strip').innerHTML=EX.filter(e=>!wp||e.wu||e.r||WELP.has(e.n)).map(e=>`<button type="button" data-x="${EX.indexOf(e)}" aria-pressed="false"><div class="pic">${fig(e)}</div>${e.n}</button>`).join('')}
 function renderList(){renderStrip();let ph='';LVS.forEach((L,lv)=>{ph+=`<details class="lvc" data-lv="${lv}"><summary><span class="lvb" data-lvb="${lv}"></span><span class="lvt"><b>${L[1]}</b><small>${L[0]} · <span data-lvk="${lv}"></span></small></span><span class="chev" aria-hidden="true"></span></summary><div class="lvin">`;
-SKI.forEach((d,i)=>{if(d.lv!==lv)return;ph+=`<div class="ski" id="ski${i}"><svg viewBox="0 0 140 100" aria-hidden="true" data-s="${i}">${scene(d,800)}</svg><div><b>${d.n}</b><p class="how">${d.h2}</p><p>${d.t}</p>${d.safe?`<p class="safe">${d.safe}</p>`:''}<button type="button" class="okb" data-ok="${i}" aria-pressed="false">Gelukt!</button></div></div>`});ph+='</div></details>'});$('piste').innerHTML=ph;renderBadges()}
+SKI.forEach((d,i)=>{if(d.lv!==lv)return;ph+=`<div class="ski" id="ski${i}">${d.d3?`<div><div class="d3vak" data-d3="${d.d3}">`:''}<svg viewBox="0 0 140 100" aria-hidden="true" data-s="${i}">${scene(d,800)}</svg>${d.d3?`</div>${d3knop(d.d3)}</div>`:''}<div><b>${d.n}</b><p class="how">${d.h2}</p><p>${d.t}</p>${d.d3?SKILET:''}${d.safe?`<p class="safe">${d.safe}</p>`:''}<button type="button" class="okb" data-ok="${i}" aria-pressed="false">Gelukt!</button></div></div>`});ph+='</div></details>'});$('piste').innerHTML=ph;renderBadges()}
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 function weekStart(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime()}
@@ -1129,7 +1199,7 @@ function badgeCount(pid=act){const dn=chOf(pid).ski||[];return LVS.filter((L,lv)
 function cupWon(){const b=lastBoard&&lastBoard.pid===act?lastBoard.b:null;return !!(b&&(b.cups||[]).some(c=>c.mid===b.me))}
 function foxUnlocked(k){if(k==='goud')return mineOf(act).length>=20;if(k==='regenboog')return badgeCount()>=2||cupWon();return true}
 function foxInner(){const u=id=>`<use href="#v-${id}"/>`,fk=foxOf().k;return `<g style="${foxVars(fk)}">`+(wear('ski')?u('ski'):'')+(FOXES[fk].big?u('oren'):'')+u('base')+(wear('medaille')?u('medaille'):'')+(wear('sjaal')?u('sjaal'):'')+(wear('muts')?u('muts'):'')+(wear('goud')?u('goud'):wear('bril')?u('bril'):'')+(wear('choco')?u('choco'):'')+'</g>'}
-function renderFox(){renderFoxPick();const h=foxInner();document.querySelectorAll('svg.vos').forEach(s=>s.innerHTML=h);
+function renderFox(){renderFoxPick();hutSkier();if(curR==='skier')renderSkier();const h=foxInner();document.querySelectorAll('svg.vos').forEach(s=>s.innerHTML=h);
 const n=mine().length,nx=ITEMS.find(i=>i.at>n),prev=[...ITEMS].reverse().find(i=>i.at<=n);
 $('vosnext').textContent=nx?`Nog ${nx.at-n} ${nx.at-n===1?'training':'trainingen'} tot: ${nx.n}`:'Alles verdiend! Jij bent een echte VosFit-kampioen.';
 const lo=prev?prev.at:0,hi=nx?nx.at:n||1;$('vosbar').style.width=(nx?Math.round((n-lo)/(hi-lo)*100):100)+'%';
@@ -1426,7 +1496,7 @@ renderInst();
 // installeerbaar (werkt op je eigen website, zoals GitHub Pages)
 try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 
-$('strip').addEventListener('click',ev=>{const b=ev.target.closest('button[data-x]');if(!b)return;const on=b.getAttribute('aria-pressed')==='true';$('strip').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));const box=$('exinfo');if(on){box.hidden=true;return}b.setAttribute('aria-pressed','true');const e=EX[b.dataset.x];const dd=e.wu?WUS:e.r?REKS:cfg().w;box.innerHTML=`<b>${e.n}</b><div class="chips ic">${chipsOf(e,dd)}</div><p class="how">${e.h}</p><p>${e.t}</p>${e.w?`<p class="why">${e.w}</p>`:''}`;box.hidden=false});
+$('strip').addEventListener('click',ev=>{const b=ev.target.closest('button[data-x]');if(!b)return;const on=b.getAttribute('aria-pressed')==='true';$('strip').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));const box=$('exinfo');if(on){box.hidden=true;return}b.setAttribute('aria-pressed','true');const e=EX[b.dataset.x];const dd=e.wu?WUS:e.r?REKS:cfg().w;box.innerHTML=`<b>${e.n}</b>${e.d3&&!D3uit()?`<div class="d3vak" data-d3="squat">${fig(e)}</div>${d3knop('squat')}`:''}<div class="chips ic">${chipsOf(e,dd)}</div><p class="how">${e.h}</p><p>${e.t}</p>${e.w?`<p class="why">${e.w}</p>`:''}`;box.hidden=false});
 // welkom
 let ws=0;
 const WS=[
@@ -1632,7 +1702,7 @@ if(v==='chal')famRefresh();scrollTo({top:tabY[v]||0,behavior:'instant'})}
 function duelTab(k){$('v-chal').dataset.s=k;$('seg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.s===k));$('famh').textContent=k==='nieuws'?'Nieuws':'Familie'}
 $('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){fmsg('');duelTab(b.dataset.s);scrollTo({top:0,behavior:'instant'})}});
 // vossenhol: elk voorwerp opent een kamer
-function room(k){const was=curR;curR=k;$('hol').hidden=!!k;$('rbar').hidden=!k;document.querySelectorAll('.room').forEach(x=>x.hidden=x.dataset.room!==k);if(was==='verrassing'&&k!==was)renderVerz();if(k){if(k==='inst')renderFs();$('rback').focus({preventScroll:true})}else if(was)$('hb-'+was).focus({preventScroll:true});scrollTo({top:0,behavior:'instant'})}
+function room(k){const was=curR;curR=k;$('hol').hidden=!!k;$('rbar').hidden=!k;document.querySelectorAll('.room').forEach(x=>x.hidden=x.dataset.room!==k);if(was==='verrassing'&&k!==was)renderVerz();if(k==='skier')renderSkier();d3kijk();if(k){if(k==='inst')renderFs();$('rback').focus({preventScroll:true})}else if(was)$('hb-'+was).focus({preventScroll:true});scrollTo({top:0,behavior:'instant'})}
 $('hol').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='holaai'){if(RM)room('vos');else{foxDance('.holfox');beep(880,120)}return}room(b.dataset.r)});
 $('rback').addEventListener('click',()=>room(''));
 // lettergrootte per telefoon
@@ -1712,7 +1782,7 @@ const C=326.7,LBL={prep:'Klaar maken',warm:'Warming-up',werk:'Gaan!',rust:'Even 
 function step(i){cur=Math.max(0,Math.min(i,S.length-1));const s=S[cur];left=s.d*1000;end=performance.now()+left;lastSec=-1;
 const pl=$('play');pl.className=s.p==='rust'||s.p==='prep'?'rest':s.p==='rek'?'rek':s.p==='warm'?'warm':'';if(DUO){pl.classList.add('duo');duoStep(s)}
 $('phase').textContent=LBL[s.p]+(s.r?` · ronde ${s.r}/${s.R}`:'');
-$('pname').textContent=(s.p==='rust'||s.p==='prep'?'Hierna: ':'')+s.e.n;const tg=s.p==='werk'?target(s.e,s.d):0;$('pchips').innerHTML=(s.p==='rust'||s.p==='prep'?'':chipsOf(s.e,s.d))+'<span class="pside" id="pside" hidden></span>';$('ppic').classList.remove('flip');sideNow='';$('phow').textContent=s.p==='rust'||s.p==='prep'?'':(tg?`Doel: ongeveer ${tg} keer. `:'')+s.e.h;$('ptip').textContent=s.e.t;$('ppic').innerHTML=fig(s.e);
+$('pname').textContent=(s.p==='rust'||s.p==='prep'?'Hierna: ':'')+s.e.n;const tg=s.p==='werk'?target(s.e,s.d):0;$('pchips').innerHTML=(s.p==='rust'||s.p==='prep'?'':chipsOf(s.e,s.d))+'<span class="pside" id="pside" hidden></span>';$('ppic').classList.remove('flip');sideNow='';$('phow').textContent=s.p==='rust'||s.p==='prep'?'':(tg?`Doel: ongeveer ${tg} keer. `:'')+s.e.h;$('ptip').textContent=s.e.t;$('ppic').innerHTML=fig(s.e);$('ppic').classList.remove('is3d');$('ppic').dataset.d3=!DUO&&s.e.d3||'';d3kijk();
 const nx=S.slice(cur+1).find(x=>x.p==='werk'||x.p==='rek'||x.p==='warm');$('pnext').textContent=s.p==='werk'||s.p==='rek'||s.p==='warm'?(nx?'Daarna: '+(DUO&&nx.e2!==nx.e?`${actName()} ${nx.e.n}, ${DUO.n} ${nx.e2.n}`:nx.e.n):'Laatste oefening!'):'';
 const work=S.filter(x=>x.p==='werk'||x.p==='rek'||x.p==='warm'),wi=work.indexOf(s);$('pcount').textContent=wi>=0?`${wi+1} / ${work.length}`:`0 / ${work.length}`;
 if(s.p==='werk'||s.p==='rek'||s.p==='warm')beep(1040,260);speakStep(s);draw()}
@@ -1724,7 +1794,7 @@ if(!paused&&ms<=0){if(cur>=S.length-1)finish();else step(cur+1)}}
 async function start(d){DUO=d&&d.key?{...d,by:act}:null;if(DUO)duoSetup();try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}
 keepAwake(true);
 S=DUO?planDuo():plan();paused=false;t0=Date.now();document.documentElement.style.overflow='hidden';$('pause').textContent='Pauze';$('play').hidden=false;step(0);clearInterval(tick);tick=setInterval(draw,200)}
-function close(){clearInterval(tick);keepAwake(false);document.documentElement.style.overflow='';hush();$('play').hidden=true;try{wake?.release()}catch(e){}wake=null}
+function close(){$('ppic').dataset.d3='';clearInterval(tick);keepAwake(false);document.documentElement.style.overflow='';hush();$('play').hidden=true;try{wake?.release()}catch(e){}wake=null}
 function finish(){if($('play').hidden)return;close();beep(880,200);setTimeout(()=>beep(1320,300),220);const m=Math.max(1,Math.round((Date.now()-t0)/60000)),sb0=sbGot().map(x=>x.id);const duoT=DUO;addLog(m,duoT?{lvl:'Samen met '+duoT.n}:null);const nw=ITEMS.find(i=>i.at===mine().length),nsb=sbGot().filter(x=>!sb0.includes(x.id));nsb.forEach(x=>famPush(act,{kind:'badge',value:x.v,cid:'sb'+x.id}));confetti('dconf');
 const g=goalOf(),dl=pickLn('done');$('donetxt').textContent=`${m} ${m===1?'minuut':'minuten'} getraind (${duoT?'samen met '+duoT.n:isWelp()?'Vossenwelp':cfg().n}).`+(nw?` Nieuw voor je vos: ${nw.n}!`:g?` Weer een stap dichter bij: ${g.n}.`:' Je benen worden blij op de piste.')+(nsb.length?` Nieuwe badge: ${nsb.map(x=>x.n).join(' en ')}!`:'')+(duoT?duoFinish(duoT,m):'');$('donefox').textContent=dl?`${foxOf().n||'Je vos'}: ${dl}`:'';boxUI($('dbox'));$('done').hidden=false;if(nw||nsb.length||boxPending()>0)setTimeout(()=>foxDance('#done .vos'),300)}
 $('start').addEventListener('click',start);
