@@ -23,17 +23,17 @@ const thuis=new Group();S.add(thuis);
 const mat=new Mesh(new CircleGeometry(1,64),new MeshStandardMaterial({color:'#ffffff',roughness:1}));mat.rotation.x=-Math.PI/2;mat.position.y=-.004;thuis.add(mat);
 const sch=new Mesh(new PlaneGeometry(12,12),new ShadowMaterial({opacity:.16}));sch.rotation.x=-Math.PI/2;sch.receiveShadow=true;thuis.add(sch);
 // piste
-const piste=new Group();S.add(piste);const VAART=1.95,LUS=3.2,ZIJ=1.25;
+const HEL=13*Math.PI/180,piste=new Group();piste.rotation.x=HEL;S.add(piste);const VAART=1.95,LUS=3.2,ZIJ=1.25;
 const std=c=>new MeshStandardMaterial({color:c,roughness:.95});
-const sneeuw=new Mesh(new PlaneGeometry(90,90),new MeshBasicMaterial({color:'#f1f6fc'}));sneeuw.rotation.x=-Math.PI/2;sneeuw.position.y=-.012;const sn2=new Mesh(new PlaneGeometry(14,14),new ShadowMaterial({opacity:.2,color:'#1b2a4a'}));sn2.rotation.x=-Math.PI/2;sn2.position.y=-.006;sn2.receiveShadow=true;piste.add(sneeuw,sn2);
-const rij=[];const zet=(o,x,z,len)=>{o.position.x=x;o.userData={z,len};rij.push(o);piste.add(o)};
+const sneeuw=new Mesh(new PlaneGeometry(90,90),new MeshBasicMaterial({color:'#f1f6fc'}));sneeuw.rotation.x=-Math.PI/2;sneeuw.position.set(0,-.012,22);const sn2=new Mesh(new PlaneGeometry(14,14),new ShadowMaterial({opacity:.2,color:'#1b2a4a'}));sn2.rotation.x=-Math.PI/2;sn2.position.y=-.006;sn2.receiveShadow=true;piste.add(sneeuw,sn2);
+const rij=[];const zet=(o,x,z,len)=>{o.position.x=x;o.rotation.x=-HEL;o.userData={z,len};rij.push(o);piste.add(o)};
 const groen=std('#2f6b5a'),wit=std('#ffffff'),stam=std('#6b4226');
 const boom=h=>{const g=new Group(),st=new Mesh(new CylinderGeometry(.09*h,.11*h,.3*h,8),stam);st.position.y=.12*h;g.add(st);for(let i=0;i<3;i++){const c=new Mesh(new ConeGeometry(h*(.32-.07*i),h*.42,10),groen);c.position.y=h*(.40+.23*i);g.add(c)}const t=new Mesh(new ConeGeometry(h*.085,h*.16,10),wit);t.position.y=h*.99;g.add(t);return g};
 [[-4.6,2.3,0],[5,2.7,3],[-6.4,3,6],[4.4,2.1,9],[-4.9,2.6,12],[6.6,3.1,14],[-7.4,2.7,17],[5.2,2.4,19.5]].forEach(([x,h,z])=>zet(boom(h),x,z,22));
 const paal=new CylinderGeometry(.028,.028,.95,8),blauw=std('#2f6fd6');for(let i=0;i<8;i++)for(const x of[-2.75,2.75]){const p=new Mesh(paal,blauw);p.position.y=.46;zet(p,x,i*2.75,22)}
-const berg=new Group();[[-9,9,9],[7,12,12],[19,8.5,9],[-22,11,12],[30,11,12]].forEach(([x,h,r])=>{const m=new Mesh(new ConeGeometry(r,h,5),new MeshBasicMaterial({color:'#a9c2e0',fog:false}));m.position.set(x,h/2-1,-42);m.rotation.y=.4+x;const t=new Mesh(new ConeGeometry(r*.27,h*.27,5),new MeshBasicMaterial({color:'#ffffff',fog:false}));t.position.set(x,h-1-h*.133,-41.9);t.rotation.y=.4+x;berg.add(m,t)});piste.add(berg);
+const berg=new Group();[[-9,9,9],[7,12,12],[19,8.5,9],[-22,11,12],[30,11,12]].forEach(([x,h,r])=>{const m=new Mesh(new ConeGeometry(r,h,5),new MeshBasicMaterial({color:'#a9c2e0',fog:false}));m.position.set(x,h/2-1,-42);m.rotation.y=.4+x;const t=new Mesh(new ConeGeometry(r*.27,h*.27,5),new MeshBasicMaterial({color:'#ffffff',fog:false}));t.position.set(x,h-1-h*.133,-41.9);t.rotation.y=.4+x;berg.add(m,t)});berg.position.y=5;berg.visible=false;S.add(berg);
 const NS=44,sporen=[-1,1].map(sd=>{const g=new BufferGeometry(),p=new Float32Array((NS+1)*6),ix=[];for(let i=0;i<NS;i++){const a=i*2;ix.push(a,a+1,a+2,a+1,a+3,a+2)}g.setAttribute('position',new BufferAttribute(p,3));g.setIndex(ix);const m=new Mesh(g,new MeshBasicMaterial({color:'#cddbec',side:2}));m.frustumCulled=false;m.userData.sd=sd;piste.add(m);return m});
-const mist=new Fog('#dfeaf6',9,30);
+const mist=new Fog('#e6eff9',9,24);
 // de skiër
 const U={spier:{value:0},tijd:{value:0}},LB={},lader=new GLTFLoader();let A=null,B=null,laadt=0;
 function klaar(g,b){const m={};g.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.frustumCulled=false;if(o.material&&!m[o.material.name])m[o.material.name]=o.material;o.material=m[o.material.name]}});
@@ -53,7 +53,7 @@ function kleed(){if(!A)return;const m=A.m,z=(n,c)=>m[n]&&m[n].color.set(c),v=K.h
  z('jas',K.jas);z('broek',K.broek);z('helm',K.helm);z('vacht',V[0]);z('oorin',V[1]);z('hand',v||tab==='piste'?'#20283d':'#f0c3a0');z('kraag',v?'#d8324f':'#ffffff');
  for(const f of[A,B]){const w=(n,a)=>{if(f.n[n])f.n[n].visible=a};w('hoofd_vos',v);w('hoofd_mens',!v);w('oren',v&&vos!=='woestijn');w('oren_groot',v&&vos==='woestijn');w('helm',op);w('haar_kort',!v&&!op);w('staartjes',!v&&K.kapsel==='staartjes');w('haar_lang',!v&&K.kapsel==='lang');for(const s of['skiL','skiR','stokL','stokR'])w(s,tab==='piste')}}
 const HOEK={opzij:-1.12,voren:0};
-function toon(){if(!A)return;const n2=tab==='squat'&&naast;thuis.visible=tab!=='piste';piste.visible=tab==='piste';S.fog=tab==='piste'?mist:null;doos.dataset.t=tab;
+function toon(){if(!A)return;const n2=tab==='squat'&&naast;thuis.visible=tab!=='piste';piste.visible=berg.visible=tab==='piste';A.o.rotation.x=tab==='piste'?HEL:0;S.fog=tab==='piste'?mist:null;doos.dataset.t=tab;
  B.o.visible=n2;const b=n2?.52:0;A.o.position.x=-b;B.o.position.x=b;
  speel(A,tab==='squat'?'squat':tab==='piste'?'hooglaag':'zwaai');speel(B,'squatfout');if(n2){A.act.squat.time=0;B.act.squatfout.time=0}
  mat.scale.setScalar(n2?1.25:tab==='ik'?.62:.86);$('wel').hidden=$('niet').hidden=!n2;U.spier.value=tab==='squat'&&spier?1:0;ui()}
@@ -73,14 +73,14 @@ $('vosl').textContent=vosnaam?`${vosnaam} (${VOS[vos][2].toLowerCase()})`:VOS[vo
 let sleep=null;cv.addEventListener('pointerdown',e=>{sleep=e.clientX;azDoel=null;try{cv.setPointerCapture(e.pointerId)}catch(x){}});cv.addEventListener('pointermove',e=>{if(sleep===null)return;az-=(e.clientX-sleep)*.011;sleep=e.clientX;if(kant){kant='';ui()}});['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>{sleep=null}));
 function maat(){const w=doos.clientWidth,h=doos.clientHeight;if(!w||!h)return;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()}new ResizeObserver(maat).observe(doos);maat();
 az=HOEK.opzij;let vorig=performance.now(),skiT=0,tel=0,telT=vorig;
-const HGT={meisje:1.27,jongen:1.30,vrouw:1.55,man:1.65};
 function beeld(nu){requestAnimationFrame(beeld);const dt=Math.min(.1,(nu-vorig)/1000);vorig=nu;tel++;if(nu-telT>1500){$('meet').textContent=`${Math.round(tel*1000/(nu-telT))} beelden per seconde, model geladen in ${laadMs<100?'minder dan 0,1':(laadMs/1000).toFixed(1).replace('.',',')} sec`;tel=0;telT=nu}
  if(!A)return;const s=pauze?0:dt*(traag?.35:1);A.mix.update(s);if(B.o.visible)B.mix.update(s);U.tijd.value=nu/1000;
  if(azDoel!==null){az+=(azDoel-az)*(RM?1:Math.min(1,dt*7));if(Math.abs(azDoel-az)<.002){az=azDoel;azDoel=null}}
- const h=HGT[K.lijf],smal=Math.max(1,1/C.aspect);let r,ky,cy;
- if(tab==='piste'){skiT=A.act.hooglaag.time;afst+=s*VAART;rij.forEach(o=>{const z=((o.userData.z+afst)%o.userData.len);o.position.z=z-17.5});
+ const h=1.65; // zelfde camera voor iedereen, zodat een kind ook echt kleiner is
+ let r,ky,cy;
+ if(tab==='piste'){skiT=A.act.hooglaag.time;afst+=s*VAART;rij.forEach(o=>{const z=6.5-((o.userData.z+afst)%o.userData.len);o.position.z=z;o.scale.setScalar(Math.max(.001,Math.min(1,(z+15.5)/2)));o.visible=Math.hypot(o.position.x-C.position.x,z-C.position.z)>3.7});
   sporen.forEach(m=>{const p=m.geometry.attributes.position,w=2*Math.PI/LUS;for(let i=0;i<=NS;i++){const z=-i*.22,t=skiT+z/VAART,x=ZIJ*Math.sin(w*t)+m.userData.sd*.12;p.setXYZ(i*2,x-.035,-.003,z);p.setXYZ(i*2+1,x+.035,-.003,z)}p.needsUpdate=true});
-  r=5.7*Math.max(1,1.0/C.aspect)*(.55+.45*h/1.65);ky=1.75;cy=h*.50;berg.rotation.y=0}
+  r=5.7*Math.max(1,1.0/C.aspect)*(.55+.45*h/1.65);ky=.95;cy=h*.46;ky+=(1-Math.cos(az))*1.1}
  else if(tab==='ik'){r=h*2.75*Math.max(1,.62/C.aspect);ky=h*.66;cy=h*.56}
  else{const n=B.o.visible;r=n?h*2.35*Math.max(1,1.15/C.aspect*(1.65/h*.55+.45)):h*2.35*Math.max(1,.86/C.aspect);ky=h*.72;cy=h*.47}
  const mx=tab==='piste'?ZIJ*.62*Math.sin(2*Math.PI*skiT/LUS):0;C.position.set(mx+Math.sin(az)*r,ky,Math.cos(az)*r);C.lookAt(mx,cy,0);zon.position.x=mx-2.6;zon.target.position.x=mx;R.render(S,C)}

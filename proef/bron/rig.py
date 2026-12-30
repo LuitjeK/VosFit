@@ -7,6 +7,9 @@ LIJF={ # t=bovenbeen s=onderbeen r=romp a=bovenarm o=onderarm, sch=schouder, hp=
 'jongen':dict(t=.325,s=.315,r=.385,a=.21,o=.195,sch=.135,hp=.066,ta=.104,bo=.118,k=.128,d=.84),
 'vrouw':dict(t=.415,s=.40,r=.455,a=.265,o=.245,sch=.150,hp=.084,ta=.108,bo=.128,k=.130,d=.92),
 'man':dict(t=.435,s=.425,r=.495,a=.285,o=.265,sch=.185,hp=.080,ta=.130,bo=.150,k=.132,d=1.0)}
+for _k in('meisje','jongen'):
+    for _m in('t','s','r','a','o','sch'):LIJF[_k][_m]*=.90   # kinderen duidelijk kleiner dan volwassenen
+    LIJF[_k]['k']*=.95
 ENK=.095
 def tri(o,n):
     bpy.context.view_layer.objects.active=o;c=sum(len(p.vertices)-2 for p in o.data.polygons)
@@ -24,11 +27,13 @@ def vorm(b,q):
     B=LIJF[b];J={}
     J['heup']=hip=V((q.get('hx',0),q['hy'],q['hz']));l=q['lean'];r=q.get('rrol',0)
     up=(Matrix.Rotation(r,3,'Y')@V((0,-math.sin(l),math.cos(l)))).normalized();rt=(Matrix.Rotation(r,3,'Y')@V((1,0,0)));rt=(rt-up*rt.dot(up)).normalized()
+    Z=Matrix.Rotation(q.get('ryaw',0),3,'Z');up=Z@up;rt=Z@rt;J['fw']=(Z@V((0,-1,0)))
     J['up']=up;J['rt']=rt;J['borst']=hip+up*B['r']*.42;J['nek']=hip+up*B['r']
     hl=l*q.get('kijk',.35);J['hup']=(Matrix.Rotation(r*.4,3,'Y')@V((0,-math.sin(hl),math.cos(hl)))).normalized()
+    J['hrt']=Matrix.Rotation(q.get('hyaw',0),3,'Z')@V((1,0,0));kt=q.get('kant',0);J['vup']=vu=V((math.sin(kt),0,math.cos(kt)))
     for i,sd in enumerate((-1,1)):
         n='RL'[i]
-        a=V((sd*q['st'],0,ENK));h=hip+V((sd*B['hp'],0,0));J['dij'+n]=h;J['enk'+n]=a;J['kp'+n]=V((sd*q.get('knie',.10),-1,.0))
+        a=V((sd*q['st'],q.get('voor',0)*(1 if sd*kt>0 else -1),.037*abs(math.sin(kt))))+vu*ENK;h=hip+V((sd*B['hp'],0,0));J['dij'+n]=h;J['enk'+n]=a;J['kp'+n]=V((sd*q.get('knie',.10),-1,.0))
         J['knie'+n]=ik(h,a,B['t'],B['s'],J['kp'+n])
         s=hip+up*(B['r']*.89)+rt*sd*B['sch'];J['sch'+n]=s
         hv=q['hand'](sd,s,B,J);J['ep'+n]=ep=V(q.get('elb',(.35,.6,-.7)));ep=V((sd*ep.x,ep.y,ep.z));J['ep'+n]=ep
@@ -46,9 +51,9 @@ def frame(d,p):
     d=d.normalized();z=(p-d*p.dot(d)).normalized();x=d.cross(z);return Matrix((x,d,z)).transposed()
 BOT=[('basis',None),('heup','basis'),('borst','heup'),('hoofd','borst')]+[(k+n,p if p in('heup','borst') else p+n) for n in 'RL' for k,p in(('dij','heup'),('scheen','dij'),('voet','scheen'),('arm','borst'),('onder','arm'),('hand','onder'))]
 def bones(J):
-    F={'basis':(V((0,0,0)),V((0,0,1)),V((0,-1,0))),'heup':(J['heup'],J['up'],J['rt']),'borst':(J['borst'],J['up'],J['rt']),'hoofd':(J['nek'],J['hup'],V((1,0,0)))}
+    F={'basis':(V((0,0,0)),V((0,0,1)),V((0,-1,0))),'heup':(J['heup'],J['up'],J['rt']),'borst':(J['borst'],J['up'],J['rt']),'hoofd':(J['nek'],J['hup'],J['hrt'])}
     for n in 'RL':
-        F['dij'+n]=(J['dij'+n],J['knie'+n]-J['dij'+n],J['kp'+n]);F['scheen'+n]=(J['knie'+n],J['enk'+n]-J['knie'+n],J['kp'+n]);F['voet'+n]=(J['enk'+n],V((0,-1,0)),V((0,0,1)))
+        F['dij'+n]=(J['dij'+n],J['knie'+n]-J['dij'+n],J['kp'+n]);F['scheen'+n]=(J['knie'+n],J['enk'+n]-J['knie'+n],J['kp'+n]);F['voet'+n]=(J['enk'+n],V((0,-1,0)),J['vup'])
         F['arm'+n]=(J['sch'+n],J['elb'+n]-J['sch'+n],J['ep'+n]);F['onder'+n]=(J['elb'+n],J['pols'+n]-J['elb'+n],J['ep'+n]);F['hand'+n]=(J['pols'+n],J['pols'+n]-J['elb'+n],J['ep'+n])
     return {k:Matrix.Translation(h)@frame(d,p).to_4x4() for k,(h,d,p) in F.items()}
 def seg(p,a,b):
@@ -79,12 +84,15 @@ def maak(b,uit):
     bpy.ops.object.mode_set(mode='OBJECT');rest={k:arm.bones[k].matrix_local.copy() for k,_ in BOT}
     LL=B['t']+B['s'];ez=lambda x:x*x*(3-2*x);mix=lambda a,c,t:a+(c-a)*t;H0=ENK+LL*.985
     def ski(u):
+        """hoog en laag: groot tussen de bochten, klein in de bocht.
+        In de bocht: heup naar binnen, buitenste been langer en belast, binnenste been korter en iets voor,
+        bovenlijf gekanteld boven de buitenste ski en gedraaid richting dal, schenen naar voren, handen voor."""
         w=2*math.pi*u;sn,cs=math.sin(w),math.cos(w);t=cs*cs;AM=1.25;V_=1.95*3.2
-        psi=math.atan2(AM*2*math.pi*cs,V_)*.92;phi=-sn*math.radians(21)
-        hh=mix(.77,.955,t);st=B['hp']+.045
-        def hand(sd,s,B,J):return s+V((sd*.11,-.27*(B['a']+B['o'])/.5,-.33*(B['a']+B['o'])/.5))
-        ba=Matrix.Translation((AM*sn,0,st*abs(math.sin(phi))*.35+.008))@Matrix.Rotation(psi,4,'Z')@Matrix.Rotation(phi,4,'Y')
-        return dict(basis=ba,hz=ENK+LL*hh,hy=mix(.035,-.03,t),lean=mix(math.radians(38),math.radians(17),t),rrol=-phi*.6,kijk=.3,st=st,knie=.06,hand=hand,elb=(.75,.55,-.35))
+        psi=math.atan2(AM*2*math.pi*cs,V_)*.92;hh=mix(.79,.955,t);hx=-sn*.29*LL;kt=math.atan2(hx,hh*LL)*1.08
+        def hand(sd,s,B,J):
+            l=B['a']+B['o'];return s+J['rt']*sd*l*.20+J['fw']*l*.60+V((0,0,-l*.62))
+        return dict(basis=Matrix.Translation((AM*sn,0,.008))@Matrix.Rotation(psi,4,'Z'),hz=ENK+LL*hh,hx=hx,hy=LL*mix(.135,.03,t),lean=math.radians(mix(37,19,t)),
+            rrol=sn*math.radians(13),ryaw=-psi*.38,hyaw=-psi*.45,kijk=.25,st=B['hp']+.05,kant=kt,voor=-.045*(LL/.86)*min(1,abs(sn)*1.6),knie=.05+0*sn,hand=hand,elb=(.75,.45,-.45))
     q0=ski(.125);q0.pop('basis');W0=bones(vorm(b,q0))
     huid=[];vast=[]
     # broek
