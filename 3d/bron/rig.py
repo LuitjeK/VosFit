@@ -33,7 +33,10 @@ def vorm(b,q):
     J['hrt']=Matrix.Rotation(q.get('hyaw',0),3,'Z')@V((1,0,0));kt=q.get('kant',0);J['vup']=vu=V((math.sin(kt),0,math.cos(kt)))
     for i,sd in enumerate((-1,1)):
         n='RL'[i]
-        a=V((sd*q['st'],q.get('voor',0)*(1 if sd*kt>0 else -1),.037*abs(math.sin(kt))))+vu*ENK;h=hip+V((sd*B['hp'],0,0));J['dij'+n]=h;J['enk'+n]=a;J['kp'+n]=V((sd*q.get('knie',.10),-1,.0))
+        a=V((sd*q['st'],q.get('voor',0)*(1 if sd*kt>0 else -1),.037*abs(math.sin(kt))))+vu*ENK;h=hip+V((sd*B['hp'],0,0));J['vd'+n]=V((0,-1,0));J['vv'+n]=vu
+        if 'voet' in q:a,J['vd'+n],J['vv'+n]=q['voet'](sd)
+        if (a-h).length>(B['t']+B['s'])*1.002:print('TEVER',b,round((a-h).length/(B['t']+B['s']),3),sd)
+        J['dij'+n]=h;J['enk'+n]=a;J['kp'+n]=V(q['kp'](sd)) if 'kp' in q else V((sd*q.get('knie',.10),-1,.0))
         J['knie'+n]=ik(h,a,B['t'],B['s'],J['kp'+n])
         s=hip+up*(B['r']*.89)+rt*sd*B['sch'];J['sch'+n]=s
         hv=q['hand'](sd,s,B,J);J['ep'+n]=ep=V(q.get('elb',(.35,.6,-.7)));ep=V((sd*ep.x,ep.y,ep.z));J['ep'+n]=ep
@@ -53,7 +56,7 @@ BOT=[('basis',None),('heup','basis'),('borst','heup'),('hoofd','borst')]+[(k+n,p
 def bones(J):
     F={'basis':(V((0,0,0)),V((0,0,1)),V((0,-1,0))),'heup':(J['heup'],J['up'],J['rt']),'borst':(J['borst'],J['up'],J['rt']),'hoofd':(J['nek'],J['hup'],J['hrt'])}
     for n in 'RL':
-        F['dij'+n]=(J['dij'+n],J['knie'+n]-J['dij'+n],J['kp'+n]);F['scheen'+n]=(J['knie'+n],J['enk'+n]-J['knie'+n],J['kp'+n]);F['voet'+n]=(J['enk'+n],V((0,-1,0)),J['vup'])
+        F['dij'+n]=(J['dij'+n],J['knie'+n]-J['dij'+n],J['kp'+n]);F['scheen'+n]=(J['knie'+n],J['enk'+n]-J['knie'+n],J['kp'+n]);F['voet'+n]=(J['enk'+n],J['vd'+n],J['vv'+n])
         F['arm'+n]=(J['sch'+n],J['elb'+n]-J['sch'+n],J['ep'+n]);F['onder'+n]=(J['elb'+n],J['pols'+n]-J['elb'+n],J['ep'+n]);F['hand'+n]=(J['pols'+n],J['pols'+n]-J['elb'+n],J['ep'+n])
     return {k:Matrix.Translation(h)@frame(d,p).to_4x4() for k,(h,d,p) in F.items()}
 def seg(p,a,b):
@@ -109,6 +112,9 @@ def maak(b,uit):
     for v in br.data.vertices:
         n='L' if v.co.x>0 else 'R';h,k=J['dij'+n],J['knie'+n];u=(h.z-v.co.z)/(h.z-k.z);ny=v.normal.y
         q=ss(u,.02,.22)*(1-ss(u,.78,.98))*ss(-ny,.0,.55);g=(1-ss(abs(u-.02),.12,.36))*ss(ny,.05,.5);at.data[v.index].value=max(q,g)
+    ku=br.data.attributes.new('_KUIT','FLOAT','POINT')
+    for v in br.data.vertices:
+        n='L' if v.co.x>0 else 'R';k,e=J['knie'+n],J['enk'+n];u=(k.z-v.co.z)/(k.z-e.z);ku.data[v.index].value=ss(u,.03,.22)*(1-ss(u,.50,.78))*ss(v.normal.y,-.1,.5)
     huid.append(br)
     # jas
     up=J['up'];h=J['heup'];nk=J['nek'];T=caps(h+up*.05,h+up*B['r']*.40,hr*.98,B['ta'])+caps(h+up*B['r']*.40,h+up*B['r']*.74,B['ta'],B['bo'])
@@ -238,6 +244,41 @@ def maak(b,uit):
         return g
     actie('squat',66,squat(.22));actie('squatfout',66,squat(-.06))
     actie('hooglaag',48,ski)
+    VW=.115*(.8+.2*D)
+    def voet(x,y,p=0,rol=0):
+        # p = hiel omhoog (draait om de bal van de voet), rol = enkel zijwaarts
+        d=V((0,-math.cos(p),-math.sin(p)));v=Matrix.Rotation(rol,3,'Y')@V((0,-math.sin(p),math.cos(p)));b=V((x,y-VW,0));return b-d*VW+v*ENK,d,v
+    def heuphand(sd,s_,B,J):return J['heup']+V((sd*(hr+.055),-.015,.085))
+    HE=(.75,.75,-.1);BR=B['hp']+.035
+    def muur(fout):
+        def g(u):
+            a=.004*math.sin(2*math.pi*u);d=B['t']*(.50 if fout else .985);hz=ENK+B['s']*(1.10 if fout else 1.0)
+            return dict(hz=hz+a*.3,hy=B['t']*.5,lean=.01+a,kijk=0,st=BR,voet=lambda sd:voet(sd*(BR+.02),B['t']*.5-d,.30 if fout else 0),kp=lambda sd:(sd*.12,-1,.25),hand=armen(.42,.36,.95),elb=(1,.15,-.3))
+        return g
+    actie('muurzit',45,muur(0));actie('muurzitfout',45,muur(1))
+    def uitval(kn):
+        def g(u):
+            t=tt(u);yv=-B['t']*.97;ya=.07+B['s']*.97
+            return dict(hz=mix(ENK+LL*.80,.112*D+B['t']*.965,t),hy=mix(.045,.0,t),lean=mix(.03,.07,t),kijk=.2,st=BR,
+                voet=lambda sd:voet(sd*BR,yv) if sd<0 else voet(sd*BR,ya+VW,mix(math.radians(40),math.radians(64),t)),
+                kp=lambda sd:(sd*mix(.08,kn,t),-1,0) if sd<0 else (0,-1,-1),hand=heuphand,elb=HE)
+        return g
+    actie('uitval',66,uitval(.08));actie('uitvalfout',66,uitval(-.36))
+    def zij(kn):
+        def g(u):
+            k=-1 if u<.5 else 1;t=tt((u*2)%1);W_=.51*LL
+            return dict(hx=k*t*.32*LL,hz=ENK+LL*mix(.885,.60,t),hy=mix(.01,.27*LL,t),lean=mix(.04,math.radians(40),t),kijk=.2,st=W_,voet=lambda sd:voet(sd*W_,0),
+                kp=lambda sd:(sd*(mix(.10,kn,t) if sd==k else .05),-1,0),hand=armen(mix(math.radians(38),math.radians(80),t),-.18,.80),elb=(.8,.3,-.6))
+        return g
+    actie('zijuitval',132,zij(.16));actie('zijuitvalfout',132,zij(-.55))
+    def kuit(fout):
+        def g(u):
+            # vlot omhoog, in 3 tellen zakken
+            x=u*4.4;t=ez(x) if x<1 else 1 if x<1.35 else 1-ez((x-1.35)/3) if x<4.35 else 0
+            p=t*math.radians(37);ro=.50*t if fout else 0;e=voet(BR,.03,p,ro)[0]
+            return dict(hz=e.z+LL*.996,hy=mix(.03,e.y-.02,t),lean=.02,kijk=0,st=BR,voet=lambda sd:voet(sd*BR,.03,p,sd*ro),kp=lambda sd:(sd*.08,-1,0),hand=heuphand,elb=HE)
+        return g
+    actie('kuit',66,kuit(0));actie('kuitfout',66,kuit(1))
     def rust(u):
         s=math.sin(2*math.pi*u);z=math.sin(8*math.pi*u)*.10
         def hand(sd,p,B,J):

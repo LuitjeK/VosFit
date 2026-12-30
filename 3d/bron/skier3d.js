@@ -31,28 +31,32 @@ const berg=new Group();[[-9,9,9],[7,12,12],[19,8.5,9],[-22,11,12],[30,11,12]].fo
 const NS=44,sporen=[-1,1].map(sd=>{const g=new BufferGeometry(),p=new Float32Array((NS+1)*6),ix=[];for(let i=0;i<NS;i++){const a=i*2;ix.push(a,a+1,a+2,a+1,a+3,a+2)}g.setAttribute('position',new BufferAttribute(p,3));g.setIndex(ix);const m=new Mesh(g,new MeshBasicMaterial({color:'#cddbec',side:2}));m.frustumCulled=false;m.userData.sd=sd;piste.add(m);return m});
 const mist=new Fog('#e6eff9',9,24);
 // de skiër
-const U={spier:{value:0},tijd:{value:0}},LB={},lader=new GLTFLoader();let A=null,B=null,laadt=0;
+// oefeningen thuis: k = standaard kijkhoek, n = kijkhoek bij zo wel/zo niet, b = afstand tussen de twee
+const OEF={squat:{k:'opzij',n:'voren',b:.52,m:.86},muurzit:{k:'opzij',n:'opzij',b:.62,m:.95,muur:1},uitval:{k:'opzij',n:'voren',b:.5,m:1},zijuitval:{k:'voren',n:'voren',b:1.0,m:1.02,br:1.7},kuit:{k:'opzij',n:'achter',b:.45,m:.8,kuit:1,h:1.1}};
+const muurM=new MeshStandardMaterial({color:'#e3c9a6',roughness:1}),plintM=new MeshStandardMaterial({color:'#a86f42',roughness:1});
+const MUUR={meisje:.256,jongen:.267,vrouw:.337,man:.370};
+const U={kuit:{value:0},spier:{value:0},tijd:{value:0}},LB={},lader=new GLTFLoader();let A=null,B=null,laadt=0;
 function klaar(g,b){const m={};g.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.frustumCulled=false;if(o.material&&!m[o.material.name])m[o.material.name]=o.material;o.material=m[o.material.name]}});
  for(const q of Object.values(m)){q.metalness=0}
- const br=m.broek;br.onBeforeCompile=s=>{s.uniforms.uS=U.spier;s.uniforms.uT=U.tijd;s.vertexShader='attribute float _spier;varying float vS;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvS=_spier;');s.fragmentShader='uniform float uS;uniform float uT;varying float vS;\n'+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nfloat sp=smoothstep(.08,.85,vS)*uS;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(1.,.13,.02),sp);').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vec3(1.,.12,.01)*sp*(.35+.25*sin(uT*3.));')};
+ const br=m.broek;br.onBeforeCompile=s=>{s.uniforms.uS=U.spier;s.uniforms.uK=U.kuit;s.uniforms.uT=U.tijd;s.vertexShader='attribute float _spier;attribute float _kuit;uniform float uK;varying float vS;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvS=mix(_spier,_kuit,uK);');s.fragmentShader='uniform float uS;uniform float uT;varying float vS;\n'+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nfloat sp=smoothstep(.08,.85,vS)*uS;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(1.,.13,.02),sp);').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vec3(1.,.12,.01)*sp*(.35+.25*sin(uT*3.));')};
  m.vacht.onBeforeCompile=s=>{s.uniforms.uR=VR;s.vertexShader='varying vec3 vO;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvO=normal;');s.fragmentShader='uniform float uR;varying vec3 vO;\n'+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nif(uR>.5){float h=fract(.5+.33*vO.x+.2*vO.y);diffuseColor.rgb=.12+.88*clamp(abs(mod(h*6.+vec3(0.,4.,2.),6.)-3.)-1.,0.,1.);}')};
  return {scene:g.scene,clips:g.animations,m}}
 const VR={value:0};
 const haal=b=>LB[b]||(LB[b]=lader.loadAsync(`${BASIS}${b}.glb`).then(g=>klaar(g,b)).catch(e=>{delete LB[b];throw e}));
-const figuur=bron=>{const o=clone(bron.scene),mix=new AnimationMixer(o),act={};bron.clips.forEach(c=>{act[c.name]=mix.clipAction(c).setLoop(LoopRepeat,Infinity)});const n={};o.traverse(x=>{n[x.name]=x});S.add(o);return {o,mix,act,n,m:bron.m,nu:null}};
+const figuur=bron=>{const o=clone(bron.scene),mix=new AnimationMixer(o),act={};bron.clips.forEach(c=>{act[c.name]=mix.clipAction(c).setLoop(LoopRepeat,Infinity)});const n={};o.traverse(x=>{n[x.name]=x});const wand=new Group(),w1=new Mesh(new PlaneGeometry(1.05,1.75),muurM),w2=new Mesh(new PlaneGeometry(1.05,.11),plintM);w1.position.y=.875;w2.position.set(0,.055,.004);muurM.side=plintM.side=2;w1.receiveShadow=true;wand.add(w1,w2);wand.position.z=-MUUR[K.lijf]-.004;wand.visible=false;o.add(wand);S.add(o);return {wand,o,mix,act,n,m:bron.m,nu:null}};
 const speel=(f,naam)=>{if(f.nu===naam)return;f.mix.stopAllAction();f.act[naam].reset().play();f.nu=naam};
 let lijfNu='';
 async function laadLijf(){const b=K.lijf,nr=++laadt,bron=await haal(b);if(nr!==laadt)return false;[A,B].forEach(f=>{if(f){f.mix.stopAllAction();S.remove(f.o)}});A=figuur(bron);B=figuur(bron);lijfNu=b;return true}
 function kleed(){if(!A)return;const m=A.m,z=(n,c)=>m[n]&&c&&m[n].color.set(c),v=K.hoofd!=='mens',op=tab==='piste'||(tab==='ik'&&helm),V=VOS[vos]||VOS.rood;VR.value=vos==='regenboog'?1:0;
  z('jas',K.jas);z('broek',K.broek);z('helm',K.helm);z('glas',K.glas);z('haar',K.haar);z('ski',K.ski);z('stok',K.stok);z('sjaal',K.sjaal);z('rugzak',K.rugzak);z('vacht',V[0]);z('oorin',V[1]);z('hand',v||tab==='piste'?'#20283d':'#f0c3a0');z('kraag',v?'#d8324f':'#ffffff');
- const buiten=tab!=='squat';
+ const buiten=!OEF[tab];
  for(const f of[A,B]){const w=(n,a)=>{if(f.n[n])f.n[n].visible=!!a};w('hoofd_vos',v);w('hoofd_mens',!v);w('oren',v&&vos!=='woestijn');w('oren_groot',v&&vos==='woestijn');w('helm',op);w('haar_kort',!v&&!op);w('staartjes',!v&&K.kapsel==='staartjes');w('haar_lang',!v&&K.kapsel==='lang');
   w('bril_mens',!v&&K.bril);w('bril_vos',v&&K.bril);w('baard',!v&&K.baard);w('sproeten',!v&&K.sproeten);w('sjaal',buiten&&K.sjaal);w('kraag',!(buiten&&K.sjaal));w('rugzak',buiten&&K.rugzak);for(const s of['skiL','skiR','stokL','stokR'])w(s,tab==='piste')}}
-const HOEK={opzij:-1.12,voren:0,schuin:-.42,ik:-.25};
-function toon(){if(!A)return;const n2=tab==='squat'&&naast;thuis.visible=tab!=='piste';piste.visible=berg.visible=tab==='piste';A.o.rotation.x=tab==='piste'?HEL:0;S.fog=tab==='piste'?mist:null;
- B.o.visible=n2;const b=n2?.52:0;A.o.position.x=-b;B.o.position.x=b;
- speel(A,tab==='squat'?'squat':tab==='piste'?'hooglaag':'zwaai');speel(B,'squatfout');if(n2){A.act.squat.time=0;B.act.squatfout.time=0}
- mat.scale.setScalar(n2?1.25:tab==='ik'?.62:.86);U.spier.value=tab==='squat'&&spier?1:0}
+const HOEK={achter:-2.75,opzij:-1.12,voren:0,schuin:-.42,ik:-.25};
+function toon(){if(!A)return;const O=OEF[tab],n2=!!O&&naast;thuis.visible=tab!=='piste';piste.visible=berg.visible=tab==='piste';A.o.rotation.x=tab==='piste'?HEL:0;S.fog=tab==='piste'?mist:null;
+ B.o.visible=n2;const kl=/^(meisje|jongen)$/.test(K.lijf)?.8:1,b=n2?O.b*kl:0,a=n2?HOEK[O.n]:0,dx=Math.cos(a)*b,dz=-Math.sin(a)*b;A.o.position.set(-dx,0,-dz);B.o.position.set(dx,0,dz);A.wand.visible=B.wand.visible=!!(O&&O.muur);
+ speel(A,O?tab:tab==='piste'?'hooglaag':'zwaai');speel(B,O?tab+'fout':'squatfout');if(n2){A.act[tab].time=0;B.act[tab+'fout'].time=0}
+ mat.scale.setScalar(n2?O.b+.75:O?O.m:.62);U.spier.value=O&&spier?1:0;U.kuit.value=O&&O.kuit?1:0}
 let sleep=null;cv.addEventListener('pointerdown',e=>{sleep=e.clientX;azDoel=null;try{cv.setPointerCapture(e.pointerId)}catch(x){}});cv.addEventListener('pointermove',e=>{if(sleep===null)return;az-=(e.clientX-sleep)*.011;sleep=e.clientX;bijDraai&&bijDraai()});['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>{sleep=null}));
 function maat(){if(!doos||!R)return;const w=doos.clientWidth,h=doos.clientHeight;if(!w||!h)return;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()}const ro=new ResizeObserver(maat);let vorig=performance.now(),skiT=0,tel=0,telT=vorig,slecht=0;
 function beeld(nu){if(!doos){loopt=0;return}loopt=requestAnimationFrame(beeld);const ruw=nu-vorig,dt=Math.min(.1,ruw/1000);vorig=nu;if(ruw>600){tel=0;telT=nu}else tel++;
@@ -66,12 +70,12 @@ function beeld(nu){if(!doos){loopt=0;return}loopt=requestAnimationFrame(beeld);c
   sporen.forEach(m=>{const p=m.geometry.attributes.position,w=2*Math.PI/LUS;for(let i=0;i<=NS;i++){const z=-i*.22,t=skiT+z/VAART,x=ZIJ*Math.sin(w*t)+m.userData.sd*.12;p.setXYZ(i*2,x-.035,-.003,z);p.setXYZ(i*2+1,x+.035,-.003,z)}p.needsUpdate=true});
   r=5.7*Math.max(1,1.0/C.aspect)*(.55+.45*h/1.65);ky=.95;cy=h*.46;ky+=(1-Math.cos(az))*1.1}
  else if(tab==='ik'){r=h*2.75*Math.max(1,.62/C.aspect);ky=h*.66;cy=h*.56}
- else{const n=B.o.visible;r=n?h*2.35*Math.max(1,1.15/C.aspect*(1.65/h*.55+.45)):h*2.35*Math.max(1,.86/C.aspect);r*=dicht;ky=h*.72;cy=h*.47}
+ else{const n=B.o.visible,O=OEF[tab];r=h*2.35*(O.h||1)*Math.max(1,(n?(O.b*2+(O.br||1.2))/2.08:Math.max(.86,O.m*.9))/C.aspect)*(n&&/^(meisje|jongen)$/.test(K.lijf)?.8:1);r*=O.h?1:dicht;ky=h*.72;cy=h*((O.h?.52:.47)-(n?.05:0))}
  const mx=tab==='piste'?ZIJ*.62*Math.sin(2*Math.PI*skiT/LUS):0;C.position.set(mx+Math.sin(az)*r,ky,Math.cos(az)*r);C.lookAt(mx,cy,0);zon.position.x=mx-2.6;zon.target.position.x=mx;R.render(S,C)}
 let afst=0;
 let beurt=0;
 const api={get kapot(){return kapot},get vak(){return doos},fps:0,altijd:false,stuk:null,
- async mount(vak,o){if(kapot)return false;const nr=++beurt;api.zet(o,true);az=HOEK[o.kant||'schuin'];azDoel=null;traag=!!o.traag;
+ async mount(vak,o){if(kapot)return false;const nr=++beurt;api.zet(o,true);az=HOEK[o.kant||(OEF[o.mode]||{k:'schuin'}).k];azDoel=null;traag=!!o.traag;
   try{if(lijfNu!==K.lijf||!A){if(!await laadLijf())return false}}catch(e){return false}
   if(nr!==beurt||kapot)return false;if(doos&&doos!==vak)api.weg(true);doos=vak;bijDraai=o.bijDraai||null;dicht=o.dicht?.84:1;cv.style.pointerEvents=o.vast?'none':'';kleed();toon();vak.appendChild(cv);vak.classList.add('is3d');ro.disconnect();ro.observe(vak);maat();vorig=performance.now();tel=0;telT=vorig;if(!loopt)loopt=requestAnimationFrame(beeld);return true},
  weg(houd){if(!houd)beurt++;if(!doos)return;doos.classList.remove('is3d');cv.remove();ro.disconnect();doos=null},
