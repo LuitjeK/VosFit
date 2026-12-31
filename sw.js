@@ -1,8 +1,8 @@
 // VosFit: werkt ook zonder internet
-const CACHE='vosfit-v26';
+const CACHE='vosfit-v27';
 const FILES=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
 // 3D-skier: lukt dit niet, dan werkt de app gewoon met de tekeningen
-const DRIED=['3d/skier3d.js','3d/meisje.glb','3d/jongen.glb','3d/vrouw.glb','3d/man.glb','3d/les.js',...['meisje','jongen','vrouw','man'].map(b=>'3d/'+b+'-fouten.glb')];
+const DRIED=[...'rood rood-klein rood-slaap pool pool-klein pool-slaap zilver zilver-klein zilver-slaap woestijn woestijn-klein woestijn-slaap zwart zwart-klein zwart-slaap goud goud-klein goud-slaap regenboog regenboog-klein regenboog-slaap bril sjaal muts muts-groot ski choco medaille brilgoud'.split(' ').map(n=>'3d/vos/'+n+'.webp'),'3d/vos.glb','3d/skier3d.js','3d/meisje.glb','3d/jongen.glb','3d/vrouw.glb','3d/man.glb','3d/les.js',...['meisje','jongen','vrouw','man'].map(b=>'3d/'+b+'-fouten.glb')];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES).then(()=>Promise.all(DRIED.map(f=>c.add(f).catch(()=>{}))))));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{

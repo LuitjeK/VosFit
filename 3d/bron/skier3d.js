@@ -2,6 +2,7 @@ import {WebGLRenderer,Scene,PerspectiveCamera,AnimationMixer,DirectionalLight,He
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 import {omgeving} from './omgeving.js';
 import {Uitleg} from './uitleg.js';
+import {maakVos} from './vos.js';
 import INFO from './info.json';
 import {clone} from 'three/examples/jsm/utils/SkeletonUtils.js';
 // VosFit 3D: een skier, een 3D-venster dat meeverhuist naar het scherm waar het nodig is.
@@ -72,10 +73,12 @@ const UA=Uitleg(S,HEL),UB=Uitleg(S,HEL);
 // fouten: eigen bestand, pas geladen in de les
 const FL={};const laadFouten=b=>FL[b]||(FL[b]=Promise.all([lader.loadAsync(`${BASIS}${b}-fouten.glb`),setVan(b)]).then(([g,x])=>{for(const f of[x.A,x.B])g.animations.forEach(c=>{f.act[c.name]=f.mix.clipAction(c).setLoop(LoopRepeat,Infinity)});return true}).catch(e=>{delete FL[b];throw e}));
 let sleep=null;cv.addEventListener('pointerdown',e=>{sleep=e.clientX;azDoel=null;try{cv.setPointerCapture(e.pointerId)}catch(x){}});cv.addEventListener('pointermove',e=>{if(sleep===null)return;az-=(e.clientX-sleep)*.011;sleep=e.clientX;bijDraai&&bijDraai()});['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>{sleep=null}));
-function maat(){if(!doos||!R)return;if(R.getPixelRatio()!==dpr)R.setPixelRatio(dpr);const w=doos.clientWidth,h=doos.clientHeight;if(!w||!h)return;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()}const ro=new ResizeObserver(maat);let vorig=performance.now(),licht_=false,skiT=0,tel=0,telT=vorig,slecht=0;
+function maat(){if(!doos||!R)return;if(R.getPixelRatio()!==dpr)R.setPixelRatio(dpr);const w=doos.clientWidth,h=doos.clientHeight;if(!w||!h)return;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();if(FL_)FL_.beeld(w,h)}const ro=new ResizeObserver(maat);let FL_=null,vosM=false,vosZ=0;const flits=()=>FL_||(FL_=maakVos(R,lader,BASIS+'vos.glb'));
+let vorig=performance.now(),licht_=false,skiT=0,tel=0,telT=vorig,slecht=0;
 function beeld(nu){if(!doos){loopt=0;return}loopt=requestAnimationFrame(beeld);const ruw=nu-vorig,dt=Math.min(.1,ruw/1000);vorig=nu;if(ruw>600){tel=0;telT=nu}else tel++;
  // traag toestel: eerst minder scherp, daarna terug naar de tekening
  if(nu-telT>2500){const fps=tel*1000/(nu-telT);api.fps=fps;tel=0;telT=nu;if(fps<24){slecht++;if(slecht>=1&&!licht_){licht_=true;OMG&&OMG.licht();zon.shadow.mapSize.set(512,512);zon.shadow.map&&(zon.shadow.map.dispose(),zon.shadow.map=null);slecht=0}else if(slecht>=2&&dpr>1){dpr=1;R.setPixelRatio(1);maat();slecht=0}else if(slecht>=3&&fps<9&&!api.altijd){kapot=true;api.weg();api.stuk&&api.stuk();return}}else slecht=0}
+ if(vosM){vosZ+=dt;if(vosZ>5&&Math.abs(az)>.001){az=Math.atan2(Math.sin(az),Math.cos(az));az-=az*Math.min(1,dt*2.5)}FL_.kijk(az);if(!stil)FL_.tik(dt);R.render(FL_.S,FL_.C);return}
  if(!A)return;let s=stil?0:dt*(traag?.35:tempo);if(stopOp!==null&&!stil&&A.nu){const D_=A.act[A.nu].getClip().duration,n_=A.act[A.nu].time,rest=((stopOp*D_-n_)%D_+D_)%D_;if(rest<=s||rest>D_-.004){s=rest>D_-.004?0:rest;stil=true;stopOp=null;const f_=naStop;naStop=null;f_&&setTimeout(f_,0)}}A.mix.update(s);if(B.o.visible){if(verg&&B.nu)B.act[B.nu].time=A.act[A.nu].time/A.act[A.nu].getClip().duration*B.act[B.nu].getClip().duration;B.mix.update(verg?0:s)}U.tijd.value=nu/1000;if(isP()){const p=PIS[tab];if(p.w){const t1=A.act[A.nu].time,t0=((t1-s)%p.T+p.T)%p.T;afst+=t1>=t0?op(p,'w',t1)-op(p,'w',t0):p.w[p.w.length-1]-op(p,'w',t0)+op(p,'w',t1)}else afst+=s*VAART}
  if(azDoel!==null){az+=(azDoel-az)*Math.min(1,dt*7);if(Math.abs(azDoel-az)<.002){az=azDoel;azDoel=null}}
  camera(dt);leg(s,nu/1000);if(api.opTik)api.opTik(api.stand());R.render(S,C)}
@@ -103,7 +106,10 @@ function eenmalig(set,o,doel){const z={A,B,K,vos,tab,spier,naast,helm,az,dicht,s
  const w=doel.width,h=doel.height,pr=R.getPixelRatio();if(R.getPixelRatio()!==1)R.setPixelRatio(1);if(cv.width!==w||cv.height!==h)R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();camera();R.render(S,C);const x=doel.getContext('2d');x.clearRect(0,0,w,h);x.drawImage(cv,0,0,w,h);
  ({K,vos,tab,spier,naast,helm,az,dicht,skiT,fout,verg,uit}=z);UA.g.visible=UB.g.visible=false;if(z.A){kiesSet({A:z.A,B:z.B});kleed();const ta=A.nu&&A.act[A.nu].time;toon();A.nu&&(A.act[A.nu].time=ta)}if(doos){R.setPixelRatio(pr);maat();camera();R.render(S,C)}}
 const api={get kapot(){return kapot},get vak(){return doos},get duo(){return !!duoV},fps:0,altijd:false,stuk:null,kan:m=>!!(OEF[m]||PIS[m]),
- async mount(vak,o){if(kapot)return false;api.duoWeg();const nr=++beurt;fout=null;verg=false;uit=null;tempo=1;api.zet({...o,kant:0},true);azDoel=null;traag=!!o.traag;
+ // de vos van je profiel; draaien en aaien gaan via de knop in het Vossenhol
+ async mountVos(vak,o){if(kapot)return false;api.duoWeg();const nr=++beurt,V=flits();try{await V.laad()}catch(e){return false}if(nr!==beurt||kapot)return false;if(doos&&doos!==vak)api.weg(true);vosM=true;stil=!!o.stil;az=0;azDoel=null;V.zet({...o,rust:stil});doos=vak;V.beeld(vak.clientWidth||1,vak.clientHeight||1);cv.style.pointerEvents='none';vak.appendChild(cv);vak.classList.add('is3d');ro.disconnect();ro.observe(vak);maat();if(stil)V.tik(0);if(o.dans)V.dans();vorig=performance.now();tel=0;telT=vorig;if(!loopt)loopt=requestAnimationFrame(beeld);return true},
+ zetVos(o){if(FL_&&vosM)FL_.zet(o)},aai(){if(!vosM||!doos||stil)return false;vosZ=9;FL_.aai();return true},dans(){if(!vosM||!doos||stil)return false;vosZ=9;FL_.dans();return true},draai(d){if(vosM){vosZ=0;az-=d}},get _vos(){return FL_},_vosBeeld(a){az=a;FL_.kijk(az);FL_.tik(0);R.render(FL_.S,FL_.C);return cv.toDataURL()},get vosSlaapt(){return !!(vosM&&FL_&&FL_.slaapt)},
+ async mount(vak,o){if(kapot)return false;vosM=false;api.duoWeg();const nr=++beurt;fout=null;verg=false;uit=null;tempo=1;api.zet({...o,kant:0},true);azDoel=null;traag=!!o.traag;
   try{if(lijfNu!==K.lijf||!A){if(!await laadLijf())return false}}catch(e){return false}
   if(nr!==beurt||kapot)return false;if(doos&&doos!==vak)api.weg(true);doos=vak;bijDraai=o.bijDraai||null;dicht=o.dicht?.84:1;az=hoek(o.kant||'begin');cv.style.pointerEvents=o.vast?'none':'';kleed();toon();A.act[A.nu].time=0;vak.appendChild(cv);vak.classList.add('is3d');ro.disconnect();ro.observe(vak);maat();vorig=performance.now();tel=0;telT=vorig;if(!loopt)loopt=requestAnimationFrame(beeld);return true},
  weg(houd){if(!houd)beurt++;if(!doos)return;doos.classList.remove('is3d');cv.remove();ro.disconnect();doos=null},
