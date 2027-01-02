@@ -1,1 +1,28 @@
-<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=../"><title>VosFit</title><p>De proef zit nu in de app. <a href="../">Naar VosFit</a></p></html>
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>VosFit proef: realistische stijl</title><link rel="icon" href="../icon-192.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0f1a31;color:#f5f1ea;font:400 16px/1.45 Nunito,system-ui,sans-serif;color-scheme:dark}button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
+header{display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px}h1{font-size:20px;line-height:1.2;margin:0;flex:1}header a{color:#f5f1ea;font-weight:700;padding:10px 0}
+#beeld{position:relative;height:min(56dvh,620px);background:#b9cfe8;overflow:hidden}#beeld canvas{display:block;touch-action:pan-y}
+#laad{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:#0f1a31;font-weight:800;background:#b9cfe8;z-index:3}
+.p{background:#fffffff0;color:#1b2a4a;border-radius:16px;display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;font-weight:800;transition:opacity .25s}.p i{width:28px;height:28px;border-radius:50%;background:#1b7f50;display:grid;place-items:center;flex:none}.p svg{width:62%;fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.p[data-s=wacht]{opacity:.5}.p[data-s=wacht] i{background:#7d879c}
+#goed{position:absolute;left:12px;top:12px;font-size:19px;border-radius:30px;opacity:0;pointer-events:none}#graad{position:absolute;left:0;top:0;background:#1b7f50;color:#fff;font-weight:800;border-radius:12px;padding:4px 12px;opacity:0;pointer-events:none}#lijn{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+#checks{display:grid;gap:8px;margin-bottom:16px}#checks[hidden]{display:none}#beeld #checks{position:absolute;right:12px;top:12px;margin:0;pointer-events:none}
+.r{display:flex;align-items:center;gap:10px}#bed{background:#17233f;padding:10px 16px}#speel{width:52px;height:48px;border:0;border-radius:14px;background:#c9500f;display:grid;place-items:center;flex:none}#speel svg{width:22px;fill:#fff}#balk{flex:1;min-width:0;height:44px;accent-color:#ff8a3d}
+main{padding:16px;max-width:1100px;margin:auto}h2{font-size:17px;margin:18px 0 8px}h2:first-child{margin-top:0}
+.k{display:flex;flex-wrap:wrap;gap:8px}.k button{min-height:46px;padding:8px 14px;border-radius:14px;border:2px solid #3a4d78;background:#17233f;font-weight:800}.k button[aria-pressed=true]{background:#f5f1ea;color:#0f1a31;border-color:#f5f1ea}
+#meter{background:#17233f;border-radius:16px;padding:14px 16px;margin-top:20px}#meter b{font-size:26px}#meter[data-s=goed] b{color:#7fe3b8}#meter[data-s=matig] b{color:#ffd34d}#meter[data-s=slecht] b{color:#ff9ba8}#meter p{margin:4px 0 0}
+@media(orientation:landscape) and (max-height:500px){#beeld{height:calc(100dvh - 20px)}}
+</style></head><body>
+<header><h1>Proef: realistische stijl</h1><a href="../">Naar VosFit</a></header>
+<div id="beeld" role="img" aria-label="Skiënde vos in 3D"><div id="laad">De piste wordt geprepareerd…</div><svg id="lijn" aria-hidden="true"><path id="wig" fill="#22b573" fill-opacity=".32"/><path id="stip" stroke="#fff" stroke-width="3" stroke-dasharray="9 7" stroke-linecap="round" fill="none"/></svg><div id="graad" aria-hidden="true"></div><div id="goed" class="p"><i><svg viewBox="0 0 24 24"><path d="M4 13l5 5L20 6"/></svg></i>Goede houding!</div></div>
+<div id="bed"><div class="r"><button id="speel" type="button"></button><input id="balk" type="range" min="0" max="1000" value="0" aria-label="Plek in de beweging"></div></div>
+<main><div id="kern"><div id="checks"></div></div>
+<h2>Oefening</h2><div class="k"><button type="button" data-g="oef" data-v="carve">Snijden op de kant</button><button type="button" data-g="oef" data-v="treinsporen">Treinsporen</button><button type="button" data-g="oef" data-v="hooglaag">Hoog en laag</button><button type="button" data-g="oef" data-v="stokinzet">Korte bochten</button></div><p id="uitleg" style="margin:8px 0 0"></p>
+<h2>Kijken van</h2><div class="k"><button type="button" data-g="kijk" data-v="voor">Voor</button><button type="button" data-g="kijk" data-v="zij">Zij</button><button type="button" data-g="kijk" data-v="achter">Achter</button></div>
+<h2>Snelheid</h2><div class="k"><button type="button" data-g="tempo" data-v="0.25" aria-label="Kwart snelheid">¼</button><button type="button" data-g="tempo" data-v="0.5" aria-label="Halve snelheid">½</button><button type="button" data-g="tempo" data-v="1">Gewoon</button></div>
+<h2>Op zijn hoofd</h2><div class="k"><button type="button" data-g="hoofd" data-v="helm">Helm met skibril</button><button type="button" data-g="hoofd" data-v="bril">Alleen skibril</button></div>
+<h2>Coachlabels</h2><div class="k"><button type="button" data-g="lab" data-v="aan">Aan</button><button type="button" data-g="lab" data-v="uit">Uit</button></div>
+<div id="meter"><b id="fps">…</b> beelden per seconde, kwaliteit <span id="nivnu">Hoog</span><p>Vanaf 40 is het soepel. Geef dit getal door, samen met welk toestel je gebruikt.</p></div>
+<h2>Kwaliteit</h2><div class="k"><button type="button" data-g="niv" data-v="auto">Automatisch</button><button type="button" data-g="niv" data-v="0">Hoog</button><button type="button" data-g="niv" data-v="1">Middel</button><button type="button" data-g="niv" data-v="2">Licht</button></div>
+<p style="margin:20px 0 40px">Dit is een proef. Je gewone VosFit en je gegevens veranderen niet.</p></main>
+<script src="hd.js?v=1"></script></body></html>
