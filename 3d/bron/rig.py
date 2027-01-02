@@ -163,11 +163,13 @@ def maak(b,uit):
         if fo=='wijd':kbreed=.115
         if fo=='armen':armz=.24;armb=-.42;va=-.35
         if fo=='slip':pass
+        # vliegtuig: schouders en vleugels gelijk met de berg; bij de fout hangen ze als een echt vliegtuig de bocht in
+        if arms=='wings' and fo!='binnen':rr=inz*math.radians(10)*sterkte if fo=='scheef' else 0
         def plantk(sd):
             q=cs*(-sd);return ss(q,.55,.92) if arms=='plant' else ss(q,.72,.96)*.85 if o.get('prik') and fo not in('achter','armen') else 0   # stok aan de binnenkant van de nieuwe bocht
         def hand(sd,s,B,J):
             l=B['a']+B['o'];rt=J['rt'];fw=J['fw'];Z=V((0,0,1))
-            if arms=='wings':return s+rt*sd*l*.93-Z*(sd*sn*(.20 if fo!='scheef' else -.42)*l)+fw*.08
+            if arms=='wings':return s+rt*sd*l*.93+Z*(sd*sn*(.28 if fo=='scheef' else 0)*l)+fw*.08
             if arms=='sleep':q_=s+rt*sd*l*.55+fw*l*.42;q_.z=s.z-l*.60;return q_
             if fo=='armen':return s+rt*sd*l*.34-fw*l*.22-Z*l*.86
             if arms=='tray':return s+fw*l*.70-Z*l*.42-rt*sd*(B['sch']-.11)

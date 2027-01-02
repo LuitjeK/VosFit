@@ -7,7 +7,7 @@ r("NeutralToneMapping} from 'three';","NeutralToneMapping,ACESFilmicToneMapping}
 r("import INFO from './info.json';","import INFO from './info.json';\nimport {ZON,metPers,vachtU,pels,schil,zetVacht,VACHT,skiT as skiPlaat,wereld,stoffen} from './stijl.js';\nimport {TextureLoader,Vector3} from 'three';")
 # twee werelden: oud en nieuw
 r("// thuis: schaduw op een matje","""// nieuwe stijl: eigen scene met panorama, vacht en echte stoffen
-const V3='28',BV=[['Hoog',14,2,2048],['Middel',9,1.5,1024],['Licht',5,1,1024]],LS='vosfit-3d';let niv=0,hdOk=true;
+const V3='28',VL3='29',BV=[['Hoog',14,2,2048],['Middel',9,1.5,1024],['Licht',5,1,1024]],LS='vosfit-3d';let niv=0,hdOk=true;
 try{const x=JSON.parse(localStorage.getItem(LS)||'null');if(x&&Date.now()-x.d<14*864e5){if(x.n>=3)hdOk=false;else niv=x.n}else if((navigator.deviceMemory||8)<=3)niv=1;const q=new URLSearchParams(location.search).get('stijl');if(q==='oud')hdOk=false;if(q==='nieuw')hdOk=true}catch(e){}
 const onthoud=n=>{try{localStorage.setItem(LS,JSON.stringify({n,d:Date.now()}))}catch(e){}};
 const SH=new Scene(),zonH=new DirectionalLight('#fff0d8',3.4);zonH.castShadow=true;zonH.shadow.radius=3;zonH.shadow.normalBias=.012;zonH.shadow.bias=-.0004;Object.assign(zonH.shadow.camera,{left:-2.6,right:2.6,top:2.4,bottom:-2.4,near:.5,far:14});SH.add(zonH,zonH.target);
@@ -35,7 +35,7 @@ r("const LUS=p.T" if False else "const haal=b=>LB[b]||","""function klaarH(g,b,t
  gloei(m.broek,'attribute vec4 _spier;attribute float _heup;uniform vec4 uA;uniform float uH;varying float vS;\\n','dot(_spier,uA)+_heup*uH');m.jas=m.jas;gloei(m.jas,'attribute vec4 _romp;uniform vec4 uB;varying float vS;\\n','dot(_romp,uB)');m.broek.customProgramCacheKey=()=>'broekH';m.jas.customProgramCacheKey=()=>'jasH';
  Object.assign(m,{_u:u,_m1:m1,_h1:h1,_s1:sj1});return {scene:g.scene,clips:g.animations,m,hd:true}}
 const haarU=vachtU(.030),sjaalU=vachtU(.030);haarU.cW.value.set('#fff');
-metPers(lader);const tl=new TextureLoader(),haalH=b=>LB['+'+b]||(LB['+'+b]=Promise.all([lader.loadAsync(`${BASIS}hd/${b}.glb?v=${V3}`),...['jas_normal','jas_ao','broek_normal','broek_ao'].map(n=>tl.loadAsync(`${BASIS}hd/${b}_${n}.webp?v=${V3}`).then(t=>{t.flipY=false;t.anisotropy=8;return t})),haalNieuw()]).then(([g,a,b_,c,d])=>klaarH(g,b,[a,b_,c,d])).catch(e=>{delete LB['+'+b];throw e}));
+metPers(lader);const tl=new TextureLoader(),haalH=b=>LB['+'+b]||(LB['+'+b]=Promise.all([lader.loadAsync(`${BASIS}hd/${b}.glb?v=${VL3}`),...['jas_normal','jas_ao','broek_normal','broek_ao'].map(n=>tl.loadAsync(`${BASIS}hd/${b}_${n}.webp?v=${V3}`).then(t=>{t.flipY=false;t.anisotropy=8;return t})),haalNieuw()]).then(([g,a,b_,c,d])=>klaarH(g,b,[a,b_,c,d])).catch(e=>{delete LB['+'+b];throw e}));
 const haal=b=>LB[b]||""")
 r("o.add(kleed_);o.add(wand);S.add(o);return {wand,","o.add(kleed_);o.add(wand);(bron.hd?SH:S).add(o);const schillen=[];if(bron.hd){const l=[];o.traverse(x=>{if(x.userData.lagen)l.push(x)});for(const x of l){const q=schil(x,x.userData.lagen===2?bron.m._h1:x.userData.lagen===3?bron.m._s1:bron.m._m1);q.userData.van=x;schillen.push(q)}}return {hd:!!bron.hd,schil:schillen,wand,")
 r("async function setVan(b){if(SETS[b])return SETS[b];const bron=await haal(b);if(SETS[b])return SETS[b];const oud=K;K={...K,lijf:b};const x={A:figuur(bron),B:figuur(bron)};K=oud;x.A.o.visible=x.B.o.visible=false;return SETS[b]=x}",
@@ -118,7 +118,7 @@ r("const HY='.118';","const HY='uNek-.142';")
 open('skier3d.js','w').write(s)
 s=open('skier3d.js').read()
 r("C.position.set(mx+Math.sin(az)*r,ky,Math.cos(az)*r);C.lookAt(mx,cy,0);","""const fv=W===NIEUW&&isP()?26:30;if(C.fov!==fv){C.fov=fv;C.updateProjectionMatrix()}let mx2=mx;
- if(fv===26){const v2=B.o.visible;r=(v2?8.0+.8*Math.abs(Math.sin(az)):5.8)*Math.max(1,(v2?1.10:.98)/C.aspect);mx2=mx/(PIS[tab].x?.7:.62)*(v2?.6:C.aspect<1.3?.85:.6);ky=-Math.cos(az)*r*Math.tan(HEL)+1.08+.175*(1-Math.cos(az))+Math.abs(Math.sin(az))*.1;cy=v2?.80:.96}
+ if(fv===26){const v2=B.o.visible;r=(v2?8.0+.8*Math.abs(Math.sin(az)):5.8)*Math.max(1,(v2?tab==='vliegtuig'?1.36:1.10:.98)/C.aspect);mx2=mx/(PIS[tab].x?.7:.62)*(v2?.6:C.aspect<1.3?.85:.6);ky=-Math.cos(az)*r*Math.tan(HEL)+1.08+.175*(1-Math.cos(az))+Math.abs(Math.sin(az))*.1;cy=v2?.80:.96}
  C.position.set(mx2+Math.sin(az)*r,ky,Math.cos(az)*r);C.lookAt(mx2,cy,0);""")
 open('skier3d.js','w').write(s)
 s=open('skier3d.js').read()
