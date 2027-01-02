@@ -1141,12 +1141,13 @@ haar:[['#6b4226','Bruin'],['#2b2320','Zwart'],['#e0b45c','Blond'],['#b5522b','Ro
 jas:[['#2f6fd6','Blauw'],['#ee6a1f','Oranje'],['#d8324f','Rood'],['#2f6b5a','Groen'],['#8a5bd6','Paars'],['#ffcf3f','Geel'],['#e87fb0','Roze']],
 broek:[['#1b2a4a','Donkerblauw'],['#5d6379','Grijs'],['#7a1f33','Bordeaux'],['#2f6b5a','Groen'],['#e9edf3','Wit']],
 helm:[['#d8324f','Rood'],['#ffffff','Wit'],['#1b2a4a','Donkerblauw'],['#ffcf3f','Geel'],['#2f6fd6','Blauw'],['#e87fb0','Roze']],
+op:[['helm','Helm met skibril'],['bril','Alleen skibril']],
 glas:[['#8fd3ff','Lichtblauw'],['#ffb03a','Oranje'],['#c98ae8','Paars'],['#4a5570','Donker']],
 ski:[['#ffcf3f','Geel'],['#ee6a1f','Oranje'],['#d8324f','Rood'],['#2f6fd6','Blauw'],['#2f6b5a','Groen'],['#1b2a4a','Donkerblauw']],
 stok:[['#c9d2e0','Zilver'],['#1b2a4a','Donkerblauw'],['#d8324f','Rood'],['#ffcf3f','Geel']],
 sjaal:[['','Geen'],['#d8324f','Rood'],['#ffcf3f','Geel'],['#2f6b5a','Groen'],['#8a5bd6','Paars']],
 rugzak:[['','Geen'],['#2f6b5a','Groen'],['#d8324f','Rood'],['#2f6fd6','Blauw'],['#1b2a4a','Donkerblauw']]};
-const SKT={lijf:[['Wie ben je?','lijf'],['Hoofd','hoofd']],gezicht:[['Kapsel','kapsel',1],['Haarkleur','haar',1],['Extra\'s','ja']],kleding:[['Jas','jas'],['Broek','broek'],['Helm','helm'],['Skibril','glas']],ski:[['Ski\'s','ski'],['Stokken','stok'],['Sjaal','sjaal'],['Rugzak','rugzak']]};
+const SKT={lijf:[['Wie ben je?','lijf'],['Hoofd','hoofd']],gezicht:[['Kapsel','kapsel',1],['Haarkleur','haar',1],['Extra\'s','ja']],kleding:[['Jas','jas'],['Broek','broek'],['Op je hoofd','op'],['Kleur helm','helm'],['Skibril','glas']],ski:[['Ski\'s','ski'],['Stokken','stok'],['Sjaal','sjaal'],['Rugzak','rugzak']]};
 const skierOf=(pid=act)=>{const x=chOf(pid).sk||{},o={bril:!!x.bril,baard:!!x.baard,sproeten:!!x.sproeten};for(const k in SKK)o[k]=SKK[k].some(v=>v[0]===x[k])?x[k]:SKK[k][0][0];if(!x.lijf)o.lijf=isWelp(pid)?'meisje':'man';return o};
 // per oefening: k = begint van opzij of van voren, sp = welke spieren, f = wat gaat er fout, st = goed en fout onder elkaar, w = rechterkant doet het werk (dan spiegelen bij Links)
 const BB='Bovenbenen en billen werken',KB='knie naar binnen',D3I={marcheren:{k:'opzij'},armcirkels:{},heupcirkels:{},lichtsquat:{k:'opzij'},zijstappen:{k:'voren'},squat:{k:'opzij',n:'voren',sp:BB,f:'knieën naar binnen'},muurzit:{k:'opzij',n:'opzij',sp:'Bovenbenen werken',f:'voeten te dicht bij de muur'},uitval:{k:'opzij',n:'voren',sp:BB,f:KB,w:1},zijuitval:{k:'voren',n:'voren',sp:BB,f:KB},kuit:{k:'opzij',sp:'Kuiten werken',f:'enkels zakken naar buiten'},
@@ -1194,7 +1195,7 @@ if(window.VF3&&d3nu===$('skvak'))VF3.zet({K:k,vos:foxOf().k,mode:skMode(),helm:s
 const skZet=o=>{const c=chOf(act);c.sk={...(c.sk||{}),...o};saveCh();hutSkier();renderSkier()};
 $('sktabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const m=skMode();skTab=b.dataset.t;renderSkier();if(m!==skMode()&&window.VF3)VF3.zet({kant:'begin'})});
 $('skopt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=b.dataset,s=q.z?`[data-z="${q.z}"][data-w="${q.w}"]`:`[data-ja="${q.ja}"]`;skZet(q.z?{[q.z]:q.w}:{[q.ja]:!skierOf()[q.ja]});const n=$('skopt').querySelector(s);if(n)n.focus({preventScroll:true})});
-$('skrand').addEventListener('click',()=>{const o={},kies=a=>a[Math.floor(Math.random()*a.length)][0];['kapsel','haar','jas','broek','helm','glas','ski','stok','sjaal','rugzak'].forEach(q=>o[q]=kies(SKK[q]));skZet(o)});
+$('skrand').addEventListener('click',()=>{const o={},kies=a=>a[Math.floor(Math.random()*a.length)][0];['kapsel','haar','jas','broek','op','helm','glas','ski','stok','sjaal','rugzak'].forEach(q=>o[q]=kies(SKK[q]));skZet(o)});
 $('skok').addEventListener('click',()=>{const k=skierOf();skZet({lijf:k.lijf});room('')});
 function renderStrip(){const wp=isWelp();$('strip').innerHTML=EX.filter(e=>!wp||e.wu||e.r||WELP.has(e.n)).map(e=>`<button type="button" data-x="${EX.indexOf(e)}" aria-pressed="false"><div class="pic" data-f="${e.d3}">${fig(e)}</div>${e.n}</button>`).join('')}
 function renderList(){renderStrip();let ph='';LVS.forEach((L,lv)=>{ph+=`<details class="lvc" data-lv="${lv}"><summary><span class="lvb" data-lvb="${lv}"></span><span class="lvt"><b>${L[1]}</b><small>${L[0]} · <span data-lvk="${lv}"></span></small></span><span class="chev" aria-hidden="true"></span></summary><div class="lvin">`;
@@ -1241,7 +1242,7 @@ function renderFox(){renderFoxPick();hutSkier();if(curR==='skier')renderSkier();
 const n=mine().length,nx=ITEMS.find(i=>i.at>n),prev=[...ITEMS].reverse().find(i=>i.at<=n);
 $('vosnext').textContent=nx?`Nog ${nx.at-n} ${nx.at-n===1?'training':'trainingen'} tot: ${nx.n}`:'Alles verdiend! Jij bent een echte VosFit-kampioen.';
 const lo=prev?prev.at:0,hi=nx?nx.at:n||1;$('vosbar').style.width=(nx?Math.round((n-lo)/(hi-lo)*100):100)+'%';
-const VB={'bril': '12.8 4.5 14.7 4.9', 'goud': '12.8 4.5 14.7 4.9', 'sjaal': '13.5 14.0 13.4 12.3', 'muts': '12.8 0.0 14.7 9.2', 'ski': '29.6 1.1 7.5 34.5', 'choco': '4.7 32.8 7.1 6.5', 'medaille': '15.8 15.9 8.9 10.8'};
+const VB={'bril': '12.8 4.6 14.8 4.9', 'goud': '12.8 4.6 14.8 4.9', 'sjaal': '13.4 14.3 13.6 12.1', 'muts': '12.6 -0.4 15.2 9.7', 'ski': '29.7 1.1 7.5 34.5', 'choco': '4.7 32.8 7.1 6.5', 'medaille': '15.8 15.8 8.9 10.9'};
 $('holkap').innerHTML=ITEMS.map((i,x)=>`<path d="M${48+x*49} 234v10" stroke="#e5b33a" stroke-width="4" stroke-linecap="round"/><svg x="${24+x*49}" y="245" width="48" height="38" viewBox="${VB[i.id]}" opacity="${got(i)?1:.28}"><use href="#v-${i.id}" width="40" height="40"/></svg>`).join('');
 const fo=foxOf();$('hb-vos').querySelector('.sign').textContent=fo.n||FOXES[fo.k].n;$('navfox').style.cssText=foxVars(fo.k)+';--i:'+(NI[curV]||0);
 $('items').innerHTML=ITEMS.map(i=>{const g=got(i),ic=`<svg viewBox="${VB[i.id]}" aria-hidden="true"><use href="#v-${i.id}" width="40" height="40"/></svg>`;return g?`<button class="got" data-it="${i.id}" aria-pressed="${!hide.has(i.id)}">${ic}${i.n}<small>verdiend</small></button>`:`<button class="lock" disabled>${ic}${i.n}<small>na ${i.at} trainingen</small></button>`}).join('')}
